@@ -17,7 +17,7 @@ Different url paths is not really a feasible solution because of the combinatori
 
 A subscription stream (a stream that starts with no subscriptions and nothing sent to the client) is opened with a url with `stream=subscribe` parameter.
 
->Below you will find solution proposals for different use cases in url and json command format. I think both may prove useful, for example url is a lot easier to use from the command line. I also think that we should create a SignalK Javascript client library that would accept the subscription commands and the connection would emit events such as 
+>from Teppo:Below you will find solution proposals for different use cases in url and json command format. I think both may prove useful, for example url is a lot easier to use from the command line. I also think that we should create a SignalK Javascript client library that would accept the subscription commands and the connection would emit events such as 
 * connection
 * disconnnection
 * reconnection
