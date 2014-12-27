@@ -18,4 +18,21 @@ Different paths is not really feasible because the combinatorial nature of the d
 
 A gauge-type display for just one or a few data items for the 'self' vessel should be able to specify that it only wants those items for the self vessel.
 
-Proposed solutions
+Solution proposal
+
+Url: 
+`/signalk/stream?context=self&path=navigation.speedThroughWater&path=environment.depth.belowTransducer`
+
+Json message:
+```
+{
+  "commands": [{
+    "type": "subscribe",
+    "context": "self",
+    "paths": [
+      "navigation.speedThroughWater",
+      "environment.depth.belowTransducer"
+    ]
+  }]
+}
+````
