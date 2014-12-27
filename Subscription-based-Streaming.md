@@ -14,17 +14,17 @@ Different paths is not really feasible because the combinatorial nature of the d
 
 #Use Cases and Proposed Solutions
 
-### Local boat instruments
+### Local boat individual instruments
 
 A gauge-type display for just one or a few data items for the 'self' vessel should be able to specify that it only wants those items for the self vessel.
 
-Solution proposal
+**Solution proposal**
 
 Url: 
-`/signalk/stream?context=self&path=navigation.speedThroughWater&path=environment.depth.belowTransducer`
+`/signalk/stream?context=self&stream=delta&path=navigation.speedThroughWater&path=environment.depth.belowTransducer`
 
 Json message:
-```
+```JavaScript
 {
   "commands": [{
     "type": "subscribe",
@@ -36,3 +36,27 @@ Json message:
   }]
 }
 ````
+Result is delta stream with just speedThroughWater and depth.belowTransducer for the local boat.
+
+### Map display with all known vessel positions & directions, served over 3G cellular connection
+
+Url: 
+`/signalk/stream?stream=tree&path=navigation.position&path=navigation.courseOverGround&interval=120000`
+
+Json message:
+```JavaScript
+{
+  "commands": [{
+    "type": "subscribe",
+    "interval": 120000
+    "paths": [
+      "navigation.speedThroughWater",
+      "environment.depth.belowTransducer"
+    ]
+  }]
+}
+````
+The result is a complete SignalK data tree with just position and courseOverGround branches for all known vessels, sent every 2 minutes (120 seconds) even if no data has been updated.
+
+
+Tip: http://jsbeautifier.org/ for authoring & indenting the json snippets
