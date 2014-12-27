@@ -1,3 +1,6 @@
+>***Subject to change*** _feel free to modify as you see fit Teppo_
+
+
 # Introduction
 The first two Signalk streaming methods consist of streaming all the data either as a full json data tree or as delta updates.
 
@@ -10,7 +13,17 @@ As the streaming connection is WebSocket there are three possible ways to parame
 * use query parameters (WS initial connection is a GET; limited by url length, but easy to use)
 * pass (json) commands upstream to the server
 
-Different paths is not really feasible because the combinatorial nature of the different parameters.
+Different url paths is not really a feasible solution because of the combinatorial nature of the different parameters. In effect it would be the same as query parameters.
+
+A subscription stream (a stream that starts with no subscriptions and nothing sent to the client) is opened with a url with `stream=subscribe` parameter.
+
+>Below you will find solution proposals for different use cases in url and json command format. I think both may prove useful, for example url is a lot easier to use from the command line. I also think that we should create a SignalK Javascript client library that would accept the subscription commands and the connection would emit events such as 
+* connection
+* disconnnection
+* reconnection
+* change (tree)
+* change:delta (delta)
+* diagnostic (for example the server could echo back a subscription message with status information? how do you collate with sent messages? client.send(command) returns a sequence id?)
 
 #Use Cases and Proposed Solutions
 
@@ -18,45 +31,56 @@ Different paths is not really feasible because the combinatorial nature of the d
 
 A gauge-type display for just one or a few data items for the 'self' vessel should be able to specify that it only wants those items for the self vessel.
 
-**Solution proposal**
-
-Url: 
 `/signalk/stream?context=self&stream=delta&path=navigation.speedThroughWater&path=environment.depth.belowTransducer`
 
-Json message:
 ```JavaScript
 {
-  "commands": [{
-    "type": "subscribe",
-    "context": "self",
-    "paths": [
-      "navigation.speedThroughWater",
-      "environment.depth.belowTransducer"
-    ]
-  }]
+  "type": "subscribe",
+  "context": "self",
+  "paths": [
+    "navigation.speedThroughWater",
+    "environment.depth.belowTransducer"
+  ]
 }
 ````
 Result is delta stream with just speedThroughWater and depth.belowTransducer for the local boat.
 
 ### Map display with all known vessel positions & directions, served over 3G cellular connection
 
-Url: 
 `/signalk/stream?stream=tree&path=navigation.position&path=navigation.courseOverGround&interval=120000`
 
-Json message:
 ```JavaScript
 {
-  "commands": [{
-    "type": "subscribe",
-    "interval": 120000
-    "paths": [
-      "navigation.speedThroughWater",
-      "environment.depth.belowTransducer"
-    ]
-  }]
+  "type": "subscribe",
+  "interval": 120000 "paths": [
+    "navigation.speedThroughWater",
+    "environment.depth.belowTransducer"
+  ]
 }
 ````
 The result is a complete SignalK data tree with just position and courseOverGround branches for all known vessels, sent every 2 minutes (120 seconds) even if no data has been updated.
 
+### Position of a certain vessel, once per minute at most
+`/signalk/stream?stream=delta&context=vessels.230029970&path=navigation.position&mininterval=60000`
+
+```JavaScript
+{
+  "type": "subscribe",
+  "mininterval": 60000,
+  "context": "vessels.230029970"
+  "paths": [
+    "navigation.speedThroughWater",
+    "environment.depth.belowTransducer"
+  ]
+}
+````
+
+The result will be delta position messages for vessel 230029970, broadcast with minumum interval of 60 seconds. Messages are delayed to meet the minimum interval with newer messages overriding the previous message in the buffer.
+
+### Different update rates for different items
+
+Different update rates can be specified by using several subscription commands.
+
+***
 
 Tip: http://jsbeautifier.org/ for authoring & indenting the json snippets
