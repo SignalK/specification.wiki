@@ -23,6 +23,7 @@ A subscription stream (a stream that starts with no subscriptions and nothing se
 * reconnection
 * change (tree)
 * change:delta (delta)
+** Side note: I think these should be changed in Multiplexer and js client to something like data:tree and data:delta 
 * diagnostic (for example the server could echo back a subscription message with status information? how do you collate with sent messages? client.send(command) returns a sequence id?)
 
 #Use Cases and Proposed Solutions
