@@ -44,6 +44,9 @@ A gauge-type display for just one or a few data items for the 'self' vessel shou
   ]
 }
 ````
+
+Result is delta stream with just speedThroughWater and depth.belowTransducer for the local boat.
+
 >From Rob:I think the message format can be improved, and be more standardised with a variation on the current delta format. This would allow for the subscribe, unsubscribe, and command use cases, plus allow for combination messages
 ```JavaScript
 {
@@ -65,9 +68,8 @@ A gauge-type display for just one or a few data items for the 'self' vessel shou
                 }
          ]
 }
+```
 
-
-Result is delta stream with just speedThroughWater and depth.belowTransducer for the local boat.
 
 ### Map display with all known vessel positions & directions, served over 3G cellular connection
 
