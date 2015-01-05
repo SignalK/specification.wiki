@@ -69,6 +69,7 @@ Result is delta stream with just speedThroughWater and depth.belowTransducer for
          ]
 }
 ```
+To try to send the above as a GET url will become difficult for large requests, so I suspect the GET method will be limited to simple requests only. Ive been experimenting with a REST url for GET subscriptions, so you request /signalk/subscribe/vessels/self/navigation?period=1000 and the results are transmitted over the (session) associated websocket. This allows dynamic changes via REST calls and is very simple to use from command line etc.
 
 
 ### Map display with all known vessel positions & directions, served over 3G cellular connection
