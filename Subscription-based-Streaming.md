@@ -44,6 +44,29 @@ A gauge-type display for just one or a few data items for the 'self' vessel shou
   ]
 }
 ````
+>From Rob:I think the message format can be improved, and be more standardised with a variation on the current delta format. This would allow for the subscribe, unsubscribe, and command use cases, plus allow for combination messages
+```JavaScript
+{
+    "context": "vessels.230099999",
+    "updates": [...],
+    "subscribe": [
+        {
+                    "path": "navigation.logTrip",
+                    "interval": 60000
+                },
+         {
+                    "path": "navigation.speedThroughWater",
+                    "interval": 1000
+                }
+        ],
+     "unsubscribe": [
+        {
+                    "path": "environment.depth.belowTransducer",
+                }
+         ]
+}
+
+
 Result is delta stream with just speedThroughWater and depth.belowTransducer for the local boat.
 
 ### Map display with all known vessel positions & directions, served over 3G cellular connection
