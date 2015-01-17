@@ -81,7 +81,7 @@ The REST calls are also consistent with the REST api calls, eg /signalk/api/vess
 {
   "type": "subscribe",
   "interval": 120000 "paths": [
-    "navigation.speedThroughWater",
+    "navigation.position",
     "environment.depth.belowTransducer"
   ]
 }
