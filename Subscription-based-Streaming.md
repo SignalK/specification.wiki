@@ -4,32 +4,59 @@
 # Introduction
 By default a Signal K server will provide a new websocket client with a delta stream of the full json data tree, once per second. eg
 `/signalk/stream`
-will provide the delta stream, every 1 sec. This equates to a subscription for context=vessels.* with a period of 1000 milliseconds. You may get data for several vessels (AIS data feed).
+will provide the delta stream, every 1 sec. This equates to a subscription for context=vessels.* with a period of 1000 milliseconds. You may get data for several vessels (AIS data feed). 
 
-The websocket url supports the following additional capabilities:
+There are many use cases where you do not want the whole update stream but part thereof. The recommended way to adjust the subscription to the required criteria is by sending a json message over the websocket:
+
+This makes it consistent with the delta format, and allows dynamic changing of subscriptions over time, which is not possible with the REST interface
+
+```json
+{
+    "context": "vessels.230099999",
+    "subscribe": [
+        {
+                    "path": "navigation.speedThroughWater",
+                    "period": 1000,
+                    "format": delta,
+                    "policy": "maximum",
+                    "minPeriod": 200
+                },
+         {
+                    "path": "navigation.logTrip",
+                    "period": 10000
+                }
+        ],
+     "unsubscribe": [
+        {
+                    "path": "environment.depth.belowTransducer",
+                }
+         ]
+}
+```
+
+* `path=[path.to.key]` is appended to the context to specify subsets of the context. 
+* `period=[millisecs]` becomes the transmission rate, eg every `period/1000` seconds.
+* `format=[delta|full]` specifies delta or full format. Delta format is provided by default
+* `policy=[immediate|maximum|periodic]`
+ * `immediate` means send all changes as fast as they are received, but no faster than `minPeriod`. By default the reply to this policy will contain the current data for the subscription so that the client has an immediate copy of the current state of the server.
+ * `maximum` means use `immediate` policy, but if no changes are received before `period`, then resend the last known values.
+ * `periodic` means simply send the last known values every period. This is the default.
+* `minPeriod=[millisecs]` becomes the fastest transmission rate allowed, eg every `minPeriod/1000` seconds. This is only relevant for policy='immediate' below to avoid swamping the client
+
+For convienience the websocket url supports the following parameters:
+
 * the path beyond the `signalk/stream` becomes the context. By default it is `vessels`, eg all
-* the parameter `path=[path/to/key]` is appended to the context to specify subsets of the context. `path` can be added many times.
+* the parameter `path=[path.to.key]` is appended to the context to specify subsets of the context. `path` can be added many times.
 * the parameter `period=[millisecs]` becomes the transmission rate, eg every `period/1000` seconds.
 * the parameter `format=[delta|full]` specifies delta or full format. Delta format is provided by default
 * the parameter `policy=[immediate|maximum|periodic]`
- * `immediate` means send all changes as fast as they are received, but no faster than `minPeriod`
+ * `immediate` means send all changes as fast as they are received, but no faster than `minPeriod`. By default the reply to this policy will contain the current data for the subscription so that the client has an immediate copy of the current state of the server.
  * `maximum` means use `immediate` policy, but if no changes are received before `period`, then resend the last known values.
- * `periodic` means simply send the last known values every period.
+ * `periodic` means simply send the last known values every period. This is the default.
 * the parameter `minPeriod=[millisecs]` becomes the fastest transmission rate allowed, eg every `minPeriod/1000` seconds. This is only relevant for policy='immediate' below to avoid swamping the client
-These two give you all the data the server receives with as high update rate as the original sources provide - all updates are passed on. 
 
-There are however several use cases where you do not want the whole update stream but part thereof. You may also want to request derived data, for example depth below keel calculated from depth below transducer and transducer and keel depth.
 
-As the streaming connection is WebSocket there are three possible ways to parameterize the connection:
-* set up different url paths for different stream content
-* use query parameters (WS initial connection is a GET; limited by url length, but easy to use)
-* pass (json) commands upstream to the server
-
-Different url paths is not really a feasible solution because of the combinatorial nature of the different parameters. In effect it would be the same as query parameters.
-
-A subscription stream (a stream that starts with no subscriptions and nothing sent to the client) is opened with a url with `stream=subscribe` parameter.
-
->from Teppo:Below you will find solution proposals for different use cases in url and json command format. I think both may prove useful, for example url is a lot easier to use from the command line. I also think that we should create a SignalK Javascript client library that would accept the subscription commands and the connection would emit events such as 
+>from Teppo: I  think that we should create a SignalK Javascript client library that would accept the subscription commands and the connection would emit events such as 
 * connection
 * disconnnection
 * reconnection
@@ -44,45 +71,28 @@ A subscription stream (a stream that starts with no subscriptions and nothing se
 
 A gauge-type display for just one or a few data items for the 'self' vessel should be able to specify that it only wants those items for the self vessel.
 
-`/signalk/stream?context=self&stream=delta&path=navigation.speedThroughWater&path=environment.depth.belowTransducer`
+`/signalk/stream/vessels/self?path=navigation.speedThroughWater&path=environment.depth.belowTransducer`
 
-```JavaScript
+The result is delta stream with just speedThroughWater and depth.belowTransducer for the local boat, with default `&format=delta&period=1000&policy=periodic`
+
+This can also be achieved by a default websocket connection ``/signalk/stream`, then sending a json message:
+```Json
 {
-  "type": "subscribe",
-  "context": "self",
-  "paths": [
-    "navigation.speedThroughWater",
-    "environment.depth.belowTransducer"
-  ]
-}
-````
-
-Result is delta stream with just speedThroughWater and depth.belowTransducer for the local boat.
-
->From Rob:I think the message format can be improved, and be more standardised with a variation on the current delta format. This would allow for the subscribe, unsubscribe, and command use cases, plus allow for combination messages
-```JavaScript
-{
-    "context": "vessels.230099999",
-    "updates": [...],
-    "subscribe": [
+  "context": "vessels.self",
+  "subscribe": [
         {
                     "path": "navigation.logTrip",
-                    "interval": 60000
                 },
          {
                     "path": "navigation.speedThroughWater",
-                    "interval": 1000
                 }
         ],
-     "unsubscribe": [
-        {
-                    "path": "environment.depth.belowTransducer",
-                }
-         ]
 }
-```
-To try to send the above as a GET url will become difficult for large requests, so I suspect the GET method will be limited to simple requests only. Ive been experimenting with a REST url for GET subscriptions, so you request /signalk/subscribe/vessels/self/navigation?period=1000 and the results are transmitted over the (session) associated websocket. This allows dynamic changes via REST calls and is very simple to use from command line etc.
-The REST calls are also consistent with the REST api calls, eg /signalk/api/vessels/self/navigation, and nicely handle /signalk/unsubscribe, /signalk/command etc
+````
+The json format mirrors the REST format, with the REST parameters mapped to json attributes. 
+To send the above as a REST url will become difficult for complex requests, and will be very difficult to support dynamic addition of displays from the client so I suspect the GET method will be limited to simple requests only. 
+
+The json format is also viable over a simple TCP or serial transport, and is supported as the primary subscription method.
 
 
 ### Map display with all known vessel positions & directions, served over 3G cellular connection
