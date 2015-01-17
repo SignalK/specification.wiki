@@ -2,11 +2,21 @@
 
 
 # Introduction
-By default a Signal K server will provide a new websocket client with a delta stream of the full json data tree. eg
+By default a Signal K server will provide a new websocket client with a delta stream of the full json data tree, once per second. eg
 `/signalk/stream`
-will provide the delta stream. This equates to a subscription for 'vessels.*`
+will provide the delta stream, every 1 sec. This equates to a subscription for context=vessels.* with a period of 1000 milliseconds. You may get data for several vessels (AIS data feed).
 
-These two give you all the data the server receives with as high update rate as the original sources provide - all updates are passed on. You may get data for several vessels (AIS data feed).
+The websocket url supports the following additional capabilities:
+* the path beyond the `signalk/stream` becomes the context. By default it is `vessels`, eg all
+* the parameter `path=[path/to/key]` is appended to the context to specify subsets of the context. `path` can be added many times.
+* the parameter `period=[millisecs]` becomes the transmission rate, eg every `period/1000` seconds.
+* the parameter `format=[delta|full]` specifies delta or full format. Delta format is provided by default
+* the parameter `policy=[immediate|maximum|periodic]`
+ * `immediate` means send all changes as fast as they are received, but no faster than `minPeriod`
+ * `maximum` means use `immediate` policy, but if no changes are received before `period`, then resend the last known values.
+ * `periodic` means simply send the last known values every period.
+* the parameter `minPeriod=[millisecs]` becomes the fastest transmission rate allowed, eg every `minPeriod/1000` seconds. This is only relevant for policy='immediate' below to avoid swamping the client
+These two give you all the data the server receives with as high update rate as the original sources provide - all updates are passed on. 
 
 There are however several use cases where you do not want the whole update stream but part thereof. You may also want to request derived data, for example depth below keel calculated from depth below transducer and transducer and keel depth.
 
