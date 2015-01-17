@@ -17,7 +17,7 @@ This makes it consistent with the delta format, and allows dynamic changing of s
         {
                     "path": "navigation.speedThroughWater",
                     "period": 1000,
-                    "format": delta,
+                    "format": "delta",
                     "policy": "maximum",
                     "minPeriod": 200
                 },
@@ -34,7 +34,7 @@ This makes it consistent with the delta format, and allows dynamic changing of s
 }
 ```
 
-* `path=[path.to.key]` is appended to the context to specify subsets of the context. 
+* `path=[path.to.key]` is appended to the context to specify subsets of the context. The path value can use jsonPath syntax.
 * `period=[millisecs]` becomes the transmission rate, eg every `period/1000` seconds.
 * `format=[delta|full]` specifies delta or full format. Delta format is provided by default
 * `policy=[immediate|maximum|periodic]`
@@ -46,15 +46,11 @@ This makes it consistent with the delta format, and allows dynamic changing of s
 For convienience the websocket url supports the following parameters:
 
 * the path beyond the `signalk/stream` becomes the context. By default it is `vessels`, eg all
-* the parameter `path=[path.to.key]` is appended to the context to specify subsets of the context. `path` can be added many times.
-* the parameter `period=[millisecs]` becomes the transmission rate, eg every `period/1000` seconds.
-* the parameter `format=[delta|full]` specifies delta or full format. Delta format is provided by default
+* the parameter `path=[path.to.key]`. It can be added many times.
+* the parameter `period=[millisecs]` 
+* the parameter `format=[delta|full]` 
 * the parameter `policy=[immediate|maximum|periodic]`
- * `immediate` means send all changes as fast as they are received, but no faster than `minPeriod`. By default the reply to this policy will contain the current data for the subscription so that the client has an immediate copy of the current state of the server.
- * `maximum` means use `immediate` policy, but if no changes are received before `period`, then resend the last known values.
- * `periodic` means simply send the last known values every period. This is the default.
-* the parameter `minPeriod=[millisecs]` becomes the fastest transmission rate allowed, eg every `minPeriod/1000` seconds. This is only relevant for policy='immediate' below to avoid swamping the client
-
+* the parameter `minPeriod=[millisecs]`
 
 >from Teppo: I  think that we should create a SignalK Javascript client library that would accept the subscription commands and the connection would emit events such as 
 * connection
@@ -81,7 +77,7 @@ This can also be achieved by a default websocket connection ``/signalk/stream`, 
   "context": "vessels.self",
   "subscribe": [
         {
-                    "path": "navigation.logTrip",
+                    "path": "environment.depth.belowTransducer",
                 },
          {
                     "path": "navigation.speedThroughWater",
@@ -89,47 +85,59 @@ This can also be achieved by a default websocket connection ``/signalk/stream`, 
         ],
 }
 ````
-The json format mirrors the REST format, with the REST parameters mapped to json attributes. 
-To send the above as a REST url will become difficult for complex requests, and will be very difficult to support dynamic addition of displays from the client so I suspect the GET method will be limited to simple requests only. 
+The REST format mirrors the json format, with the REST parameters mapped to json attributes. 
+To send the above as a REST url will become difficult for complex requests, and will be very difficult to support dynamic addition of display componentss from the client so I suspect the GET method will be limited to simple requests only. 
 
-The json format is also viable over a simple TCP or serial transport, and is supported as the primary subscription method.
+The json format is also viable over a simple TCP or serial transport, and is therefore supported as the primary subscription method.
 
 
 ### Map display with all known vessel positions & directions, served over 3G cellular connection
 
-`/signalk/stream?stream=tree&path=navigation.position&path=navigation.courseOverGround&interval=120000`
+`/signalk/stream?format=full&path=*.navigation.position&path=*.navigation.courseOverGround&period=120000`
 
 ```JavaScript
 {
-  "type": "subscribe",
-  "interval": 120000 "paths": [
-    "navigation.position",
-    "environment.depth.belowTransducer"
-  ]
+    "context": "vessels.*",
+    "subscribe": [
+        {
+                    "path": "navigation.position",
+                    "period": 120000,
+                    "format": "full",
+                    "policy": "periodic"
+                },
+         {
+                   "path": "navigation.courseOverGround",
+                    "period": 120000,
+                    "format": "full",
+                    "policy": "periodic"
+                }
+        ]
 }
 ````
 The result is a complete SignalK data tree with just position and courseOverGround branches for all known vessels, sent every 2 minutes (120 seconds) even if no data has been updated.
 
 ### Position of a certain vessel, once per minute at most
-`/signalk/stream?stream=delta&context=vessels.230029970&path=navigation.position&mininterval=60000`
+`/signalk/stream/vessels/230029970?format=delta&path=navigation.position&minPeriod=60000&policy=immediate`
 
 ```JavaScript
 {
-  "type": "subscribe",
-  "mininterval": 60000,
-  "context": "vessels.230029970"
-  "paths": [
-    "navigation.speedThroughWater",
-    "environment.depth.belowTransducer"
-  ]
+    "context": "vessels.230029970",
+    "subscribe": [
+        {
+                    "path": "navigation.position",
+                    "minPeriod": 60000,
+                    "format": "delta",
+                    "policy": "immediate"
+                }
+        ]
 }
 ````
 
-The result will be delta position messages for vessel 230029970, broadcast with minumum interval of 60 seconds. Messages are delayed to meet the minimum interval with newer messages overriding the previous message in the buffer.
+The result will be delta position messages for vessel 230029970, broadcast whenever it changes, but with minumum interval of 60 seconds. Messages are delayed to meet the minimum interval with newer messages overriding the previous message in the buffer.
 
 ### Different update rates for different items
 
-Different update rates can be specified by using several subscription commands.
+Different update rates and other complex subscriptions are difficult using the REST interface as they can only be setup at initiation. They can be easily managed by sending json messages.
 
 ***
 
