@@ -18,7 +18,7 @@ This makes it consistent with the delta format, and allows dynamic changing of s
                     "path": "navigation.speedThroughWater",
                     "period": 1000,
                     "format": "delta",
-                    "policy": "maximum",
+                    "policy": "ideal",
                     "minPeriod": 200
                 },
          {
@@ -37,11 +37,11 @@ This makes it consistent with the delta format, and allows dynamic changing of s
 * `path=[path.to.key]` is appended to the context to specify subsets of the context. The path value can use jsonPath syntax.
 * `period=[millisecs]` becomes the transmission rate, eg every `period/1000` seconds.
 * `format=[delta|full]` specifies delta or full format. Delta format is provided by default
-* `policy=[immediate|maximum|periodic]`
- * `immediate` means send all changes as fast as they are received, but no faster than `minPeriod`. By default the reply to this policy will contain the current data for the subscription so that the client has an immediate copy of the current state of the server.
- * `maximum` means use `immediate` policy, but if no changes are received before `period`, then resend the last known values.
- * `periodic` means simply send the last known values every period. This is the default.
-* `minPeriod=[millisecs]` becomes the fastest transmission rate allowed, eg every `minPeriod/1000` seconds. This is only relevant for policy='immediate' below to avoid swamping the client
+* `policy=[instant|ideal|fixed]`
+ * `instant` means send all changes as fast as they are received, but no faster than `minPeriod`. By default the reply to this policy will contain the current data for the subscription so that the client has an immediate copy of the current state of the server.
+ * `ideal` means use `instant` policy, but if no changes are received before `period`, then resend the last known values.
+ * `fixed` means simply send the last known values every period. This is the default.
+* `minPeriod=[millisecs]` becomes the fastest transmission rate allowed, eg every `minPeriod/1000` seconds. This is only relevant for policy='instant' below to avoid swamping the client
 
 For convienience the websocket url supports the following parameters:
 
@@ -49,7 +49,7 @@ For convienience the websocket url supports the following parameters:
 * the parameter `path=[path.to.key]`. It can be added many times.
 * the parameter `period=[millisecs]` 
 * the parameter `format=[delta|full]` 
-* the parameter `policy=[immediate|maximum|periodic]`
+* the parameter `policy=[instant|ideal|fixed]`
 * the parameter `minPeriod=[millisecs]`
 
 >from Teppo: I  think that we should create a SignalK Javascript client library that would accept the subscription commands and the connection would emit events such as 
@@ -69,7 +69,7 @@ A gauge-type display for just one or a few data items for the 'self' vessel shou
 
 `/signalk/stream/vessels/self?path=navigation.speedThroughWater&path=environment.depth.belowTransducer`
 
-The result is delta stream with just speedThroughWater and depth.belowTransducer for the local boat, with default `&format=delta&period=1000&policy=periodic`
+The result is delta stream with just speedThroughWater and depth.belowTransducer for the local boat, with default `&format=delta&period=1000&policy=fixed`
 
 This can also be achieved by a default websocket connection ``/signalk/stream`, then sending a json message:
 ```Json
@@ -103,13 +103,13 @@ The json format is also viable over a simple TCP or serial transport, and is the
                     "path": "navigation.position",
                     "period": 120000,
                     "format": "full",
-                    "policy": "periodic"
+                    "policy": "fixed"
                 },
          {
                    "path": "navigation.courseOverGround",
                     "period": 120000,
                     "format": "full",
-                    "policy": "periodic"
+                    "policy": "fixed"
                 }
         ]
 }
@@ -117,7 +117,7 @@ The json format is also viable over a simple TCP or serial transport, and is the
 The result is a complete SignalK data tree with just position and courseOverGround branches for all known vessels, sent every 2 minutes (120 seconds) even if no data has been updated.
 
 ### Position of a certain vessel, once per minute at most
-`/signalk/stream/vessels/230029970?format=delta&path=navigation.position&minPeriod=60000&policy=immediate`
+`/signalk/stream/vessels/230029970?format=delta&path=navigation.position&minPeriod=60000&policy=instant`
 
 ```JavaScript
 {
@@ -127,7 +127,7 @@ The result is a complete SignalK data tree with just position and courseOverGrou
                     "path": "navigation.position",
                     "minPeriod": 60000,
                     "format": "delta",
-                    "policy": "immediate"
+                    "policy": "instant"
                 }
         ]
 }
