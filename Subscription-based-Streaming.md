@@ -2,7 +2,9 @@
 
 
 # Introduction
-The first two Signalk streaming methods consist of streaming all the data either as a full json data tree or as delta updates.
+By default a Signal K server will provide a new websocket client with a delta stream of the full json data tree. eg
+`/signalk/stream`
+will provide the delta stream. This equates to a subscription for 'vessels.*`
 
 These two give you all the data the server receives with as high update rate as the original sources provide - all updates are passed on. You may get data for several vessels (AIS data feed).
 
