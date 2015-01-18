@@ -37,7 +37,9 @@ This makes it consistent with the delta format, and allows dynamic changing of s
 * `path=[path.to.key]` is appended to the context to specify subsets of the context. The path value can use jsonPath syntax.
 * `period=[millisecs]` becomes the transmission rate, eg every `period/1000` seconds.
 * `format=[delta|full]` specifies delta or full format. Delta format is provided by default
+
 >from Teppo: see suggestion above for doing this with a query param
+
 * `policy=[instant|ideal|fixed]`
  * `instant` means send all changes as fast as they are received, but no faster than `minPeriod`. By default the reply to this policy will contain the current data for the subscription so that the client has an immediate copy of the current state of the server.
  * `ideal` means use `instant` policy, but if no changes are received before `period`, then resend the last known values.
@@ -48,6 +50,7 @@ This makes it consistent with the delta format, and allows dynamic changing of s
 For convienience the websocket url supports the following parameters:
 
 >from Teppo: I prefer query parameters, as they are a lot easier to work with in node land. For path parameter works for multiple values (as stated below). The only thing I would consider different paths for is the type of stream, eg. signalk/stream/delta signalk/stream/tree.
+
 * the path beyond the `signalk/stream` becomes the context. By default it is `vessels`, eg all
 * the parameter `path=[path.to.key]`. It can be added many times.
 * the parameter `period=[millisecs]` 
