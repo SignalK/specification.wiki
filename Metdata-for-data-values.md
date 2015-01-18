@@ -13,8 +13,11 @@ Each data key should have an optional ```.settings``` object. This holds data in
 {
   "displayName": "Tachometer, Engine 1",
   "shortName": "RPM",
+  "warnMethod": "visual",
+  "alarmMethod": "sound",
   "zones": {
-    [0, 4000, "background"],
+    [0, 500, "alarm"]
+    [500, 3000, "normal"],
     [3000, 3500, "warn"],
     [3500, 4000, "alarm"]
   }
@@ -22,19 +25,21 @@ Each data key should have an optional ```.settings``` object. This holds data in
 ```
 Since the settings object is always the same, the tachometer can now limit its range, and display green,yellow,red sectors. The generic gauge can now perform this role, with correct labels etc.
 
-The alarms problem is also improved, as the server can run a background process to monitor any key that has a ```.settings``` object, and raise a generic alarm event. By recursing the tree the alarm monitoring can find the source (engine1), giving the alarm automatic context.
+The alarms problem is also improved, as the server can run a background process to monitor any key that has a ```.settings``` object, and raise a generic alarm event. By recursing the tree the alarm monitoring can find the source (engine1), giving the alarm context.
 
-The alarms functionality then becomes generic, and grows with the spec. This is maybe the case for other functionality also.
+The alarms functionality then becomes generic, and grows with the spec. This is may be the case for other functionality also.
 
 ###Default configuration
 
 Other than a few stanard keys it is unlikely that the .settings can have global defaults, as it is very vessel specific. eg a sail boat will have speeds from 0-15kts, a ski boat will have 0-50kts. So the values will have to be configured by the user on the individual vessel as required.
 
-It is probably possible to have profiles that set a range of default .settings, eg sail vessel, or motor vessel, and if two vessels have the same engine, then the profiles will also tend to be the same.
+It is probably possible to have profiles that set a range of default .settings, eg sail vessel, or motor vessel, and if two vessels have the same engine, then the engine profiles will also tend to be the same.
 
 ###Other benefits
 
 The common profiles should be exportable and importable. This would allow manufacturers or other users to create profiles for specific products or use cases, which could then be imported to a vessel.
 
 This may also have possibilities for race control or charter management. For instance a limit on lat/lon would raise an 'Out of Bounds' email on a charter vessel.
+
+A lot of the current max/min/alarm values could be removed to simplify and standardise the spec.
 
