@@ -15,33 +15,41 @@ So we need a structure that provides a flexible way to hold lots of sub-items. T
 So instead we simply put the individual temperature objects in as children of `temperature`
 
 ```
-'temperature': {
-  'air': 'n2k1-12-0',
-  'water': 'n2k1-12-1',
-  'n2k1-12-0': {
-    'value': 26.7,
-    'source': {
-      'label': 'Outside Ambient, Masthead',
-      'source': '/dev/ttyUSB1',
-      'timestamp': '2014-08-15-16:00:00.081'
+{
+    "temperature": {
+        "air": {
+            "value": 26.7,
+            "source": "../n2k1-12-0"
+        },
+        "water": {
+            "value": 18.2,
+            "source": "../n2k1-12-1"
+        },
+        "n2k1-12-0": {
+            "value": 26.7,
+            "source": {
+                "label": "Outside Ambient Masthead",
+                "source": "/dev/ttyUSB1",
+                "timestamp": "2014-08-15-16: 00: 00.081"
+            }
+        },
+        "n2k1-12-1": {
+            "value": 18.2,
+            "source": {
+                "label": "WaterTemperature",
+                "source": "/dev/ttyUSB1",
+                "timestamp": "2014-08-15-16: 00: 00.081"
+            }
+        },
+        "n2k2-201-0": {
+            "value": 66.7,
+            "source": {
+                "label": "EngineRoom",
+                "source": "/dev/ttyUSB2",
+                "timestamp": "2014-08-15-16: 00: 00.081"
+            }
+        }
     }
-  },
-  'n2k1-12-1': {
-    'value': 18.2,
-    'source': {
-      'label': 'Water Temperature',
-      'source': '/dev/ttyUSB1',
-      'timestamp': '2014-08-15-16:00:00.081'
-    }
-  },
-  'n2k2-201-0': {
-    'value': 66.7,
-    'source': {
-      'label': 'Engine Room',
-      'source': '/dev/ttyUSB2',
-      'timestamp': '2014-08-15-16:00:00.081'
-    }
-  }
 }
 ```
 
