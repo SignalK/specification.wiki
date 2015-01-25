@@ -14,7 +14,7 @@ So we need a structure that provides a flexible way to hold lots of sub-items. T
 
 So instead we simply put the individual temperature objects in as children of `temperature`
 
-```
+```json
 {
     "temperature": {
         "air": {
@@ -55,7 +55,7 @@ So instead we simply put the individual temperature objects in as children of `t
 
 This scheme allows for both well-known keys `temp.air` and vessel specific `temp.aftFreezer`. It is also valid in the following form:
 
-```
+```json
 {
     "temperature": {
         "air": {
@@ -112,23 +112,23 @@ In signal K we can leverage the above method and simply store all the devices in
 If its the first value for the key, it becomes the default value and looks like this:
 
 ```json
-{"vessels":
-    {"self":
-        {"navigation":
-            {"courseOverGroundTrue":
-                {
-		    "value": 102.29,
-		    "source": "actisense-115-129026",
-		    "actisense-115-129026": {
-		      "value": 102.29,
-		      "bus": "/dev/actisense",
-		      "timestamp": "2014-08-15-16: 00: 01.083",
-		      "src": "115",
-		      "pgn": "129026"
-		    }
-		}
-	    }
-	}
+{
+    "vessels": {
+        "self": {
+            "navigation": {
+                "courseOverGroundTrue": {
+                    "value": 102.29,
+                    "source": "actisense-115-129026",
+                    "actisense-115-129026": {
+                        "value": 102.29,
+                        "bus": "/dev/actisense",
+                        "timestamp": "2014-08-15-16: 00: 01.083",
+                        "src": "115",
+                        "pgn": "129026"
+                    }
+                }
+            }
+        }
     }
 }
 ```
