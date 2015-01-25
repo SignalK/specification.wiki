@@ -2,6 +2,7 @@
 title: Message formats
 layout: page
 ---
+
 There are two use cases for multiple data:
 * Multiple versions of a common device - eg two engines
 * Multiple devices providing duplicate data - multiple values for the same signalk key from different sensors, eg COG from both compass and gps 
