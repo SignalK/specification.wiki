@@ -29,29 +29,75 @@ So instead we simply put the individual temperature objects in as children of `t
             "value": 26.7,
             "source": {
                 "label": "Outside Ambient Masthead",
-                "source": "/dev/ttyUSB1",
+                "bus": "/dev/ttyUSB1",
                 "timestamp": "2014-08-15-16: 00: 00.081"
             }
         },
         "n2k1-12-1": {
             "value": 18.2,
             "source": {
-                "label": "WaterTemperature",
-                "source": "/dev/ttyUSB1",
+                "label": "Water Temperature",
+                "bus": "/dev/ttyUSB1",
                 "timestamp": "2014-08-15-16: 00: 00.081"
             }
         },
         "n2k2-201-0": {
             "value": 66.7,
             "source": {
-                "label": "EngineRoom",
-                "source": "/dev/ttyUSB2",
+                "label": "Engine Room",
+                "bus": "/dev/ttyUSB2",
                 "timestamp": "2014-08-15-16: 00: 00.081"
             }
         }
     }
 }
 ```
+
+This scheme allows for both well-known keys `temp.air` and vessel specific `temp.aftFreezer`. It is also valid in the following form:
+
+```
+{
+    "temperature": {
+        "air": {
+            "value": 26.7,
+            "source": "n2k1-12-0",
+            "n2k1-12-0": {
+                "value": 26.7,
+                "source": {
+                    "label": "Outside Ambient Masthead",
+                    "bus": "/dev/ttyUSB1",
+                    "timestamp": "2014-08-15-16: 00: 00.081"
+                }
+            }
+        },
+        "water": {
+            "value": 18.2,
+            "source": "n2k1-12-1",
+            "n2k1-12-1": {
+                "value": 18.2,
+                "source": {
+                    "label": "Water Temperature",
+                    "bus": "/dev/ttyUSB1",
+                    "timestamp": "2014-08-15-16: 00: 00.081"
+                }
+            }
+        },
+        "aftMainFreezer": {
+            "value": 18.2,
+            "source": "n2k1-12-1",
+            "n2k2-201-0": {
+                "value": 66.7,
+                "source": {
+                    "label": "Aft main freezer",
+                    "bus": "/dev/ttyUSB2",
+                    "timestamp": "2014-08-15-16: 00: 00.081"
+                }
+            }
+        }
+    }
+}
+```
+It maintains the primary requirement that a given data value have a fixed and unique uri, but gives flexibility in the structure and complexities of data. It also fulfils the requirement for discovery of data keys, vessel specific sources, and provides the ability to navigate the structure in a consistent progamatical way.
 
 ###Multiple devices providing duplicate data
 
@@ -61,7 +107,7 @@ All the incoming values may well be valid in their own context, and it is feasib
 
 Hence discarding or averaging is not a solution, and since signalk is unable to derive the best way to handle multiple values it must always fall to a default action, with human over-ride when needed. 
 
-In signal K we simply store all the devices in the tree under the main item, and have the main items `source` reference the options. Lets consider this for `courseOverGroundTrue`
+In signal K we can leverage the above method and simply store all the devices in the tree under the main item, and have the main items `source` reference the options. Lets consider this for `courseOverGroundTrue`
 
 If its the first value for the key, it becomes the default value and looks like this:
 
