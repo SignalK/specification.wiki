@@ -2,6 +2,12 @@
 title: Message formats
 layout: page
 ---
+There are two use cases for multiple data:
+* Multiple versions of a common device - eg two engines
+* Multiple devices providing duplicate data - multiple values for the same signalk key from different sensors, eg COG from both compass and gps 
+
+###Multiple versions of a common device
+Lets assume we have data.temp
 
 ###Multiple devices providing duplicate data
 
@@ -11,7 +17,7 @@ All the incoming values may well be valid in their own context, and it is feasib
 
 Hence discarding or averaging is not a solution, and since signalk is unable to derive the best way to handle multiple values it must always fall to a default action, with human over-ride when needed. 
 
-In signal K we simply store all the options in the tree, and have the main 'source' reference the options.
+In signal K we simply store all the devices in the tree under the main item, and have the main items `source` reference the options. Lets consider this for `courseOverGroundTrue`
 
 If its the first value for the key, it becomes the default value and looks like this:
 
@@ -25,7 +31,7 @@ If its the first value for the key, it becomes the default value and looks like 
 		    "source": "actisense-115-129026",
 		    "actisense-115-129026": {
 		      "value": 102.29,
-		      "source": "/dev/actisense",
+		      "bus": "/dev/actisense",
 		      "timestamp": "2014-08-15-16: 00: 01.083",
 		      "src": "115",
 		      "pgn": "129026"
@@ -36,6 +42,7 @@ If its the first value for the key, it becomes the default value and looks like 
     }
 }
 ```
+It has come from device `actisense-115-129026`, where further details can be found.
 
 If another value with different source arrives, we add the source with a unique name, so both values are in there - if its our preferred source (from persistent config) we auto-switch to it, otherwise we just record it. It look like this:
 
@@ -48,24 +55,24 @@ If another value with different source arrives, we add the source with a unique 
 		  "source": "actisense-115-129026",
 		  "nmea1-GP-RMC": {
 		      "value": 99.2900009155,
-		      "source": "/dev/ttyUSB1",
+		      "bus": "/dev/ttyUSB1",
 		      "timestamp": "2014-08-15-16: 00: 00.081"
 		  },
 		  "nmea0-GP-RMA": {
 		      "value": 99.90234,
-		      "source": "/dev/ttyUSB0",
+		      "bus": "/dev/ttyUSB0",
 		      "timestamp": "2014-08-15-16: 00: 00.081"
 		  },
 		  "actisense-115-129026": {
 		      "value": 102.29,
-		      "source": "/dev/actisense",
+		      "bus": "/dev/actisense",
 		      "timestamp": "2014-08-15-16: 00: 01.083",
 		      "src": "115",
 		      "pgn": "129026"
 		  },
 		  "actisense-201-130577": {
 		      "value": 102.29,
-		      "source": "/dev/actisense",
+		      "bus": "/dev/actisense",
 		      "timestamp": "2014-08-15-16: 00: 00.085",
 		      "src": "201",
 		      "pgn": "130577"
@@ -80,12 +87,12 @@ If another value with different source arrives, we add the source with a unique 
 Now simple rules can apply to obtain the default, or any specific value:
 
 * The implementation must ensure that the `key.value` holds an appropriate value. This will be easy if there is only one, and 'will probably be user configured if more.
-* The 'source' value is a key to the current entry in the object.
-* To see all the entries, use the REST api or subscribe to the parent object. A given device may choose to subscribe to a specific entry in the object, allowing multiple displays or users of the various values.
+* The 'source' value is a reference key to the current entry in the object, and can be a relative or absolute signalk key.
+* To see all the entries, use the REST api or subscribe to the parent object. A given device may choose to subscribe to a specific entry in the object, allowing multiple displays or users of the various values. (There will shortly be a query message so that this can also be done via json messages)
 
 ###Unique names
 
-The identifer is constructed as follows:
+The identifer for each device should be unique, and possibly  constructed as follows:
 
     n2k: producerid-pgn-sourceid (producer id from server configuration, others from n2k data) - NOTE: will change, currently under discussion.
     nmea0183: producerid-talkerid-sentence (like n2k)
