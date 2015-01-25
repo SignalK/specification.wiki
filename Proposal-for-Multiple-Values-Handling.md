@@ -8,7 +8,42 @@ There are two use cases for multiple data:
 * Multiple devices providing duplicate data - multiple values for the same signalk key from different sensors, eg COG from both compass and gps 
 
 ###Multiple versions of a common device
-Lets assume we have data.temp
+Lets assume we have `data.temp` (temperature). There are many versions of temperature: air, water, engineRoom, fridge, freezer, main cabin, etc. Some are well-known, and in common usage, some will be very vessel specific.
+
+So we need a structure that provides a flexible way to hold lots of sub-items. The simple solution is an array of `temperature` objects however https://github.com/SignalK/specification/wiki/Arrays-are-Evil.
+
+So instead we simply put the individual temperature objects in as children of `temperature`
+
+```
+'temperature': {
+  'air': 'n2k1-12-0',
+  'water': 'n2k1-12-1',
+  'n2k1-12-0': {
+    'value': 26.7,
+    'source': {
+      'label': 'Outside Ambient, Masthead',
+      'source': '/dev/ttyUSB1',
+      'timestamp': '2014-08-15-16:00:00.081'
+    }
+  },
+  'n2k1-12-1': {
+    'value': 18.2,
+    'source': {
+      'label': 'Water Temperature',
+      'source': '/dev/ttyUSB1',
+      'timestamp': '2014-08-15-16:00:00.081'
+    }
+  },
+  'n2k2-201-0': {
+    'value': 66.7,
+    'source': {
+      'label': 'Engine Room',
+      'source': '/dev/ttyUSB2',
+      'timestamp': '2014-08-15-16:00:00.081'
+    }
+  }
+}
+```
 
 ###Multiple devices providing duplicate data
 
