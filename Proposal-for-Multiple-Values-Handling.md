@@ -174,11 +174,17 @@ If another value with different source arrives, we add the source with a unique 
 }
 ``` 
 
+### Rules
+
 Now simple rules can apply to obtain the default, or any specific value:
 
 * The implementation must ensure that the `key.value` holds an appropriate value. This will be easy if there is only one, and 'will probably be user configured if more.
-* The 'source' value is a reference key to the current entry in the object, and can be a relative or absolute signalk key.
-* To see all the entries, use the REST api or subscribe to the parent object. A given device may choose to subscribe to a specific entry in the object, allowing multiple displays or users of the various values. (There will shortly be a query message so that this can also be done via json messages)
+* If the `source` value is `string` then it is a reference key to the source object, and can be a relative or absolute signalk key.
+* The `source` (as a reference) also provides a mechanism to handle deprecated keys.
+* If the `source` value is a `json object` then it holds meta data on the source of the value.
+* Iterating the fields on the main object eg `temperature` allows all the sub-objects to be discovered
+
+To see all the entries, use the REST api or subscribe to the parent object. A given device may choose to subscribe to a specific entry in the object, allowing multiple displays of the key, or users of the various values. (There will shortly be a query message so that this can also be done via json messages)
 
 ###Unique names
 
