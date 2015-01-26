@@ -184,9 +184,9 @@ To see all the entries, use the REST api or subscribe to the parent object. A gi
 
 ###Unique names
 
-The identifer for each device should be unique, and possibly  constructed as follows:
+The identifier for each device should be unique within the server, and possibly be constructed as follows:
 
-    n2k: producerid-pgn-sourceid (producer id from server configuration, others from n2k data) - NOTE: will change, currently under discussion.
+    n2k: producerid-sourceid-pgn (producer id from server configuration, others from n2k data) - NOTE: will change, currently under discussion.
     nmea0183: producerid-talkerid-sentence (like n2k)
     signalk: any valid string matching regex [a-zA-Z0-9-]. eg alphabet, hyphens, and 0 to 9 
 
