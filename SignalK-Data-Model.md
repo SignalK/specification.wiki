@@ -33,7 +33,7 @@ Navigation of the tree is accomplished in a similar way to any filesystem. `*` a
 ```
 Each node on the tree has several optional sub-nodes
 
-```
+```json
        "air": {
             "value": 26.7, # obvious really...
             "source": "../n2k1-12-0", # a uri to the source of the data, possibly even http://..
