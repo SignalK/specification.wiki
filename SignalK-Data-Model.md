@@ -42,4 +42,68 @@ Each node on the tree has several optional sub-nodes
 		"_owner" : "self",    // owner, surprisingly
 		"_group": "self"      // group
 	    }
-        }```
+        }
+```
+This introduces an important aspect. Any node name starting with `_` is normally stripped from output, especially off-vessel. This is a useful way of 'hiding' custom nodes that only relate to the specific instance of SignalK
+
+The `source` node is especially powerful. It has two forms, a json string, and a json object. The json string form above is a simple redirect, and can be any valid uri.
+
+The object form looks like this and holds meta-data on the source of the value
+```javascript
+        "source": {  
+              "value": 102.29,
+              "bus": "/dev/actisense",                  //the physicak transport reference
+              "timestamp": "2014-08-15-16: 00: 00.085", //time of reading
+              "src": "201",                             //n2k src field (for an n2k reading)
+              "pgn": "130577"                           //n2k pgn field
+          }
+```
+The `source` object will hold different data for different types of data. Obviously a weather forecast does not have a `pgn`, but might have a `url`
+
+There are a selection of messages that provide IO operations to the SignalK tree. Each array has objects with the `path` attribute in common. The basic verbs are
+```java script
+{
+    "context":"path.to.the.parent",
+     "list":[],       //list the keys of context.path, recursively
+     "get":[],        //get the object at context.path, recursively
+     "put":[],        //put (set) the object at context.path
+     "updates":[],    //result of a subscribe
+     "subscribe":[],  //request regular updates of context.path
+     "unsubscribe":[] //cancel subscription
+}
+```
+These all take a similar set of options including wildcards.
+
+And a typical request is
+```
+{
+  "context": "vessels.self",
+  "subscribe": [
+         {
+                    "path": "navigation.courseOverGroundTrue",
+                }
+        ],
+}
+```
+Resulting in a periodic message
+```javascript
+{
+    "vessels": {
+        "self": {
+            "navigation": {
+                "courseOverGroundTrue": {
+                    "value": 102.29,
+                    "source": "actisense-115-129026",
+                    "actisense-115-129026": {
+                        "value": 102.29,
+                        "bus": "/dev/actisense",
+                        "timestamp": "2014-08-15-16: 00: 01.083",
+                        "src": "115",
+                        "pgn": "129026"
+                    }
+                }
+            }
+        }
+    }
+}
+```
