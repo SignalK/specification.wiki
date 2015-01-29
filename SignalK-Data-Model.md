@@ -77,18 +77,18 @@ These all take a similar set of options including wildcards.
 
 And a typical request is
 
-```
+```javascript
 {
-  "context": "vessels.self",
-  "subscribe": [
+  "context": "vessels.self", //set the common topmost node, eg same as 'cd' to the directory
+  "subscribe": [             //the action verb, holds an array of objects 
          {
-                    "path": "navigation.courseOverGroundTrue",
+                    "path": "navigation.courseOverGroundTrue", //target for the verb to act on, path is relative from context, eg context.path
                 }
         ],
 }
 ```
-
-Resulting in a periodic message
+(Individual message formats are defined elsewhere)
+The above subscription results in a periodic message
 
 ```javascript
 {
@@ -110,4 +110,11 @@ Resulting in a periodic message
         }
     }
 }
+```
+Individual message formats are defined elsewhere, but all verbs have some common sub-nodes:
+
+```javascript
+    "inclAttr":[true|false] //default false, controls sending the _attr node
+    "inclSource":[true|false]  #default true, controls sending the source node
+    "followLinks":[true|false] #default true, controls resolution of relative source links.
 ```
