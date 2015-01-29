@@ -61,7 +61,8 @@ The object form looks like this and holds meta-data on the source of the value
 The `source` object will hold different data for different types of data. Obviously a weather forecast does not have a `pgn`, but might have a `url`
 
 There are a selection of messages that provide IO operations to the SignalK tree. Each array has objects with the `path` attribute in common. The basic verbs are
-```java script
+
+```javascript
 {
     "context":"path.to.the.parent",
      "list":[],       //list the keys of context.path, recursively
@@ -75,6 +76,7 @@ There are a selection of messages that provide IO operations to the SignalK tree
 These all take a similar set of options including wildcards.
 
 And a typical request is
+
 ```
 {
   "context": "vessels.self",
@@ -85,7 +87,9 @@ And a typical request is
         ],
 }
 ```
+
 Resulting in a periodic message
+
 ```javascript
 {
     "vessels": {
