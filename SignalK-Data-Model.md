@@ -114,7 +114,7 @@ The above subscription results in a periodic message
 Individual message formats are defined elsewhere, but all verbs have some common sub-nodes:
 
 ```javascript
-    "inclAttr":[true|false] //default false, controls sending the _attr node
-    "inclSource":[true|false]  #default true, controls sending the source node
-    "followLinks":[true|false] #default true, controls resolution of relative source links.
+    "inclAttr":[true|false]    //default false, controls sending the _attr node
+    "inclSource":[true|false]  //default true, controls sending the source node
+    "followLinks":[true|false] //default true, controls resolution of relative source links.
 ```
