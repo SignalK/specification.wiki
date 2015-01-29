@@ -5,7 +5,7 @@ The architecturel model for the SignalK model is based loosely on the UNIX model
 ```json
 {
     "vessels": {
-        "9334562": {
+        "self": {
             "version": "0.1",
             "name": "motu",
             "mmsi": "2345678",
@@ -13,7 +13,7 @@ The architecturel model for the SignalK model is based loosely on the UNIX model
             "timezone": "NZDT",
             "navigation": {
                 "state": { },
-                "headingTrue": {},
+                "courseOverGroundTrue": {},
                 "roll": { },
                 "rateOfTurn": {}
             }
@@ -34,8 +34,8 @@ Navigation of the tree is accomplished in a similar way to any filesystem. `*` a
 Each node on the tree has several optional sub-nodes
 
 ```javascript
-       "air": {
-            "value": 26.7,            //obvious really...
+       "courseOverGroundTrue": {
+            "value": 102.7,            //obvious really...
             "source": "../n2k1-12-0", // a uri to the source of the data, possibly even http://..
             "_system":{}              // the _system object is a virtual filesystem which exposes the underlying device
             "_attr":{                 // filesystem specific data, eg security, possibly more later
@@ -46,6 +46,22 @@ Each node on the tree has several optional sub-nodes
         }
 ```
 This introduces an important aspect. Any node name starting with `_` is normally stripped from output, especially off-vessel. This is a useful way of 'hiding' custom nodes that only relate to the specific instance of SignalK.
+
+The `source` node is very powerful. It has two forms, a json string, and a json object. The json string form above is a simple redirect, and can be any valid uri.
+
+The object form looks like this and holds meta-data on the source of the value
+```javascript
+        "source": "n2k1-12-0" //relative uri to the source object
+        "n2k1-12-0": {        //actual physical device that sends the readings
+              "value": 102.29,
+              "bus": "/dev/actisense",                  //the physical transport reference
+              "timestamp": "2014-08-15-16: 00: 00.085", //time of reading
+              "src": "201",                             //n2k src field (for an n2k reading)
+              "pgn": "130577"                           //n2k pgn field
+          }
+```
+The `source` object will hold different data for different types of data. Obviously a weather forecast does not have a `pgn`, but might have a `url`
+
 
 The `_system` allows access to the underlying device or server. In the same way as the `/proc` filesystem in Linux, this can expose data such as current users, subscriptions, RAM or CPU usage, or be used to query an n2k node
 ```javascript
@@ -64,20 +80,6 @@ The `_system` allows access to the underlying device or server. In the same way 
     ]
 }
 ```
-
-The `source` node is very powerful. It has two forms, a json string, and a json object. The json string form above is a simple redirect, and can be any valid uri.
-
-The object form looks like this and holds meta-data on the source of the value
-```javascript
-        "source": {  
-              "value": 102.29,
-              "bus": "/dev/actisense",                  //the physicak transport reference
-              "timestamp": "2014-08-15-16: 00: 00.085", //time of reading
-              "src": "201",                             //n2k src field (for an n2k reading)
-              "pgn": "130577"                           //n2k pgn field
-          }
-```
-The `source` object will hold different data for different types of data. Obviously a weather forecast does not have a `pgn`, but might have a `url`
 
 There are a selection of messages that provide IO operations to the SignalK tree. Each array has objects with the `path` attribute in common. The basic verbs are
 
