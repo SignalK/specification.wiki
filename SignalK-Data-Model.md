@@ -38,9 +38,9 @@ Each node on the tree has several optional sub-nodes
             "value": 26.7,            //obvious really...
             "source": "../n2k1-12-0", // a uri to the source of the data, possibly even http://..
             "_attr":{                 // filesystem specific data, eg security, possibly more later
-		"_mode": 644,         // unix style permissions, often written in `owner:group:other` form, `-rw-r--r--`
-		"_owner" : "self",    // owner, surprisingly
-		"_group": "self"      // group
+                "_mode": 644,         // unix style permissions, often written in `owner:group:other` form, `-rw-r--r--`
+                "_owner" : "self",    // owner, surprisingly
+                "_group": "self"      // group
 	    }
         }
 ```
