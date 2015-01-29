@@ -92,23 +92,23 @@ The above subscription results in a periodic message
 
 ```javascript
 {
-    "vessels": {
-        "self": {
-            "navigation": {
-                "courseOverGroundTrue": {
-                    "value": 102.29,
-                    "source": "actisense-115-129026",
-                    "actisense-115-129026": {
-                        "value": 102.29,
-                        "bus": "/dev/actisense",
-                        "timestamp": "2014-08-15-16: 00: 01.083",
-                        "src": "115",
-                        "pgn": "129026"
-                    }
+    "context": "vessels.self",
+    "updates": [
+        {
+            "source": {
+                "device": "/dev/actisense",
+                "timestamp": "2014-08-15-16:00:00.081",
+                "src": "115",
+                "pgn": "128267"
+            },
+            "values": [
+                {
+                    "path": "navigation.courseOverGroundTrue",
+                    "value": 172.9
                 }
-            }
+            ]
         }
-    }
+    ]
 }
 ```
 Individual message formats are defined elsewhere, but all verbs have some common sub-nodes:
