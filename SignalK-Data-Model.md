@@ -37,6 +37,7 @@ Each node on the tree has several optional sub-nodes
        "air": {
             "value": 26.7,            //obvious really...
             "source": "../n2k1-12-0", // a uri to the source of the data, possibly even http://..
+            "_system":{}              // the _system object is a virtual filesystem which exposes the underlying device
             "_attr":{                 // filesystem specific data, eg security, possibly more later
                 "_mode": 644,         // unix style permissions, often written in `owner:group:other` form, `-rw-r--r--`
                 "_owner" : "self",    // owner, surprisingly
@@ -44,9 +45,27 @@ Each node on the tree has several optional sub-nodes
 	    }
         }
 ```
-This introduces an important aspect. Any node name starting with `_` is normally stripped from output, especially off-vessel. This is a useful way of 'hiding' custom nodes that only relate to the specific instance of SignalK
+This introduces an important aspect. Any node name starting with `_` is normally stripped from output, especially off-vessel. This is a useful way of 'hiding' custom nodes that only relate to the specific instance of SignalK.
 
-The `source` node is especially powerful. It has two forms, a json string, and a json object. The json string form above is a simple redirect, and can be any valid uri.
+The `_system` allows access to the underlying device or server. In the same way as the `/proc` filesystem in Linux, this can expose data such as current users, subscriptions, RAM or CPU usage, or be used to query an n2k node
+```javascript
+{
+    "context": "vessels.self.navigation.courseOverGroundTrue",
+    "put": [
+        {
+            //request n2k 126996 message from device at n2k1-12-0
+            "values": [
+                {
+                    "path": "n2k1-12-0._system.pgn.request.126996",
+                    "value": ""
+                }
+            ]
+        }
+    ]
+}
+```
+
+The `source` node is very powerful. It has two forms, a json string, and a json object. The json string form above is a simple redirect, and can be any valid uri.
 
 The object form looks like this and holds meta-data on the source of the value
 ```javascript
