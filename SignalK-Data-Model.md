@@ -37,7 +37,7 @@ Each node on the tree has several optional sub-nodes
        "courseOverGroundTrue": {
             "value": 102.7,            //obvious really...
             "source": "../n2k1-12-0", // a uri to the source of the data, possibly even http://..
-            "settings": {}            //holds data to manage alarms, and auto-config of gui screens
+            "meta": {}                //holds data to manage alarms, and auto-config of gui screens
             "_system":{}              // the _system object is a virtual filesystem which exposes the underlying device
             "_attr":{                 // filesystem specific data, eg security, possibly more later
                 "_mode": 644,         // unix style permissions, often written in `owner:group:other` form, `-rw-r--r--`
@@ -50,7 +50,7 @@ This introduces an important aspect. Any node name starting with `_` is normally
 
 The `source` node is very powerful. It has two forms, a json string, and a json object. The json string form above is a simple redirect, and can be any valid uri.
 
-The `settings` node holds value specific settings that allow monitoring of alarm criteria, and auto-configuration of gui screens. See https://github.com/SignalK/specification/wiki/Metadata-for-Data-Values
+The `meta` node holds value specific settings that allow monitoring of alarm criteria, and auto-configuration of gui screens. See https://github.com/SignalK/specification/wiki/Metadata-for-Data-Values
 
 The object form looks like this and holds meta-data on the source of the value
 ```javascript
