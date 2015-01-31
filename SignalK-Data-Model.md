@@ -1,6 +1,6 @@
 This page summarises the major technical aspects of the SignalK model for developers.
 
-The architecturel model for the SignalK model is based loosely on the UNIX model. In UNIX/Linux every resource is a file, including IO, CPU, RAM etc. In Signalk every datapoint or resource is an object in the SignalK tree. The tree equates to a traditional hierarchical filesystem.
+The architectural model for the SignalK model is based loosely on the UNIX model. In UNIX/Linux every resource is a file, including IO, CPU, RAM etc. In Signalk every datapoint or resource is an object in the SignalK tree. The tree equates to a traditional hierarchical filesystem.
 
 ```json
 {
