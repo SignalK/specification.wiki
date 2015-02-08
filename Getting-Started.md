@@ -1,4 +1,4 @@
-**Feel free to add questions to this page and ping me on the mailing list or directly, I'll try to find reasonable answers to your questions.**
+**Feel free to add questions to this page and ping me on the mailing list or directly, I'll try to find reasonable answers to your questions. Teppo K**
 
 # Get Your Hardware (Connected) 
 
