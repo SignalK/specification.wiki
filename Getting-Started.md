@@ -1,3 +1,5 @@
+**Feel free to add questions to this page and ping me on the mailing list or directly, I'll try to find reasonable answers to your questions.**
+
 # Get Your Hardware (Connected) 
 
 Current SignalK implementations need a server to run on. This can be for example a Raspberry Pi or pretty much anything you can get either Java or Node.js running.
