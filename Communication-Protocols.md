@@ -16,3 +16,9 @@ updates, pathlist | MESSAGE  | PUBLISH |  | *Server sends
  |  |  |  | 
 heartbeat? | heartbeat? | PINGREQ |  | 
 heartbeat? | heartbeat? | PINGRESP |  | 
+
+Based on the above it would seem pretty simple to transport a signalK message on these protocols by simply putting it in the payload. However in  terms of the delta format messages there is a high level of correspondence between the signalK 'context', and the message queue. Hence it may be practical to subscribe to a message queue, which is then an implicit context. The 'context' can then be removed from the message.
+
+Overlapping paths are considered in MQTT, so its reasonable to assume each broker will be smart enough to handle overlapping paths (queues).
+
+Both STOMP and MQTT use the SUBSCRIBE header to initiate a queue subscription. Since the Signalk server will be a client of the broker, some method of propagating the subscription to the server will be required. Its possible that some brokers will be able to send an event message that the signalk server can respond to, but this is likely implementation dependant. In any case the signalk server can listen to a specific queue for control messages, and the broker implementation must notify on that queue in whatever way is possible.
