@@ -23,7 +23,7 @@ Data will be reported clean, lean and mean:
 }
 ```
 
-Hey! I just defined my own properties in the data model!
+Hey! I just defined my own properties in the data model! A list of all sources discovered first. Can be fetched and subscribed to for changes:
 
 ```json
 "metadata" : {
