@@ -48,6 +48,13 @@ Hey! I just defined my own properties in the data model! A list of all sources d
             "deviceid": "Rymrn02",
             "pgn": "129026"
         },
+        "n2k1-12-3": {
+            "last": 18.2,
+            "label": "Depth",
+            "bus": "/dev/ttyUSB1",
+            "deviceid": "Airmar42",
+            "pgn": "128267"
+        },
         "n2k2-201-0": {
             "last": 66.7,
             "type": nmea2000,
@@ -88,7 +95,20 @@ Now we'll do the mapping in the data model and everyone can see how the new labe
                 "label": "Engine Room"  
             }
         }
-    }
+    },
+    "navigation": {
+        "depthBelowKeel": {
+             "source": "n2k1-12-3",
+             "label": "Depth below keel"   
+         },
+         "depth": {
+            "source": {
+               "calculation": "metadata.sources.n2k1-12-3 - ressources.keel.actual"
+            }
+         }
+    },
+
+
 }
 ```
 
