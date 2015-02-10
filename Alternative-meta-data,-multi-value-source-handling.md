@@ -3,10 +3,13 @@ Data will be reported clean, lean and mean:
 ```json
 {
     "temperature": { 
-        "air": 26.7       // allowed
+        "air": 26.7,      // allowed
         "water": {        // also allowed
             "value": 18.2,
             "timestamp": "2014-08-15-16: 00: 00.081"
+        },
+        "water_01": {
+            "value": 18.3,
         },
         "masthead": 26.7, // what is this?
         "engine": 66.7
@@ -33,7 +36,17 @@ Hey! I just defined my own properties in the data model!
         "n2k1-12-1": {
             "last": 18.2,
             "label": "Water Temperature",
-            "bus": "/dev/ttyUSB1"
+            "bus": "/dev/ttyUSB1",
+            "deviceid": "Rymrn01",
+            "pgn": "129026"
+        },
+        // a second water temp sensor, discovered later
+        "n2k1-12-2": {
+            "last": 18.2,
+            "label": "Water Temperature",
+            "bus": "/dev/ttyUSB1",
+            "deviceid": "Rymrn02",
+            "pgn": "129026"
         },
         "n2k2-201-0": {
             "last": 66.7,
@@ -53,10 +66,20 @@ Now we'll do the mapping in the data model and everyone can see how the new labe
         "temperature": {
             "air": {
                 "source": "n2k1-12-0",
-                "label": "my very own masthead sensor"   // just defined my custom label for a standard value
+                // my custom label for a standard value:
+                "label": "my very own masthead sensor"   
             },
-            "water" : { ...},
-            "masthead" : { // just defined my custom new temperatur
+            "water" : {
+                // automatic standard mapping based on source type and PGN
+                "source": "n2k1-12-1" 
+            },
+            "water_01" : {
+                // automatic standard mapping based on source type, PGN
+                // for a second sensor with the same PGN
+                "source": "n2k1-12-2" 
+            },
+            "masthead" : { 
+                // just defined my custom new temperatur
                 "source": "n2k1-12-0",
                 "label": "we'll repeat the same value from the same source here"  
             },
