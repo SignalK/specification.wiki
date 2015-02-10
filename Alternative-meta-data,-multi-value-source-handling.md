@@ -1,6 +1,6 @@
 Data will be reported clean, lean and mean:
 
-```json
+```javascript
 {
     "temperature": { 
         "air": 26.7,      // allowed
@@ -25,7 +25,7 @@ Data will be reported clean, lean and mean:
 
 Hey! I just defined my own properties in the data model! A list of all sources discovered first. Can be fetched and subscribed to for changes:
 
-```json
+```javascript
 "metadata" : {
     "sources": {
         "n2k1-12-0": {
@@ -67,7 +67,7 @@ Hey! I just defined my own properties in the data model! A list of all sources d
 
 Now we'll do the mapping in the data model and everyone can see how the new labels are defined (and sourced):
 
-```json
+```javascript
 "mapping" : {
     "environment": {
         "temperature": {
