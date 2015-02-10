@@ -9,7 +9,7 @@ Examples:
 
 I could come up with Based on "last", "now", "next", "last24h", "lastMonth", "lastYear", "historic" so far. 
 
-Makes it easy to subscribe e.g. to only ./next tidal data but skip ./last for a station. 
+Makes it easy to subscribe e.g. to only .next tidal data but skip .last for a station. 
 
 ```json
 {
