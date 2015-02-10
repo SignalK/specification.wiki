@@ -16,7 +16,7 @@ Data will be reported clean, lean and mean:
     }
     ...
     
-    "navigation" : {
+    "navigation": {
         "depthBelowKeel": 12.3
     }
 
@@ -29,12 +29,12 @@ Hey! I just defined my own properties in the data model! A list of all sources d
 "metadata" : {
     "sources": {
         "n2k1-12-0": {
-            "last": 26.7,
+            "value": 26.7,   // not a good way to get raw sensor data here, too many updates
             "label": "Outside Ambient Masthead",
             "bus": "/dev/ttyUSB1"
         },
         "n2k1-12-1": {
-            "last": 18.2,
+            "value": 18.2,
             "label": "Water Temperature",
             "bus": "/dev/ttyUSB1",
             "deviceid": "Rymrn01",
@@ -42,22 +42,22 @@ Hey! I just defined my own properties in the data model! A list of all sources d
         },
         // a second water temp sensor, discovered later
         "n2k1-12-2": {
-            "last": 18.2,
+            "value": 18.2,
             "label": "Water Temperature",
             "bus": "/dev/ttyUSB1",
             "deviceid": "Rymrn02",
             "pgn": "129026"
         },
         "n2k1-12-3": {
-            "last": 18.2,
+            "value": 18.2,
             "label": "Depth",
             "bus": "/dev/ttyUSB1",
             "deviceid": "Airmar42",
             "pgn": "128267"
         },
         "n2k2-201-0": {
-            "last": 66.7,
-            "type": nmea2000,
+            "value": 66.7,
+            "type": "nmea2000",
             "label": "Engine Room",
             "bus": "/dev/ttyUSB2",
         }
