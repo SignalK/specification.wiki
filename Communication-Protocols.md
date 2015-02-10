@@ -17,7 +17,13 @@ updates, pathlist | MESSAGE  | PUBLISH |  | *Server sends
 heartbeat? | heartbeat? | PINGREQ |  | 
 heartbeat? | heartbeat? | PINGRESP |  | 
 
-Based on the above it would seem pretty simple to transport a signalK message on these protocols by simply putting it in the payload. However in  terms of the delta format messages there is a high level of correspondence between the signalK 'context', and the message queue. Hence it may be practical to subscribe to a message queue, which is then an implicit context. The 'context' can then be removed from the message.
+Based on the above it would seem pretty simple to transport a signalK message on these protocols by simply putting it in the payload. In  terms of the delta format messages there is a high level of correspondence between the signalK 'context', and the message queue. Hence it may be practical to subscribe to a message queue, which is then an implicit context. The full signalk message can be sent as payload, as this makes further protocol swapping or processing simpler.
+
+MQTT and STOMP differ in their wider capabilities. If we take the MQTT QOS concept, there is no equivalent in STOMP or signalk. But if we limit these additional capabilities to the relevant protocol only, then they provide no real issues.
+
+For instance if we have a sensor on MQTT QOS2 (guaranteed once only) the MQTT layer should honor that. But once beyond that layer the next protocol may or may not provide the same. Hence its guaranteed for MQTT, but not for the next jump over UDP. If a reply never arrives via UDP, then MQTT will never know and not care. If QOS is important, then appropriate end-to-end protocols should be used.
+
+One improvement that should be made is for each signalk message to have a unique id. This would then map to the STOMP and MQTT ids, making better end-to-end co-ordination. These ids are sometimes used in replys, so they should be consistent across protocols.
 
 Overlapping paths are considered in MQTT, so its reasonable to assume each broker will be smart enough to handle overlapping paths (queues).
 
