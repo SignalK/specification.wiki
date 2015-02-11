@@ -32,3 +32,5 @@ Both STOMP and MQTT use the SUBSCRIBE header to initiate a queue subscription. S
 Some brokers will be able to send an event message that the signalk server can respond to, but this is likely implementation dependant. In any case the signalk server can listen to a specific queue for control messages, and the broker implementation must notify on that queue in whatever way is possible.
 
 One such server is Moquette https://github.com/andsel/moquette which is java based and fires events on subscribe and unsubscibe (among others). By adding a listener it should be easy to propagate the subscription message to Signalk. Hence a client can subscribe to a queue (path) in the broker, and the subscription will be notified to the signak server, so that the appropriate content can be sent to the queue periodically.
+
+ActiveMQ (java based) has an Advisory.* queue structure where subscriptions are notified. http://activemq.apache.org/advisory-message.html
