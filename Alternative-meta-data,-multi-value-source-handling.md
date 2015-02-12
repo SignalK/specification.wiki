@@ -102,3 +102,56 @@ Now we'll do the mapping in the data model and everyone can see how the new labe
 ```
 
 Only needs to be fetched once in the beginning. Can be easily written back to server for reconfiguration. Subscribe to updates from admin. 
+
+## TODO/TBD
+### PGNs, 0183 sentences
+Where do the PGNs and 0183 sentences go? Into sources or into mapping? 
+
+```javascript
+"source.n2k1-12-1": {
+  "type": "nmea2000",
+  "label": "Transducer Hull",
+  "pgn": [128267, 130310, 128259]
+}
+```
+
+or
+
+```javascript
+"source": {
+  "n2k1-12-1": {
+    "type": "nmea2000",
+    "label": "Transducer Hull Temp",
+    "pgn": 130310,
+    "deviceid": "Rymrn01"
+  },
+  "n2k1-12-2": {
+    "type": "nmea2000",
+    "label": "Transducer Hull Depth",
+    "pgn": 128267,
+    "deviceid": "Rymrn01"
+  }
+}
+```
+
+and
+
+```javascript
+"mapping.environment.temperature": {
+  "water" : {
+    "sources": [{
+      "sensor": "n2k1-12-1",
+      "pgn": 130310
+    }]
+  }
+}
+```
+
+### Level of detail
+How detailed should the mapping data model be? Should it go down to the level of e.g. 128259's "paddle wheel's" field or PGN 127488: Engine Parameter Rapid Update's engine instance?
+
+Bernd's IMHO: no fine graned details, only PGN and sentence name. Leave room in the model for project/vendor specific configuration and details. Agree on the common denominator for interoperability. Rest is implementation specific.
+
+### Sensors?
+
+How do SK "smart sensors" report data? 
