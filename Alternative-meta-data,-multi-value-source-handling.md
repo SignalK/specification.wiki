@@ -2,24 +2,21 @@ Data will be reported clean, lean and mean:
 
 ```javascript
 {
-    "temperature": { 
-        "air": 26.7,      // allowed
-        "water": {        // also allowed
-            "value": 18.2,
-            "timestamp": "2014-08-15-16: 00: 00.081"
-        },
-        "water_01": {
-            "value": 18.3,
-        },
-        "masthead": 26.7, // what is this?
-        "engine": 66.7
-    }
-    ...
-    
-    "navigation": {
+ "self": 123456789,
+  "vessels": {
+    "123456789": {
+      "environmental": {
+        "temperature": { 
+          "air": 26.7,
+          "masthead": 26.7, // what is this?
+          "engine": 66.7
+        }
+      },
+      "navigation": {
         "depthBelowKeel": 12.3
+      }
     }
-
+  },
 }
 ```
 
