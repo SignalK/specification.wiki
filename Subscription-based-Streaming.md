@@ -58,6 +58,8 @@ In most use cases you do not want the whole update stream but part thereof. A su
 ** Side note: I think these should be changed in Multiplexer and js client to something like data:tree and data:delta 
 * diagnostic (for example the server could echo back a subscription message with status information? how do you collate with sent messages? client.send(command) returns a sequence id?)
 
+>from Rob: see https://github.com/SignalK/specification/wiki/Communication-Protocols
+
 #Use Cases and Proposed Solutions
 
 ### Local boat individual instruments
