@@ -33,8 +33,28 @@ Some brokers will be able to send an event message that the signalk server can r
 
 One such server is Moquette https://github.com/andsel/moquette which is java based and fires events on subscribe and unsubscibe (among others). By adding a listener it should be easy to propagate the subscription message to Signalk. 
 
-ActiveMQ (java based) has an Advisory.* queue structure where subscriptions are notified. http://activemq.apache.org/advisory-message.html
+ActiveMQ (java based) has an Advisory.* queue structure where subscriptions are notified. It also allows plugins which can detect subscriptions and take user specified action. http://activemq.apache.org/advisory-message.html
 
 Hence a client can subscribe to a queue (path) in the broker, and the subscription will be notified to the signak server, so that the appropriate signalk updates can be sent to the appropriate queue periodically. The client may have to subscribe with a filter on the client session to avoid cross-contamination of subscriptions? Or maybe a queue prefixed with the client sessionid?
 
 In Signalk we have proposed a series of 'verbs' (SUBSCRIBE, UNSUBSCRIBE, LIST, GET, PUT) which can also be represented as queues, eg /signalk/get. Sending a signalk GET message to this queue could cause the signalk server to respond, probably in a synchronous reply (on a temporary queue). This would allow for similar symantics as the current messaging.
+
+Ive started on a proof of concept in the signalk java server using STOMP and an embedded activeMq instance. It all seems quite workable, the result of a subscribe in STOMP format is regular messages:
+
+```
+MESSAGE
+signalk_format:delta
+message-id:ID:rth-40439-1423720220574-2:1:-1:1:468
+ttl:3000
+websocket.connectionkey:d2f691ac-a5ed-4cb7-b361-9072a24ce6bc
+destination:/queue/signalk.d2f691ac-a5ed-4cb7-b361-9072a24ce6bc.vessels
+timestamp:1423720711416
+breadcrumbid:ID-rth-35890-1423720222312-0-151746
+expires:0
+subscription:5564
+content-length:244
+priority:4
+
+{"context":"vessels","updates":[{"values":[{"path":"366982320.navigation.position.longitude","value":-122.41818333333335}],"source":"AIS"},{"values":[{"path":"366982320.navigation.position.latitude","value":37.87668333333333}],"source":"AIS"}]}
+
+```
