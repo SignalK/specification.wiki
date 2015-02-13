@@ -9,6 +9,7 @@ will provide the delta stream, every 1 sec.
     "updates": [ ]
 }
 ```
+>Below we refer to websockets, but the same process works in the same way over any transport eg for a raw TCP connection the connection causes the above message to be sent, and sending the subscribe messages will have the same effect as described here.
 
 This is a fairly useless message, but provides a heartbeat while you subscribe to parts of the model that are of interest.
 
