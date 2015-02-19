@@ -23,10 +23,10 @@ If you already have your instrument data available on your boat's wifi please co
 
 All of these user interfaces can be installed with bower to the Node SignalK server. Run `bower` in the root directory of your Node SignalK server:
 ```
-bower install https://github.com/SignalK/instrumentpanel
-bower install https://github.com/SignalK/sailgauge
-bower install https://github.com/SignalK/maptracker
-bower install https://github.com/SignalK/simplegauges
+bower install https://github.com/SignalK/instrumentpanel.git
+bower install https://github.com/SignalK/sailgauge.git
+bower install https://github.com/SignalK/maptracker.git
+bower install https://github.com/SignalK/simplegauges.git
 ```
 
 After the installation you can access these with urls like http://localhost:3000/instrumentpanel. Your SignalK server must be running to serve the html files and provide the data stream.
