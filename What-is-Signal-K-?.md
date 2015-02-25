@@ -1,6 +1,8 @@
 ### What is Signal K?
 
-'Signal K' the open source project to develop a modern extendable, internet friendly standard for marine data. It has many aspects
+'Signal K' the open source project to develop a modern extendable, internet friendly standard for marine data. Since its open source, we are developing it in the open, where you can see and contribute. Your ideas and feedback is valuable and welcome. 
+
+Signal K has many aspects:
 
 ### Signal K Data Model (schema)
 
