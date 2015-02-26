@@ -50,8 +50,6 @@ This introduces an important aspect. Any node name starting with `_` is normally
 
 The `source` node is very powerful. It has two forms, a json string, and a json object. The json string form above is a simple redirect, and can be any valid uri.
 
-The `meta` node holds value specific settings that allow monitoring of alarm criteria, and auto-configuration of gui screens. See [Metadata-for-Data-Values](Metadata-for-Data-Values)
-
 The object form looks like this and holds meta-data on the source of the value
 ```javascript
         "source": "n2k1-12-0" //relative uri to the source object
@@ -65,6 +63,7 @@ The object form looks like this and holds meta-data on the source of the value
 ```
 The `source` object will hold different data for different types of data. Obviously a weather forecast does not have a `pgn`, but might have a `url`
 
+The `meta` node holds value specific settings that allow monitoring of alarm criteria, and auto-configuration of gui screens. See [Metadata-for-Data-Values](Metadata-for-Data-Values)
 
 The `_system` allows access to the underlying device or server. In the same way as the `/proc` filesystem in Linux, this can expose data such as current users, subscriptions, RAM or CPU usage, or be used to query an n2k node
 ```javascript
