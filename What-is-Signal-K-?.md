@@ -6,7 +6,7 @@ Signal K has many aspects:
 
 ### Signal K Data Model (schema)
 
-The Signal K schema defines a universal data model for marine related information and its defined as a json schema.
+The Signal K schema defines a universal data model for marine related information and its defined as a json schema. See [SignalK-Data-Model](SignalK-Data-Model)
 
 In traditional marine standards there are many tightly defined messages, each with a purpose, but there is no data model to relate them. By defining a data model we can make the messaging layer simpler, and extensible. We define consistent units and meta data for a data point in the model. This means that a specific value (eg COG) will always be found at a predictable address.
 
