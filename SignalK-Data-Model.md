@@ -50,7 +50,7 @@ This introduces an important aspect. Any node name starting with `_` is normally
 
 The `source` node is very powerful. It has two forms, a json string, and a json object. The json string form above is a simple redirect, and can be any valid uri.
 
-The `meta` node holds value specific settings that allow monitoring of alarm criteria, and auto-configuration of gui screens. See (Metadata-for-Data-Values)
+The `meta` node holds value specific settings that allow monitoring of alarm criteria, and auto-configuration of gui screens. See [Metadata-for-Data-Values](Metadata-for-Data-Values)
 
 The object form looks like this and holds meta-data on the source of the value
 ```javascript
