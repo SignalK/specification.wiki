@@ -1,0 +1,65 @@
+Converting `$IIVHW,,T,,M,06.11,N,11.31,K*51`
+### Signal K key/value tree: 
+```
+{vessels.motu.navigation.speedOverGround.source=vessels.motu.sources.nmea.0183.VHW
+ vessels.motu.navigation.speedOverGround.timestamp=2015-03-23T01:57:01.768Z
+ vessels.motu.navigation.speedOverGround.value=0.5238714
+ vessels.motu.sources.nmea.0183.VHW.source=unknown
+ vessels.motu.sources.nmea.0183.VHW.timestamp=2015-03-23T01:57:01.768Z
+ vessels.motu.sources.nmea.0183.VHW.value=$IIVHW,,T,,M,06.11,N,11.31,K*51}
+```
+### Signal K full json format: 
+```json
+{
+  "vessels":{
+    "motu":{
+      "navigation":{
+        "speedOverGround":{
+          "timestamp":"2015-03-23T01:57:01.768Z",
+          "source":"vessels.motu.sources.nmea.0183.VHW",
+          "value":0.5238714
+        }
+      },
+      "sources":{
+        "nmea":{
+          "0183":{
+            "VHW":{
+              "timestamp":"2015-03-23T01:57:01.768Z",
+              "source":"unknown",
+              "value":"$IIVHW,,T,,M,06.11,N,11.31,K*51"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+### Signal K delta json format: 
+```json
+{
+  "context":"vessels.motu",
+  "updates":[
+    {
+      "timestamp":"2015-03-23T01:57:01.768Z",
+      "values":[
+        {
+          "path":"navigation.speedOverGround",
+          "value":0.5238714
+        }
+      ],
+      "source":"vessels.motu.sources.nmea.0183.VHW"
+    },
+    {
+      "timestamp":"2015-03-23T01:57:01.768Z",
+      "values":[
+        {
+          "path":"sources.nmea.0183.VHW",
+          "value":"$IIVHW,,T,,M,06.11,N,11.31,K*51"
+        }
+      ],
+      "source":"unknown"
+    }
+  ]
+}
+```
