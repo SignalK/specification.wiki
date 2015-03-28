@@ -29,34 +29,34 @@ And in `vessels.self.sources`
 {
    "n2k":{
         "n2k1-12-0": {
-            "value": 26.7,
+            "timestamp": "2014-08-15-16: 00: 00.081",
             "source": {
                 "label": "Outside Ambient Masthead",
-                "bus": "/dev/ttyUSB1",
-                "timestamp": "2014-08-15-16: 00: 00.081"
-            }
+                "bus": "/dev/ttyUSB1"
+            },
+            "value":"dump the raw n2k data here"
         },
         "n2k1-12-1": {
+            "timestamp": "2014-08-15-16: 00: 00.081",
             "value": 18.2,
             "source": {
                 "label": "Water Temperature",
-                "bus": "/dev/ttyUSB1",
-                "timestamp": "2014-08-15-16: 00: 00.081"
+                "bus": "/dev/ttyUSB1"
             }
         },
         "n2k2-201-0": {
+            "timestamp": "2014-08-15-16: 00: 00.081",
             "value": 66.7,
             "source": {
                 "label": "Engine Room",
-                "bus": "/dev/ttyUSB2",
-                "timestamp": "2014-08-15-16: 00: 00.081"
+                "bus": "/dev/ttyUSB2"
             }
         }
     
 }
 ```
 
-This scheme allows for both well-known keys `temperature.air` and vessel specific `temperature.aftFreezer`. It is also valid in the following form:
+This scheme allows for both well-known keys `temperature.air` and vessel specific `temperature.aftFreezer`. It is also valid in the following form, but makes it more difficult to refer to the source if it maps to multiple signalk keys (eg NMEA 0183 RMC sentence):
 
 ```json
 {
@@ -65,11 +65,11 @@ This scheme allows for both well-known keys `temperature.air` and vessel specifi
             "value": 26.7,
             "source": "n2k1-12-0",
             "n2k1-12-0": {
+                "timestamp": "2014-08-15-16: 00: 00.081",
                 "value": 26.7,
                 "source": {
                     "label": "Outside Ambient Masthead",
-                    "bus": "/dev/ttyUSB1",
-                    "timestamp": "2014-08-15-16: 00: 00.081"
+                    "bus": "/dev/ttyUSB1"
                 }
             }
         },
@@ -77,23 +77,11 @@ This scheme allows for both well-known keys `temperature.air` and vessel specifi
             "value": 18.2,
             "source": "n2k1-12-1",
             "n2k1-12-1": {
+                "timestamp": "2014-08-15-16: 00: 00.081",
                 "value": 18.2,
                 "source": {
                     "label": "Water Temperature",
-                    "bus": "/dev/ttyUSB1",
-                    "timestamp": "2014-08-15-16: 00: 00.081"
-                }
-            }
-        },
-        "aftMainFreezer": {
-            "value": 18.2,
-            "source": "n2k1-12-1",
-            "n2k2-201-0": {
-                "value": 66.7,
-                "source": {
-                    "label": "Aft main freezer",
-                    "bus": "/dev/ttyUSB2",
-                    "timestamp": "2014-08-15-16: 00: 00.081"
+                    "bus": "/dev/ttyUSB1"
                 }
             }
         }
