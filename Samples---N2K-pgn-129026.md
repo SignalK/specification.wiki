@@ -1,0 +1,80 @@
+Converting 
+```json
+{"timestamp":"2014-08-15-18:00:10.005","dst":"255","description":"COG & SOG, Rapid Update","src":"160","prio":"2","pgn":"129026","fields":{"SOG":"3.65","COG":"206.1","COG_Reference":"True"}}
+```
+### Signal K key/value tree: 
+```
+{vessels.motu.navigation.courseOverGroundTrue.source=vessels.motu.sources.n2k.129026.160
+ vessels.motu.navigation.courseOverGroundTrue.timestamp=2015-03-23T01:57:02.222Z
+ vessels.motu.navigation.courseOverGroundTrue.value=206.1
+ vessels.motu.navigation.speedOverGround.source=vessels.motu.sources.n2k.129026.160
+ vessels.motu.navigation.speedOverGround.timestamp=2015-03-23T01:57:02.222Z
+ vessels.motu.navigation.speedOverGround.value=3.65
+ vessels.motu.sources.n2k.129026.160.source=unknown
+ vessels.motu.sources.n2k.129026.160.timestamp=2015-03-23T01:57:02.222Z
+ vessels.motu.sources.n2k.129026.160.value={"timestamp":"2014-08-15-18:00:10.005","dst":"255","description":"COG & SOG, Rapid Update","src":"160","prio":"2","pgn":"129026","fields":{"SOG":"3.65","COG":"206.1","COG_Reference":"True"}}
+```
+### Signal K full json format: 
+```json
+{
+  "vessels":{
+    "motu":{
+      "navigation":{
+        "courseOverGroundTrue":{
+          "timestamp":"2015-03-23T01:57:02.222Z",
+          "source":"vessels.motu.sources.n2k.129026.160",
+          "value":"206.1"
+        },
+        "speedOverGround":{
+          "timestamp":"2015-03-23T01:57:02.222Z",
+          "source":"vessels.motu.sources.n2k.129026.160",
+          "value":3.65
+        }
+      },
+      "sources":{
+        "n2k":{
+          "129026":{
+            "160":{
+              "timestamp":"2015-03-23T01:57:02.222Z",
+              "source":"unknown",
+              "value":"{\"timestamp\":\"2014-08-15-18:00:10.005\",\"prio\":\"2\",\"src\":\"160\",\"dst\":\"255\",\"pgn\":\"129026\",\"description\":\"COG & SOG, Rapid Update\",\"fields\":{\"COG_Reference\":\"True\",\"COG\":\"206.1\",\"SOG\":\"3.65\"}}"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+### Signal K delta json format: 
+```json
+{
+  "context":"vessels.motu",
+  "updates":[
+    {
+      "timestamp":"2015-03-23T01:57:02.222Z",
+      "values":[
+        {
+          "path":"navigation.courseOverGroundTrue",
+          "value":"206.1"
+        },
+        {
+          "path":"navigation.speedOverGround",
+          "value":3.65
+        }
+      ],
+      "source":"vessels.motu.sources.n2k.129026.160"
+    },
+    {
+      "timestamp":"2015-03-23T01:57:02.222Z",
+      "values":[
+        {
+          "path":"sources.n2k.129026.160",
+          "value":"{\"timestamp\":\"2014-08-15-18:00:10.005\",\"prio\":\"2\",\"src\":\"160\",\"dst\":\"255\",\"pgn\":\"129026\",\"description\":\"COG & SOG, Rapid Update\",\"fields\":{\"COG_Reference\":\"True\",\"COG\":\"206.1\",\"SOG\":\"3.65\"}}"
+        }
+      ],
+      "source":"unknown"
+    }
+  ]
+}
+```
