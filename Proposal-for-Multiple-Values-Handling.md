@@ -56,7 +56,7 @@ And in `vessels.self.sources`
 }
 ```
 
-This scheme allows for both well-known keys `temperature.air` and vessel specific `temperature.aftFreezer`. It is also valid in the following form, but makes it more difficult to refer to the source if it maps to multiple signalk keys (eg NMEA 0183 RMC sentence):
+This scheme allows for both well-known keys `temperature.air` and vessel specific `temperature.aftFreezer`. It is also valid in the following form, but makes it more difficult to refer to the source if it maps to multiple signalk keys (eg NMEA 0183 RMC sentence https://github.com/SignalK/specification/wiki/Samples---NMEA-0183-RMC):
 
 ```json
 {
@@ -109,58 +109,59 @@ If its the first value for the key, it becomes the default value and looks like 
             "navigation": {
                 "courseOverGroundTrue": {
                     "value": 102.29,
-                    "source": "actisense-115-129026",
-                    "actisense-115-129026": {
+                    "source": "vessels.self.sources.n2k.actisense-115-129026"
+                    
+                }
+            },
+	    "sources": {
+		  "n2k":{
+		      "actisense-115-129026": {
                         "value": 102.29,
                         "bus": "/dev/actisense",
                         "timestamp": "2014-08-15-16: 00: 01.083",
                         "src": "115",
                         "pgn": "129026"
-                    }
-                }
-            }
+		      }
+		    }
+		}
         }
     }
 }
 ```
-It has come from device `actisense-115-129026`, where further details can be found.
+It has come from device `vessels.self.sources.n2k.actisense-115-129026`, where further details can be found.
 
 If another value with different source arrives, we add the source with a unique name, so both values are in there - if its our preferred source (from persistent config) we auto-switch to it, otherwise we just record it. It look like this:
 
 ```json
-{"vessels":
-    {"self":
-        {    "navigation": {
-	    "courseOverGroundTrue": {
-		  "value": 102.29,
-		  "source": "actisense-115-129026",
-		  "nmea1-GP-RMC": {
-		      "value": 99.2900009155,
-		      "bus": "/dev/ttyUSB1",
-		      "timestamp": "2014-08-15-16: 00: 00.081"
-		  },
-		  "nmea0-GP-RMA": {
-		      "value": 99.90234,
-		      "bus": "/dev/ttyUSB0",
-		      "timestamp": "2014-08-15-16: 00: 00.081"
-		  },
-		  "actisense-115-129026": {
-		      "value": 102.29,
-		      "bus": "/dev/actisense",
-		      "timestamp": "2014-08-15-16: 00: 01.083",
-		      "src": "115",
-		      "pgn": "129026"
-		  },
-		  "actisense-201-130577": {
-		      "value": 102.29,
-		      "bus": "/dev/actisense",
-		      "timestamp": "2014-08-15-16: 00: 00.085",
-		      "src": "201",
-		      "pgn": "130577"
-		  }
-	    }
-	}
-        
+{
+    "vessels": {
+        "self": {
+            "navigation": {
+                "courseOverGroundTrue": {
+                    "timestamp": "2014-08-15-16: 00: 01.083",
+                    "value": 102.29,
+                    "source": "vessels.self.sources.n2k.actisense-115-129026"
+                }
+            },
+	    "sources": {
+		  "n2k":{
+		      "actisense-115-129026": {
+			  "value": 102.29,
+			  "bus": "/dev/actisense",
+			  "timestamp": "2014-08-15-16: 00: 01.083",
+			  "src": "115",
+			  "pgn": "129026"
+		      },
+		      "actisense-201-130577": {
+			  "value": 102.29,
+			  "bus": "/dev/actisense",
+			  "timestamp": "2014-08-15-16: 00: 00.085",
+			  "src": "201",
+			  "pgn": "130577"
+		      }
+		    }
+		}
+        }
     }
 }
 ``` 
@@ -169,13 +170,13 @@ If another value with different source arrives, we add the source with a unique 
 
 Now simple rules can apply to obtain the default, or any specific value:
 
-* The implementation must ensure that the `key.value` holds an appropriate value. This will be easy if there is only one, and 'will probably be user configured if more.
+* The implementation must ensure that the `key.value` holds an appropriate value. This will be easy if there is only one, and will probably be user configured if more.
 * If the `source` value is `string` then it is a reference key to the source object, and can be a relative or absolute signalk key.
-* The `source` (as a reference) also provides a mechanism to handle deprecated keys.
+* The `source` (as a reference string) also provides a mechanism to handle deprecated keys.
 * If the `source` value is a `json object` then it holds meta data on the source of the value.
-* Iterating the fields on the main object eg `temperature` allows all the sub-objects to be discovered
+* Alternate sources must be discovered manually, or by implementation specific meta-data.
 
-To see all the entries, use the REST api or subscribe to the parent object. A given device may choose to subscribe to a specific entry in the object, allowing multiple displays of the key, or users of the various values. (There will shortly be a query message so that this can also be done via json messages)
+To see all the entries, use the REST api or subscribe to the parent object. A given device may choose to subscribe to a specific entry in the object, allowing multiple displays of the key, or users of the various values. The 'list' verb used in a query message can provide available keys.
 
 ###Unique names
 
