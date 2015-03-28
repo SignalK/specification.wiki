@@ -1,0 +1,83 @@
+Converting `$GPRMC,144629.20,A,5156.91111,N,00434.80385,E,0.295,,011113,,,A*78`
+
+### Signal K key/value tree: 
+```
+{vessels.motu.navigation.position.latitude=51.9485185
+ vessels.motu.navigation.position.longitude=4.580064166666666
+ vessels.motu.navigation.position.source=vessels.motu.sources.nmea.0183.RMC
+ vessels.motu.navigation.position.timestamp=2015-03-23T01:57:02.256Z
+ vessels.motu.navigation.speedOverGround.source=vessels.motu.sources.nmea.0183.RMC
+ vessels.motu.navigation.speedOverGround.timestamp=2015-03-23T01:57:02.256Z
+ vessels.motu.navigation.speedOverGround.value=0.1517598
+ vessels.motu.sources.nmea.0183.RMC.source=unknown
+ vessels.motu.sources.nmea.0183.RMC.timestamp=2015-03-23T01:57:02.256Z
+vessels.motu.sources.nmea.0183.RMC.value=$GPRMC,144629.20,A,5156.91111,N,00434.80385,E,0.295,,011113,,,A*78}
+```
+### Signal K full json format: 
+```json
+{
+  "vessels":{
+    "motu":{
+      "navigation":{
+        "position":{
+          "timestamp":"2015-03-23T01:57:02.256Z",
+          "longitude":4.58006417,
+          "latitude":51.9485185,
+          "source":"vessels.motu.sources.nmea.0183.RMC"
+        },
+        "speedOverGround":{
+          "timestamp":"2015-03-23T01:57:02.256Z",
+          "source":"vessels.motu.sources.nmea.0183.RMC",
+          "value":0.1517598
+        }
+      },
+      "sources":{
+        "nmea":{
+          "0183":{
+            "RMC":{
+              "timestamp":"2015-03-23T01:57:02.256Z",
+              "source":"unknown",
+              "value":"$GPRMC,144629.20,A,5156.91111,N,00434.80385,E,0.295,,011113,,,A*78"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+### Signal K delta json format: 
+```json
+{
+  "context":"vessels.motu",
+  "updates":[
+    {
+      "timestamp":"2015-03-23T01:57:02.256Z",
+      "values":[
+        {
+          "path":"navigation.position",
+          "value":{
+            "longitude":4.58006417,
+            "latitude":51.9485185
+          }
+        },
+        {
+          "path":"navigation.speedOverGround",
+          "value":0.1517598
+        }
+      ],
+      "source":"vessels.motu.sources.nmea.0183.RMC"
+    },
+    {
+      "timestamp":"2015-03-23T01:57:02.256Z",
+      "values":[
+        {
+          "path":"sources.nmea.0183.RMC",
+          "value":"$GPRMC,144629.20,A,5156.91111,N,00434.80385,E,0.295,,011113,,,A*78"
+        }
+      ],
+      "source":"unknown"
+    }
+  ]
+}
+```
