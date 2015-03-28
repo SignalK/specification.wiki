@@ -15,12 +15,19 @@ So instead we simply put the individual temperature objects in as children of `t
     "temperature": {
         "air": {
             "value": 26.7,
-            "source": "../n2k1-12-0"
+            "source": "vessels.self.sources.n2k.n2k1-12-0"
         },
         "water": {
             "value": 18.2,
-            "source": "../n2k1-12-1"
-        },
+            "source": "vessels.self.sources.n2k.n2k1-12-1"
+        }
+    }
+}
+```
+And in `vessels.self.sources`
+```json
+{
+   "n2k":{
         "n2k1-12-0": {
             "value": 26.7,
             "source": {
@@ -45,7 +52,7 @@ So instead we simply put the individual temperature objects in as children of `t
                 "timestamp": "2014-08-15-16: 00: 00.081"
             }
         }
-    }
+    
 }
 ```
 
