@@ -1,0 +1,130 @@
+Converting `!AIVDM,1,1,,B,15MwkRUOidG?GElEa<iQk1JV06Jd,0*6D`
+### Signal K key/value tree: 
+```
+{vessels.366998410.mmsi.source=vessels.366998410.sources.ais
+ vessels.366998410.mmsi.timestamp=1969-12-31T23:59:59.999Z
+ vessels.366998410.mmsi.value=366998410
+ vessels.366998410.navigation.courseOverGroundTrue.source=vessels.366998410.sources.ais
+ vessels.366998410.navigation.courseOverGroundTrue.timestamp=1969-12-31T23:59:59.999Z
+ vessels.366998410.navigation.courseOverGroundTrue.value=46.0
+ vessels.366998410.navigation.headingTrue.source=vessels.366998410.sources.ais
+ vessels.366998410.navigation.headingTrue.value=4.5
+ vessels.366998410.navigation.position.latitude=37.825183333333335
+ vessels.366998410.navigation.position.longitude=-122.47265
+ vessels.366998410.navigation.position.source=vessels.366998410.sources.ais
+ vessels.366998410.navigation.position.timestamp=1969-12-31T23:59:59.999Z
+ vessels.366998410.navigation.speedOverGround.source=vessels.366998410.sources.ais
+ vessels.366998410.navigation.speedOverGround.timestamp=1969-12-31T23:59:59.999Z
+ vessels.366998410.navigation.speedOverGround.value=5.5559520000000004
+ vessels.366998410.navigation.state.source=vessels.366998410.sources.ais
+ vessels.366998410.navigation.state.timestamp=1969-12-31T23:59:59.999Z
+ vessels.366998410.navigation.state.value=Moored
+ vessels.366998410.sources.ais.source=unknown
+ vessels.366998410.sources.ais.timestamp=1969-12-31T23:59:59.999Z
+ vessels.366998410.sources.ais.value=!AIVDM,1,1,,B,15MwkRUOidG?GElEa<iQk1JV06Jd,0*6D}
+```
+### Signal K full json format: 
+```json
+{
+  "vessels":{
+    "366998410":{
+      "navigation":{
+        "position":{
+          "timestamp":"1969-12-31T23:59:59.999Z",
+          "longitude":-122.47265,
+          "latitude":37.82518333,
+          "source":"vessels.366998410.sources.ais"
+        },
+        "state":{
+          "timestamp":"1969-12-31T23:59:59.999Z",
+          "source":"vessels.366998410.sources.ais",
+          "value":"Moored"
+        },
+        "headingTrue":{
+          "source":"vessels.366998410.sources.ais",
+          "value":4.5
+        },
+        "courseOverGroundTrue":{
+          "timestamp":"1969-12-31T23:59:59.999Z",
+          "source":"vessels.366998410.sources.ais",
+          "value":46.0
+        },
+        "speedOverGround":{
+          "timestamp":"1969-12-31T23:59:59.999Z",
+          "source":"vessels.366998410.sources.ais",
+          "value":5.555952
+        }
+      },
+      "sources":{
+        "ais":{
+          "timestamp":"1969-12-31T23:59:59.999Z",
+          "source":"unknown",
+          "value":"!AIVDM,1,1,,B,15MwkRUOidG?GElEa<iQk1JV06Jd,0*6D"
+        }
+      },
+      "mmsi":{
+        "timestamp":"1969-12-31T23:59:59.999Z",
+        "source":"vessels.366998410.sources.ais",
+        "value":"366998410"
+      }
+    }
+  }
+}
+```
+### Signal K delta json format: 
+```json
+{
+  "context":"vessels.366998410",
+  "updates":[
+    {
+      "timestamp":"1969-12-31T23:59:59.999Z",
+      "values":[
+        {
+          "path":"navigation.position",
+          "value":{
+            "longitude":-122.47265,
+            "latitude":37.82518333
+          }
+        },
+        {
+          "path":"navigation.state",
+          "value":"Moored"
+        },
+        {
+          "path":"navigation.headingTrue",
+          "value":4.5
+        },
+        {
+          "path":"navigation.courseOverGroundTrue",
+          "value":46.0
+        },
+        {
+          "path":"navigation.speedOverGround",
+          "value":5.555952
+        }
+      ],
+      "source":"vessels.366998410.sources.ais"
+    },
+    {
+      "timestamp":"1969-12-31T23:59:59.999Z",
+      "values":[
+        {
+          "path":"sources.ais",
+          "value":"!AIVDM,1,1,,B,15MwkRUOidG?GElEa<iQk1JV06Jd,0*6D"
+        }
+      ],
+      "source":"unknown"
+    },
+    {
+      "timestamp":"1969-12-31T23:59:59.999Z",
+      "values":[
+        {
+          "path":"mmsi",
+          "value":"366998410"
+        }
+      ],
+      "source":"vessels.366998410.sources.ais"
+    }
+  ]
+}
+```
