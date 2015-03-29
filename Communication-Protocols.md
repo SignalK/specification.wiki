@@ -34,7 +34,7 @@ In the current implementation this is achieved by having a common queue `queue:/
 After connecting and authenticating to the STOMP/MQTT server, the client posts a normal signalk message into `queue://signalk.put` Lets assume the case of a subscribe message:
 
 * The client generates a unique-id and sends a STOMP/MQTT SUBSCRIBE request for a suitable temporary queue name, using the unique-id `signalk.3202a939-1681-4a74-ad4b-3a90212e4f33.vessels.motu.navigation`. 
-* The client then sends a signalk subscribe message to `signalk.put` with the `repy-to` header set to a unique temporary queue name eg `repy-to=signalk.3202a939-1681-4a74-ad4b-3a90212e4f33.vessels.motu.navigation`
+* The client then sends a signalk subscribe message to `signalk.put` with the `repy-to` header set to the temporary queue name eg `repy-to=signalk.3202a939-1681-4a74-ad4b-3a90212e4f33.vessels.motu.navigation`
 * The client then listens on `signalk.3202a939-1681-4a74-ad4b-3a90212e4f33.vessels.motu.navigation` for the subscribed signalk messages
 * The client sends a signalk unsubscribe message to `signalk.put` to stop the process.
 
