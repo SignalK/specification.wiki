@@ -1,4 +1,4 @@
-This page outlines possible mapping from Signalk json formats to common messaging protocols. This is a pretty rough mapping to explore the similarities. Feel free to edit
+This page outlines basic mapping from Signalk json formats to common messaging protocols, and a describes a provisional implementation of Signalk over STOMP and MQTT. This is a pretty rough mapping to explore the similarities. Feel free to edit
 
 Signalk  | STOMP  | MQTT  | notes  | notes
 -------  | -----  | ----  | ----  | ----
@@ -17,7 +17,7 @@ updates, pathlist | MESSAGE  | PUBLISH |  | *Server sends
 heartbeat? | heartbeat? | PINGREQ |  | 
 heartbeat? | heartbeat? | PINGRESP |  | 
 
-Based on the above it would seem pretty simple to transport a signalK message on these protocols by simply putting it in the payload. In  terms of the delta format messages there is a high level of correspondence between the signalK 'context', and the message queue. Hence it may be practical to subscribe to a message queue, which is then an implicit context. The full signalk message can be sent as payload, as this makes further protocol swapping or processing simpler.
+Based on the above it is quite simple to transport a signalK message on these protocols by simply putting it in the payload. In  terms of the delta format messages there is a high level of correspondence between the signalK 'context', and the message queue. Hence it is practical to subscribe to a temporary message queue based on an implicit context. The full signalk message can be sent as payload, as this makes further protocol swapping or processing simpler.
 
 MQTT and STOMP differ in their wider capabilities. If we take the MQTT QOS concept, there is no equivalent in STOMP or signalk. But if we limit these additional capabilities to the relevant protocol only, then they provide no real issues.
 
@@ -27,19 +27,22 @@ One improvement that should be made is for each signalk message to have a unique
 
 Overlapping paths are considered in MQTT, so its reasonable to assume each broker will be smart enough to handle overlapping paths (queues).
 
-Both STOMP and MQTT use the SUBSCRIBE header to initiate a queue subscription. Since the Signalk server will be a client of the broker, and responsible for sending to the brokers clients, some method of propagating the subscription to the signalk server will be required. 
+Both STOMP and MQTT use the SUBSCRIBE header to initiate a queue subscription. Since the Signalk server will be a client of the broker, and responsible for sending to the brokers clients, a method of propagating the subscription to the signalk server is required. 
 
-Some brokers will be able to send an event message that the signalk server can respond to, but this is likely implementation dependant. In any case the signalk server can listen to a specific queue for control messages, and the broker implementation must notify on that queue in whatever way is possible.
+In the current implementation this is achieved by having a common queue (queue://signalk.put). This is a receive-only queue for the signalk-server, and all conversations between client and signalk server start here.
 
-One such server is Moquette https://github.com/andsel/moquette which is java based and fires events on subscribe and unsubscibe (among others). By adding a listener it should be easy to propagate the subscription message to Signalk. 
+After connecting and authenticating to the STOMP/MQTT server, the client posts a normal signalk message into queue://signalk.put Lets assume the case of a subscribe message:
 
-ActiveMQ (java based) has an Advisory.* queue structure where subscriptions are notified. It also allows plugins which can detect subscriptions and take user specified action. http://activemq.apache.org/advisory-message.html
+* The client generates a unique-id and sends a STOMP/MQTT SUBSCRIBE request for a suitable temporary queue name 'signalk.3202a939-1681-4a74-ad4b-3a90212e4f33.vessels.motu.navigation'. 
+* The client then sends a signalk subscribe message to 'signalk.put' with the 'repy-to' header set to a unique temporary queue name, using the unique-id eg 'repy-to=signalk.3202a939-1681-4a74-ad4b-3a90212e4f33.vessels.motu.navigation'
+* The client then listens on 'signalk.3202a939-1681-4a74-ad4b-3a90212e4f33.vessels.motu.navigation' for the subscribed signalk messages
+* The client sends a signalk unsubscribe message to 'signalk.put' to stop the process.
 
-Hence a client can subscribe to a queue (path) in the broker, and the subscription will be notified to the signak server, so that the appropriate signalk updates can be sent to the appropriate queue periodically. The client may have to subscribe with a filter on the client session to avoid cross-contamination of subscriptions? Or maybe a queue prefixed with the client sessionid?
+Hence a client can subscribe to a queue (path) in the broker, and the subscription will be notified to the signak server, so that the appropriate signalk updates can be sent to the appropriate queue periodically. 
 
-In Signalk we have proposed a series of 'verbs' (SUBSCRIBE, UNSUBSCRIBE, LIST, GET, PUT) which can also be represented as queues, eg /signalk/get. Sending a signalk GET message to this queue could cause the signalk server to respond, probably in a synchronous reply (on a temporary queue). This would allow for similar symantics as the current messaging.
+In Signalk we have proposed a series of 'verbs' (subscribe, unsubscribe, list, get, put) which can also be sent to the 'signalk.put' queue. Sending a signalk 'get' message to this queue could cause the signalk server to respond, probably in a synchronous reply (or on a temporary queue). This allows for similar symantics to the current messaging.
 
-Ive started on a proof of concept in the signalk java server using STOMP and an embedded activeMq instance. It all seems quite workable, the result of a subscribe in STOMP format is regular messages:
+Ive added this scheme to the signalk java server using STOMP and an embedded activeMq instance. It all seems to work quite well, the result of a subscribe in STOMP format is regular messages:
 
 ```
 MESSAGE
