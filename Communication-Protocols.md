@@ -20,11 +20,12 @@ heartbeat? | heartbeat? | PINGRESP |  |
 Based on the above it is quite simple to transport a signalK message on these protocols by simply putting it in the payload. In  terms of the delta format messages there is a high level of correspondence between the signalK `context`, and the message queue. Hence it is practical to subscribe to a temporary message queue based on an implicit context. The full signalk message can be sent as payload, as this makes further protocol swapping or processing simpler.
 
 MQTT and STOMP differ in their wider capabilities. If we take the MQTT QOS concept, there is no equivalent in STOMP or signalk. But if we limit these additional capabilities to the relevant protocol only, then they provide no real issues.
+
 ### Basic method
 
-Both STOMP and MQTT use the SUBSCRIBE header to initiate a queue subscription. Since the Signalk server will also be a client of the broker, and responsible for sending to the brokers queues for the clients, a method of propagating the subscription to the signalk server is required. 
+STOMP and MQTT use a message broker to route messages between clients. Both STOMP and MQTT use the SUBSCRIBE header to initiate a queue subscription to the message broker. Since the Signalk server will also be a client of the broker, and responsible for sending vai the brokers queues to the clients, a method of propagating the subscription to the signalk server is required. 
 
-In the current implementation this is achieved by having a common queue `queue://signalk.put`. This is a receive-only queue for the signalk-server, and all conversations between client and signalk server start here.
+In the current implementation this is achieved by having a common queue `queue://signalk.put`. This is a receive-only queue for the signalk-server, and all conversations between client and signalk server start here. It is also used to send updates etc to the server.
 
 After connecting and authenticating to the STOMP/MQTT server, the client posts a normal signalk message into `queue://signalk.put` Lets assume the case of a subscribe message:
 
@@ -33,6 +34,7 @@ After connecting and authenticating to the STOMP/MQTT server, the client posts a
 {
     "context": "vessels.230099999",
     "websocket.connectionkey":"d2f691ac-a5ed-4cb7-b361-9072a24ce6bc", //a unique session id
+//websocket.connectionkey does not refer to any sort of websocket, its just the sessionId name thats getting a bit out-dated :-)
     "reply-to":"signalk.3202a939-1681-4a74-ad4b-3a90212e4f33.vessels.motu.navigation" //a private reply queue
 
     "subscribe": [
