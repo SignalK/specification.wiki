@@ -34,7 +34,7 @@ After connecting and authenticating to the STOMP/MQTT server, the client posts a
 {
     "context": "vessels.230099999",
     "websocket.connectionkey":"d2f691ac-a5ed-4cb7-b361-9072a24ce6bc", //a unique session id
-//websocket.connectionkey does not refer to any sort of websocket, its just the sessionId name thats getting a bit out-dated :-)
+//websocket.connectionkey does not refer to any sort of websocket, its just the original sessionId name thats getting a bit out-dated :-)
     "reply-to":"signalk.3202a939-1681-4a74-ad4b-3a90212e4f33.vessels.motu.navigation" //a private reply queue
 
     "subscribe": [
