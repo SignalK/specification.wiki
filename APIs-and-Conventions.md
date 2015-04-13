@@ -1,4 +1,6 @@
 This page outlines the api's and the conventions we use for ports, urls, and misc details
+## Short names
+* `self` refers to the current vessels unique name. Normally used in ` vessels.self...`
 
 ## URL and PORTS
 The signal K server SHOULD be found on the usual ports (http=80, https=443) but MAY be found on http=8080, and https=8443. It MUST be found on one of these. Redirects from these ports to another port is allowed.
