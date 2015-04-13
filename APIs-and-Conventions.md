@@ -38,17 +38,18 @@ If the path following the base is a valid signal K path  GET will retrieve the s
 }
 ```
 ### /signalk/api/v1/addresses
-GET will retrieve the signal K service address list as a json object:
+GET will retrieve the signal K service address list as a json object. 
+It SHOULD provides a full url for the available connections. This may be on a different host:port from the webserver. 
+
+The websocket entry MUST end in the stream url, eg `/signalk/stream/v1/ws`
+SHOULD use the recommended port 3000
 ```
 {
-  websocketUrl: "ws://host/signalk/stream",
+  websocketUrl: "ws://host:3000/signalk/stream/v1/ws",
   tcp: "host:port",
   mqtt: "..."
 }
 ```
-### /signalk/stream/v1/url
-Provides a full url for the websocket connection. This may be on a different host:port from the webserver. MUST end in the stream url, eg `/signalk/stream/v1/ws`
-SHOULD use the recommended port 3000
 
 ### /signalk/stream/v1/ws
 Upgrade to a websocket connection. The `/signalk/stream/v1/url` should be obtained first in case of redirections.
