@@ -16,8 +16,8 @@ The signal K applications start from the `/signalk/` root. This provides some pr
 ### /signalk/api/v1/auth
 Authorises a session. Add /user/password to obtain a session cookie in the reply. SHOULD be done over https for security.
 
-### /signalk/api/v1/get
-GETs the signal K branch named by the path following the base url.eg `/signalk/api/v1/get/vessels/123456789/navigation/position` returns
+### /signalk/api/v1
+A GET will retrieve the signal K branch named by the path following the base url.eg `/signalk/api/v1/vessels/123456789/navigation/position` returns
 ```json
 {
   "vessels": {
