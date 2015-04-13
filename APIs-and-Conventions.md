@@ -1,10 +1,20 @@
 This page outlines the api's and the conventions we use for ports, urls, and misc details
 
-## REST API
-The signal K REST api starts from the `/signalk/` root. This provides some protection against name collisions with other apis on the same server.
+## URL and PORTS
+The signal K server SHOULD be found on the usual ports (http=80, https=443) but MAY be found on http=8080, and https=8443. It MUST be found on one of these. Redirects from these ports to another port is allowed.
+
+* MAY offer signalk over tcp, SHOULD be on port=5555
+* MAY offer signalk over udp, SHOULD be on port=5554
+* MAY offer NMEA0183 over tcp, SHOULD be on port=5557
+* MAY offer NMEA0183 over udp, SHOULD be on port=5556
+* MAY offer a STOMP broker, SHOULD be on port=61613
+* MAY offer an MQTT broker, SHOULD be on port=1883
+
+## Default URLs
+The signal K applications start from the `/signalk/` root. This provides some protection against name collisions with other applications on the same server. Therefore the Signal K entry point will always be found by loading http(s)://[server_name]:[port]/signalk
 
 ### /signalk/api/v1/get
-GETs the signal K branch named by the path following the url.eg `/signalk/api/v1/get/vessels/123456789/navigation/position` returns
+GETs the signal K branch named by the path following the base url.eg `/signalk/api/v1/get/vessels/123456789/navigation/position` returns
 ```json
 {
   "vessels": {
@@ -21,5 +31,11 @@ GETs the signal K branch named by the path following the url.eg `/signalk/api/v1
   }
 }
 ```
+### /signalk/stream/v1/url
+Provides a full url for the websocket connection. This may be on a different host:port from the webserver. MUST end in the stream url, eg `/signalk/stream/v1/ws`
+SHOULD use the recommended port 3000
+
+### /signalk/stream/v1/ws
+Upgrade to a websocket connection. The `/signalk/stream/v1/url` should be obtained first in case of redirections.
 
 
