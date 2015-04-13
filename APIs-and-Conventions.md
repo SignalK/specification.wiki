@@ -52,6 +52,6 @@ SHOULD use the recommended port 3000
 ```
 
 ### /signalk/stream/v1/ws
-Upgrade to a websocket connection. The `/signalk/stream/v1/url` should be obtained first in case of redirections.
+Upgrade to a websocket connection. The `/signalk/api/v1/addresses` should be obtained first in case of redirections.
 
 
