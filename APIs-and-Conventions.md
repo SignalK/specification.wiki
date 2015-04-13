@@ -13,6 +13,9 @@ The signal K server SHOULD be found on the usual ports (http=80, https=443) but 
 ## Default URLs
 The signal K applications start from the `/signalk/` root. This provides some protection against name collisions with other applications on the same server. Therefore the Signal K entry point will always be found by loading http(s)://[server_name]:[port]/signalk
 
+### /signalk/api/v1/auth
+Authorises a session. Add /user/password to obtain a session cookie in the reply. SHOULD be done over https for security.
+
 ### /signalk/api/v1/get
 GETs the signal K branch named by the path following the base url.eg `/signalk/api/v1/get/vessels/123456789/navigation/position` returns
 ```json
