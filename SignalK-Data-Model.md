@@ -31,7 +31,35 @@ Navigation of the tree is accomplished in a similar way to any filesystem. `*` a
 "vessels.*.navigation.position"
 "vessels.*.navigation.position.l*"
 ```
-Each node on the tree has several optional sub-nodes
+
+The following rules are used to determine if a node is a branch or a leaf, (since a leaf may be a complex object):
+
+ * timestamp/source parent is the name of the key, so above key is attitude
+ * siblings of timestamp/source are the values
+ * `value` is an 'invisible' key, it signifies a primitive value of the parent, eg courseOverGound(.value)=234
+ * position has several keys, so its an object, with the keys as object content
+
+By 'invisible' I mean that we dont use it as the values name. Its there because we need an object to hold timestamp/source, and hence we need a key for what is actually a primitive value for speedOverGround eg
+```
+"speedOverGround":{
+          "timestamp":"2015-03-23T01:57:02.256Z",
+          "source":"vessels.motu.sources.nmea.0183.RMC",
+          "value":0.1517598
+        }
+```
+is equivalent to `speedOverGround=0.1517598` where as in `position` we do care about the values name as position is a complex object:
+```
+ "position":{
+          "timestamp":"2015-03-23T01:57:02.256Z",
+          "longitude":4.58006417,
+          "latitude":51.9485185,
+          "source":"vessels.motu.sources.nmea.0183.RMC"
+        }
+```
+
+This allows the server to correctly differentiate primitive and object keys without external config help.
+
+Each leaf on the tree has several optional sub-nodes
 
 ```javascript
        "courseOverGroundTrue": {
