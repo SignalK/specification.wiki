@@ -40,7 +40,7 @@ The following rules are used to determine if a node is a branch or a leaf, (sinc
  * position has several keys, so its an object, with the keys as object content
 
 By 'invisible' I mean that we dont use it as the values name. Its there because we need an object to hold timestamp/source, and hence we need a key for what is actually a primitive value for speedOverGround eg
-```
+```json
 "speedOverGround":{
           "timestamp":"2015-03-23T01:57:02.256Z",
           "source":"vessels.motu.sources.nmea.0183.RMC",
@@ -48,12 +48,12 @@ By 'invisible' I mean that we dont use it as the values name. Its there because 
         }
 ```
 is equivalent to `speedOverGround=0.1517598` where as in `position` we do care about the values name as position is a complex object:
-```
+```json
  "position":{
           "timestamp":"2015-03-23T01:57:02.256Z",
+          "source":"vessels.motu.sources.nmea.0183.RMC",
           "longitude":4.58006417,
-          "latitude":51.9485185,
-          "source":"vessels.motu.sources.nmea.0183.RMC"
+          "latitude":51.9485185
         }
 ```
 
