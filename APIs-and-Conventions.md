@@ -58,7 +58,7 @@ Upgrade to a websocket connection. The `/signalk/api/v1/addresses` should be obt
 Upon connection a 'hello' message is sent as follows:
 ```
 {
-  "signalkVersion": "0.1",
+  "version": "0.1",
   "timestamp": "2015-04-13T01:13:50.524Z",
   "self": "123456789"
 }
