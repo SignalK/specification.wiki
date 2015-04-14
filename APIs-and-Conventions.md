@@ -41,12 +41,12 @@ If the path following the base is a valid signal K path  GET will retrieve the s
 GET will retrieve the signal K service address list as a json object. 
 It SHOULD provides a full url for the available connections. This may be on a different host:port from the webserver. 
 
-The websocket entry MUST end in the stream url, eg `/signalk/stream/v1/ws`
+The websocket entry MUST end in the stream url, eg `/signalk/stream/v1`
 SHOULD use the recommended port 3000
 ```
 {
   "stompPort": "61613",
-  "websocketUrl": "ws://rth:3000/signalk/stream/v1/url",
+  "websocketUrl": "ws://rth:3000/signalk/stream/v1",
   "signalkTcpPort": "5555",
   "signalkUdpPort": "5554",
   "mqttPort": "1883",
@@ -55,8 +55,8 @@ SHOULD use the recommended port 3000
 }
 ```
 
-### /signalk/stream/v1/ws
-Upgrade to a websocket connection. The `/signalk/api/v1/addresses` should be obtained first in case of redirections.
+### /signalk/stream/v1
+Upgrade to a websocket connection. The `/signalk/api/v1/addresses` should be obtained first in case of host or port redirections.
 
 ### Connection Hello
 Upon connection a 'hello' message is sent as follows:
