@@ -45,9 +45,13 @@ The websocket entry MUST end in the stream url, eg `/signalk/stream/v1/ws`
 SHOULD use the recommended port 3000
 ```
 {
-  websocketUrl: "ws://host:3000/signalk/stream/v1/ws",
-  tcp: "host:port",
-  mqtt: "..."
+  "stompPort": "61613",
+  "websocketUrl": "ws://rth:3000/signalk/stream/v1/url",
+  "signalkTcpPort": "5555",
+  "signalkUdpPort": "5554",
+  "mqttPort": "1883",
+  "nmeaUdpPort": "5556",
+  "nmeaTcpPort": "5557"
 }
 ```
 
