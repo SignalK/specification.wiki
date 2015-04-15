@@ -20,6 +20,22 @@ Authorises a session. Add /user/password to obtain a session cookie in the reply
 
 
 ### /signalk/api/v1
+If the path following the base is `list` GET will return an array of valid paths the server understands.
+eg:`http://localhost:8080/signalk/api/v1/list/vessels.*.navigation.gnss*` returns:
+```json
+
+
+[
+  "vessels.*.navigation.gnss",
+  "vessels.*.navigation.gnss.antennaAltitude",
+  "vessels.*.navigation.gnss.differentialAge",
+  "vessels.*.navigation.gnss.differentialReference",
+  "vessels.*.navigation.gnss.geoidalSeparation",
+  "vessels.*.navigation.gnss.horizontalDilution",
+  "vessels.*.navigation.gnss.quality",
+  "vessels.*.navigation.gnss.satellites"
+]
+```
 If the path following the base is a valid signal K path  GET will retrieve the signal K branch named by the path .eg `/signalk/api/v1/vessels/123456789/navigation/position` returns
 ```json
 {
