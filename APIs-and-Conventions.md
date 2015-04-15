@@ -21,7 +21,7 @@ Authorises a session. Add /user/password to obtain a session cookie in the reply
 
 ### /signalk/api/v1
 If the path following the base is `list` GET will return an array of valid paths the server understands.
-eg:`http://localhost:8080/signalk/api/v1/list/vessels.*.navigation.gnss*` returns:
+eg:`/signalk/api/v1/list/vessels.*.navigation.gnss*` returns:
 ```json
 
 
