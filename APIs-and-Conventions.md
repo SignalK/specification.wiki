@@ -62,12 +62,12 @@ SHOULD use the recommended port 3000
 ```
 {
   "stompPort": "61613",
-  "websocketUrl": "ws://rth:3000/signalk/stream/v1",
-  "signalkTcpPort": "5555",
-  "signalkUdpPort": "5554",
-  "mqttPort": "1883",
-  "nmeaUdpPort": "5556",
-  "nmeaTcpPort": "5557"
+  "websocketUrl": "ws://full.domain.name:3000/signalk/stream/v1",
+  "signalkTcpPort": "full.domain.name:5555",
+  "signalkUdpPort": "full.domain.name:5554",
+  "mqttPort": "full.domain.name:1883",
+  "nmeaUdpPort": "full.domain.name:5556",
+  "nmeaTcpPort": "full.domain.name:5557"
 }
 ```
 
