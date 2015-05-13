@@ -44,10 +44,7 @@ An alarm watch is set by setting the `meta.zones` array appropriately. A backgro
 The object found at this key should contain the following:
 ```json
 {
-  "warnMethod": "visual",
-  "warnMessage": "any text",
-  "alarmMethod": "sound",
-  "alarmMessage": "any text",
+  "message": "any text",
   "alarmState": "[normal|warn|alarm]"
 }
 ```
