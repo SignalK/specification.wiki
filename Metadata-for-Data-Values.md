@@ -14,7 +14,9 @@ Each data key should have an optional ```.meta``` object. This holds data in a s
   "displayName": "Tachometer, Engine 1",
   "shortName": "RPM",
   "warnMethod": "visual",
+  "warnMessage": "any text",
   "alarmMethod": "sound",
+  "alarmMessage": "any text",
   "zones": [
     [0, 500, "alarm"],
     [500, 3000, "normal"],
@@ -34,6 +36,21 @@ The alarms functionality then becomes generic, and grows with the spec. This is 
 Other than a few standard keys it is unlikely that the ```.meta``` can have global defaults, as it is very vessel specific (e.g. a sail boat will have speeds from 0-15kts, a ski boat will have 0-50kts). So the values will have to be configured by the user on the individual vessel as required.
 
 It is probably possible to have profiles that set a range of default ```.meta```, e.g. sail vessel, or motor vessel, and if two vessels have the same engine, then the engine profiles will also tend to be the same.
+
+###Alarm Management
+
+An alarm watch is set by setting the `meta.zones` array appropriately. A background process on the server checks for alarm conditions on any attribute with a `meta.zones` array. If the keys value is within a zone the server sets an alarm key similar to `vessels.self.alarms.[original_key_suffix]`, eg an alarm set on `vessels.self.navigation.courseOverGroundTrue` will become `vessels.self.alarms.navigation.courseOverGroundTrue`.
+
+The object found at this key should contain the following:
+```json
+{
+  "warnMethod": "visual",
+  "warnMessage": "any text",
+  "alarmMethod": "sound",
+  "alarmMessage": "any text",
+  "alarmState": "[normal|warn|alarm]"
+}
+```
 
 ###Other Benefits
 
