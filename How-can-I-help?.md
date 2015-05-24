@@ -14,11 +14,12 @@ Can do own installs, handyman, but not IT skilled.
 Good computer skills, but not programming
  * Download and try the java server (https://github.com/SignalK/signalk-server-java) and node server (https://github.com/SignalK/signalk-server-node) and the various apps and clients. Help test and identify issues, help improve documents so others can follow easier.
  * Help with User manuals!
+
 Systems engineer
- * Help users, help with scripts, develop and maintain install processes, managing our web sites, etc.
+ * Help other users, help with scripts, develop and maintain install processes, managing our web sites, etc.
 
 Software developer
- * Download and test our stuff, add improvements, join the team and help code, develop support in your own software.
+ * Download and test/fix our stuff, add improvements, join the team and help code, develop support in your own software.
 
 Microprocessors
 * Improve our Arduino stuff, add your own, incorporate Signal K into your products.
