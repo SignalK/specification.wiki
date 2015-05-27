@@ -17,6 +17,8 @@ Good computer skills, but not programming
 
 Systems engineer
  * Help other users, help with scripts, develop and maintain install processes, managing our web sites, etc.
+ * Examples:
+ ** Create Debian packages of the Signal K software for easy installation to Raspbian
 
 Software developer
  * Download and test/fix our stuff, add improvements, join the team and help code, develop support in your own software.
