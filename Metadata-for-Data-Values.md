@@ -27,7 +27,7 @@ Each data key should have an optional ```.meta``` object. This holds data in a s
 ```
 Since the settings object is always the same, the tachometer can now limit its range, and display green, yellow, and red sectors. The generic gauge can now perform this role, with correct labels etc.
 
-The alarms problem is also improved, as the server can run a background process to monitor any key that has a ```.meta``` object, and raise a generic alarm event. By recursing the tree the alarm monitoring can find the source (engine1), giving the alarm context. See [[Alarms Handling]]
+The alarms problem is also improved, as the server can run a background process to monitor any key that has a ```.meta``` object, and raise a generic alarm event. By recursing the tree the alarm monitoring can find the source (engine1), giving the alarm context. See [[Alarm Handling]]
 
 The alarms functionality then becomes generic, and grows with the spec. This is may be the case for other functionality also.
 
