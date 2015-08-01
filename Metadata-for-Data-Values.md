@@ -18,16 +18,16 @@ Each data key should have an optional ```.meta``` object. This holds data in a s
   "alarmMethod": "sound",
   "alarmMessage": "any text",
   "zones": [
-    [0, 500, "alarm"],
-    [500, 3000, "normal"],
-    [3000, 3500, "warn"],
-    [3500, 4000, "alarm"]
+    [0, 500, "alarm", "Stopped or very slow Rpm"],
+    [500, 3000, "normal", ""],
+    [3000, 3500, "warn", "Approaching maximum rpm"],
+    [3500, 4000, "alarm", " Exceeding maximum rpm!]
   ]
 }
 ```
 Since the settings object is always the same, the tachometer can now limit its range, and display green, yellow, and red sectors. The generic gauge can now perform this role, with correct labels etc.
 
-The alarms problem is also improved, as the server can run a background process to monitor any key that has a ```.meta``` object, and raise a generic alarm event. By recursing the tree the alarm monitoring can find the source (engine1), giving the alarm context.
+The alarms problem is also improved, as the server can run a background process to monitor any key that has a ```.meta``` object, and raise a generic alarm event. By recursing the tree the alarm monitoring can find the source (engine1), giving the alarm context. See [[Alarms Handling]]
 
 The alarms functionality then becomes generic, and grows with the spec. This is may be the case for other functionality also.
 
