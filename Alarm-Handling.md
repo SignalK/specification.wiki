@@ -11,7 +11,11 @@ Handling alarms in Signal k is a multi-stage process. We need a flexible model t
 ## Example
 eg If we exceed our anchor alarm radius: 
 `vessels.self.navigation.anchor.currentRadius` enters `vessels.self.navigation.anchor.currentRadius.meta.zones[[50,500, "alarm", "Dragging anchor!"]],`
+
 The alarm is : `vessels.mmsi.alarms.navigation.anchor.currentRadius`
+
 The alarm object is `{"alarmMethod": SOUND, "alarmState":ALARM, "message":" "Dragging anchor!"}`
 
 The server alarm manager will see this new entry and turn on the alarm. Using a manager process allows flexibility in situations where multiple alarms are triggered and your vessel is a mass of flashing and beeping. eg A single 'Pause' button can give you 5-10 minutes to take action, stopping annoying noise, and removing popup messages from screens.
+
+Since the `vessels.self.alarms` tree mirrors the other data in the signal k model, we can selectively watch or react to specific branches or keys. When displaying multiple alarms a screen can also sort and filter them.
