@@ -6,8 +6,11 @@ Handling alarms in Signal k is a multi-stage process. We need a flexible model t
 * If the value is within an alarm zone raise the defined alarm.
 * If the value goes out of the zone, remove the alarm
 * Alarms are raised by placing an alarm object in the `vessels.self.alarms` tree
+* Alarms raised are monitored by an alarm process on the server, which takes appropriate action, sounding alarms, or displaying messages.
 
 eg If we exceed our anchor alarm radius: 
-`vessels.self.navigation.navigation.anchor.currentRadius` enters `vessels.self.navigation.navigation.anchor.currentRadius.meta.zones[[50,500, "alarm", "Dragging anchor!"]],`
+`vessels.self.navigation.anchor.currentRadius` enters `vessels.self.navigation.anchor.currentRadius.meta.zones[[50,500, "alarm", "Dragging anchor!"]],`
 The alarm is : `vessels.mmsi.alarms.navigation.anchor.currentRadius`
 The alarm object is `{"alarmMethod": SOUND, "alarmState":ALARM, "message":" "Dragging anchor!"}`
+
+The server alarm manager will see this new entry and turn on the alarm. Using a manager process allows flexibility in situations where multiple alarms are triggered and your vessel is a mass of flashing and beeping. eg A single 'Pause' button can give you 5-10 minutes to take action, stopping annoying noise, and removing popup messages from screens.
