@@ -8,6 +8,7 @@ Handling alarms in Signal k is a multi-stage process. We need a flexible model t
 * Alarms are raised by placing an alarm object in the `vessels.self.alarms` tree
 * Alarms raised are monitored by an alarm process on the server, which takes appropriate action, sounding alarms, or displaying messages.
 
+## Example
 eg If we exceed our anchor alarm radius: 
 `vessels.self.navigation.anchor.currentRadius` enters `vessels.self.navigation.anchor.currentRadius.meta.zones[[50,500, "alarm", "Dragging anchor!"]],`
 The alarm is : `vessels.mmsi.alarms.navigation.anchor.currentRadius`
