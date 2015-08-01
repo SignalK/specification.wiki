@@ -1,7 +1,7 @@
 Handling alarms in Signal k is a multi-stage process. We need a flexible model to define alarm conditions, and a standard way to announce and record them.
 
 ## Alarm Process
-* Define alarm states as zones in the meta object attached to any Signal K value. [Metadata for Data Values]
+* Define alarm states as zones in the meta object attached to any Signal K value. See [[Metadata for Data Values]]
 * The server (or device) should monitor the current value and compare it to the defined zones.
 * If the value is within an alarm zone raise the defined alarm.
 * If the value goes out of the zone, remove the alarm
