@@ -6,7 +6,7 @@ It has reasonable capabilities, like an ethernet port, IP, mDNS discovery etc, b
 
 ![](https://github.com/SignalK/signalk-server-java/blob/master/src/test/resources/docs/gateway-sequence.png)
 
-The first startup sequence collects config and misc data. The keys are just made up for the example, but you can see how the GET messages allow the gateway to any collect required information from the server on a once only basis. The `_config` branch is a private branch (it starts with a `_`) and is used in this example for  storing vessel specific config data. This provides a central place for the gateway to store arbitrary data, like a list of n2k sentences it should translate, or some misc translation parameters.
+The first startup sequence collects config and misc data. The keys are just made up for the example, but you can see how the GET messages allow the gateway to any collect required information from the server on a once only basis. The `_config` branch is a private branch (it starts with a `_`) and is used in this example for  storing vessel specific config data. This provides a central place for the gateway to store arbitrary data, like a list of n2k sentences it should translate, or some misc translation parameters. Data can be saved here using the `PUT` message.
 
 The two lower boxes represent two completely separate processes. 
 
