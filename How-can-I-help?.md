@@ -10,7 +10,10 @@ Completely unskilled at boat electronics:
 
 Can do own installs, handyman, but not IT skilled.
  * Try an install of Raspberry Pi and WIFI, document exactly how you did it, so others can follow.
- 
+
+Website or documentation skills
+ * Help us maintain the website, and improve the documents
+
 Good computer skills, but not programming
  * Download and try the java server (https://github.com/SignalK/signalk-server-java) and node server (https://github.com/SignalK/signalk-server-node) and the various apps and clients. Help test and identify issues, help improve documents so others can follow easier.
  * Help with User manuals!
