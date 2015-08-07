@@ -15,6 +15,8 @@ This is a fairly useless message, but provides a heartbeat while you subscribe t
 
 In most use cases you do not want the whole update stream but part thereof. A subscription to the required criteria is made by sending a json message over the websocket.
 
+![](https://github.com/SignalK/signalk-server-java/blob/master/src/test/resources/docs/gateway-sequence.png)
+
 ```json
 {
     "context": "vessels.230099999",
