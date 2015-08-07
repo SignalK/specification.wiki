@@ -25,6 +25,8 @@ MQTT and STOMP differ in their wider capabilities. If we take the MQTT QOS conce
 
 STOMP and MQTT use a message broker to route messages between clients. Both STOMP and MQTT use the SUBSCRIBE header to initiate a queue subscription to the message broker. Since the Signalk server will also be a client of the broker, and responsible for sending vai the brokers queues to the clients, a method of propagating the subscription to the signalk server is required. 
 
+![](https://github.com/SignalK/signalk-server-java/blob/master/src/test/resources/docs/mqtt-sequence.png)
+
 In the current implementation this is achieved by having a common queue `queue://signalk.put`. This is a receive-only queue for the signalk-server, and all conversations between client and signalk server start here. It is also used to send updates etc to the server.
 
 After connecting and authenticating to the STOMP/MQTT server, the client posts a normal signalk message into `queue://signalk.put` Lets assume the case of a subscribe message:
