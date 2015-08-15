@@ -104,28 +104,27 @@ If its the first value for the key, it becomes the default value and looks like 
 
 ```json
 {
-    "vessels": {
-        "self": {
-            "navigation": {
-                "courseOverGroundTrue": {
-                    "value": 102.29,
-                    "source": "vessels.self.sources.n2k.actisense-115-129026"
-                    
-                }
-            },
-	    "sources": {
-		  "n2k":{
-		      "actisense-115-129026": {
-                        "value": 102.29,
-                        "bus": "/dev/actisense",
-                        "timestamp": "2014-08-15-16: 00: 01.083",
-                        "src": "115",
-                        "pgn": "129026"
-		      }
-		    }
-		}
+  "vessels": {
+    "self": {
+      "navigation": {
+        "courseOverGroundTrue": {
+          "value": 102.29,
+          "source": "vessels.self.sources.n2k.actisense-115-129026"
         }
+      },
+      "sources": {
+        "n2k": {
+          "actisense-115-129026": {
+            "value": 102.29,
+            "bus": "/dev/actisense",
+            "timestamp": "2014-08-15-16: 00: 01.083",
+            "src": "115",
+            "pgn": "129026"
+          }
+        }
+      }
     }
+  }
 }
 ```
 It has come from device `vessels.self.sources.n2k.actisense-115-129026`, where further details can be found.
@@ -134,35 +133,35 @@ If another value with different source arrives, we add the source with a unique 
 
 ```json
 {
-    "vessels": {
-        "self": {
-            "navigation": {
-                "courseOverGroundTrue": {
-                    "timestamp": "2014-08-15-16: 00: 01.083",
-                    "value": 102.29,
-                    "source": "vessels.self.sources.n2k.actisense-115-129026"
-                }
-            },
-	    "sources": {
-		  "n2k":{
-		      "actisense-115-129026": {
-			  "value": 102.29,
-			  "bus": "/dev/actisense",
-			  "timestamp": "2014-08-15-16: 00: 01.083",
-			  "src": "115",
-			  "pgn": "129026"
-		      },
-		      "actisense-201-130577": {
-			  "value": 102.29,
-			  "bus": "/dev/actisense",
-			  "timestamp": "2014-08-15-16: 00: 00.085",
-			  "src": "201",
-			  "pgn": "130577"
-		      }
-		    }
-		}
+  "vessels": {
+    "self": {
+      "navigation": {
+        "courseOverGroundTrue": {
+          "timestamp": "2014-08-15-16: 00: 01.083",
+          "value": 102.29,
+          "source": "vessels.self.sources.n2k.actisense-115-129026"
         }
+      },
+      "sources": {
+        "n2k": {
+          "actisense-115-129026": {
+            "value": 102.29,
+            "bus": "/dev/actisense",
+            "timestamp": "2014-08-15-16: 00: 01.083",
+            "src": "115",
+            "pgn": "129026"
+          },
+          "actisense-201-130577": {
+            "value": 102.29,
+            "bus": "/dev/actisense",
+            "timestamp": "2014-08-15-16: 00: 00.085",
+            "src": "201",
+            "pgn": "130577"
+          }
+        }
+      }
     }
+  }
 }
 ``` 
 
