@@ -1,7 +1,8 @@
 ## Security Model
 
-The security model for Signal K is based on the UNIX file permissions model. this was first developed in the late 1970's and is still perfectly suited to the internet today. So we adapted it for Signal K.
-See http://www.tutorialspoint.com/unix/unix-file-permission.htm
+The security model for Signal K is based on the UNIX file permissions model. This was first developed in the late 1970's and is still perfectly suited to the internet today, so its got to be a pretty sound model!. 
+
+So we adapted it for Signal K. See http://www.tutorialspoint.com/unix/unix-file-permission.htm
 
 Each key in Signal K has an optional `_attr` value.
 ```javascript
