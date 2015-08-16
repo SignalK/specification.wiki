@@ -23,10 +23,9 @@ In most use cases you do not want the whole update stream but part thereof. A su
     "subscribe": [
         {
                     "path": "navigation.speedThroughWater",
-                    "period": 1000,
                     "format": "delta",
-                    "policy": "ideal",
-                    "minPeriod": 200
+                    "period": 1000,
+                    "minInterval": 200
                 },
          {
                     "path": "navigation.logTrip",
@@ -89,14 +88,12 @@ The json format is also viable over a simple TCP or serial transport, and is the
         {
                     "path": "navigation.position",
                     "period": 120000,
-                    "format": "full",
-                    "policy": "fixed"
+                    "format": "full"
                 },
          {
                    "path": "navigation.courseOverGround",
                     "period": 120000,
-                    "format": "full",
-                    "policy": "fixed"
+                    "format": "full"
                 }
         ]
 }
@@ -111,9 +108,8 @@ The result is a complete SignalK data tree with just position and courseOverGrou
     "subscribe": [
         {
                     "path": "navigation.position",
-                    "minPeriod": 60000,
-                    "format": "delta",
-                    "policy": "instant"
+                    "minInterval": 60000,
+                    "format": "delta"
                 }
         ]
 }
@@ -129,8 +125,7 @@ For convienience the websocket url may support the following parameters:
 * the parameter `path=[path.to.key]`. It can be added many times.
 * the parameter `period=[millisecs]` 
 * the parameter `format=[delta|full]` 
-* the parameter `policy=[instant|ideal|fixed]`
-* the parameter `minPeriod=[millisecs]`
+* the parameter `minInterval=[millisecs]`
 
 ***
 
