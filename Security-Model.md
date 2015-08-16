@@ -12,13 +12,13 @@ Each key in Signal K has an optional `_attr` value.
             
        "_attr":{                 // filesystem specific data, eg security, possibly more later
                 "_mode": 640,         // unix style permissions, often written in `owner:group:other` form, `-rw-r-----`
-                "_owner" : "self",    // owner, surprisingly
+                "_owner" : "self",    // owner, surprisingly. The user who created the item, sometimes a virtual user like 'self'
                 "_group": "self"      // group
              }
            }
         }
 ```
-By default the `vessels.self` key has the above `_attr`. This effectively means that only the current vessels 'user' can read and write from this key or any of its sub-keys. It also allows users in group `self` to read the data. This provides a way to give additional programs or users read-only access. In the above case an external user connecting from outside the vessel and requesting vessel data would receive `{}`, eg nothing.
+By default the `vessels.self` key has the above `_attr`. This effectively means that only the current vessels 'owner' can read and write from this key or any of its sub-keys. It also allows users in group `self` to read the data. This provides a way to give additional programs or users read-only access. In the above case an external user connecting from outside the vessel and requesting vessel data would receive `{}`, eg nothing.
 
 The permissions apply recursively to all sub-keys, unless specifically overwritten. You can only provide a __narrowing__ change in permissions, eg less than the parent directory. In the above case if the permissions for `vessels.self.navigation.position` were set to `"_mode" : 644`, it would have no effect as access is blocked at the `vessels.self` key.
 
