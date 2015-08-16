@@ -1,19 +1,30 @@
 ## Security Model
 
 The security model for Signal K is based on the UNIX file permissions model. this was first developed in the late 1970's and is still perfectly suited to the internet today. So we adapted it for Signal K.
+See http://www.tutorialspoint.com/unix/unix-file-permission.htm
 
-Each key in Signal K has an options `_attr` value.
+Each key in Signal K has an optional `_attr` value.
 ```javascript
 "vessels": {
     "self":{
              //the usual signal k keys, navigation, environment, etc
             
        "_attr":{                 // filesystem specific data, eg security, possibly more later
-                "_mode": 644,         // unix style permissions, often written in `owner:group:other` form, `-rw-r--r--`
+                "_mode": 640,         // unix style permissions, often written in `owner:group:other` form, `-rw-r-----`
                 "_owner" : "self",    // owner, surprisingly
                 "_group": "self"      // group
              }
            }
         }
 ```
-By default the `vessels.self` key has the above `_attr`. This effectively means that only the current vessel can read and write from this key or any of its sub-keys.
+By default the `vessels.self` key has the above `_attr`. This effectively means that only the current vessels 'user' can read and write from this key or any of its sub-keys. It also allows users in group `self` to read the data. This provides a way to give additional programs or users read-only access. In the above case an external user connecting from outside the vessel and requesting vessel data would receive `{}`, eg nothing.
+
+The permissions apply recursively to all sub-keys, unless specifically overwritten. You can only provide a __narrowing__ change in permissions, eg less than the parent directory. In the above case if the permissions for `vessels.self.navigation.position` were set to `"_mode" : 644`, it would have no effect as access is blocked at the `vessels.self` key.
+
+For this reason we believe there will be a choice of default permissions for the signal K tree. A paranoid user may prefer the above setup, another may chose to allow basic data similar to AIS (position, cog, speed, etc), and others may expose much more.
+
+eg exposing everything (`"_mode" : 666`) would be dangerous - it would allow external users to gain control of the vessels systems, however it is useful for demos and software development.
+
+**The implementation of proper security is the responsibility of the Signal K software implementation provider.**
+
+By manipulating the `_attr` values for the signalk keys, and creating suitable users and groups a sophisticated and well proven security model for vessel data can be created.
