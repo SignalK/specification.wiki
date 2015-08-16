@@ -42,14 +42,9 @@ In most use cases you do not want the whole update stream but part thereof. A su
 ```
 
 * `path=[path.to.key]` is appended to the context to specify subsets of the context. The path value can use jsonPath syntax.
-* `period=[millisecs]` becomes the transmission rate, eg every `period/1000` seconds.
 * `format=[delta|full]` specifies delta or full format. Delta format is provided by default
-* `policy=[instant|ideal|fixed]`
- * `instant` means send all changes as fast as they are received, but no faster than `minPeriod`. By default the reply to this policy will contain the current data for the subscription so that the client has an immediate copy of the current state of the server.
- * `ideal` means use `instant` policy, but if no changes are received before `period`, then resend the last known values.
- * `fixed` means simply send the last known values every period. This is the default.
-* `minPeriod=[millisecs]` becomes the fastest transmission rate allowed, eg every `minPeriod/1000` seconds. This is only relevant for policy='instant' below to avoid swamping the client
->from Teppo: to me minPeriod is confusing. minimumInterval would be my suggestion. That way we would have periodic or throttled-by-minimum-interval subscriptions. BTW why do we need *policy* if it is in effect specified by *period* xor *minPeriod/minInterval*? My suggestion: period xor minInterval.
+* `period=[millisecs]` becomes the transmission rate, eg every `period/1000` seconds.
+* `minInterval=[millisecs]` becomes the fastest transmission rate allowed, eg every `minInterval/1000` seconds to avoid swamping the client. So if there is no minInterval, send regularly every period, If minInterval exists, send a message every time a value changes, but no faster than every minInterval. This will require buffering changed values for minInterval.
 
 >from Teppo: I  think that we should create a SignalK Javascript client library that would accept the subscription commands and the connection would emit events such as 
 * connection
