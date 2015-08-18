@@ -98,6 +98,12 @@ All the incoming values may well be valid in their own context, and it is feasib
 
 Hence discarding or averaging is not a solution, and since signalk is unable to derive the best way to handle multiple values it must always fall to a default action, with human over-ride when needed. 
 
+
+***
+The solution presented below has flaws. See https://github.com/SignalK/specification/issues/48 for discussion.
+***
+
+
 In signal K we can leverage the above method and simply store all the devices in the tree under the main item, and have the main items `source` reference the options. Lets consider this for `courseOverGroundTrue`
 
 If its the first value for the key, it becomes the default value and looks like this:
