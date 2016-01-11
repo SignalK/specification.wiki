@@ -19,3 +19,22 @@ The alarm object is `{"alarmMethod": SOUND, "alarmState":ALARM, "message":" "Dra
 The server alarm manager will see this new entry and turn on the alarm. Using a manager process allows flexibility in situations where multiple alarms are triggered and your vessel is a mass of flashing and beeping. eg A single 'Pause' button can give you 5-10 minutes to take action, stopping annoying noise, and removing popup messages from screens.
 
 Since the `vessels.self.alarms` tree mirrors the other data in the signal k model, we can selectively watch or react to specific branches or keys. When displaying multiple alarms a screen can also sort and filter them.
+
+## Other Alarms
+Above we have discussed monitoring values and raising alarms. There are other alarms that must be considered, eg MOB, fire, sinking etc, and misc alerts "GPS signal lost".etc.
+
+The `vessels.mmsi.alarms' tree is the same as any other Signal k branch. Keys can be added and removed as required in the usual way. Since the branch is being monitored we only need to add a key of any sort to create a suitable alarm.
+
+In the case of an emergency, create a unique key by generating a uuid:
+The alarm is : `vessels.mmsi.alarms.[UUID]`
+
+The alarm object is `{"alarmMethod": SOUND, "alarmState":EMERGENCY, "message":" "Man Overboard!"}`
+
+Alarm objects that have been raised this way must be cleared manually, or by the process that created them.
+
+
+In the case of an alert, create a unique key by generating a uuid:
+The alarm is : `vessels.mmsi.alarms.navigation.[UUID]`
+
+The alarm object is `{"alarmMethod": VISUAL, "alarmState":ALERT, "message":" "Gps signal lost!"}`
+
