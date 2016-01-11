@@ -45,10 +45,9 @@ The object found at this key should contain the following:
 ```json
 {
   "message": "any text",
-  "alarmState": "[normal|warn|alarm]"
+  "alarmState": "[normal|alert|warn|alarm|emergency]"
 }
 ```
-
 ###Other Benefits
 
 The common profiles should be exportable and importable. This would allow manufacturers or other users to create profiles for specific products or use cases, which could then be imported to a vessel.
