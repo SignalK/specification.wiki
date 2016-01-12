@@ -12,9 +12,16 @@ Handling alarms in Signal k is a multi-stage process. We need a flexible model t
 eg If we exceed our anchor alarm radius: 
 `vessels.self.navigation.anchor.currentRadius` enters `vessels.self.navigation.anchor.currentRadius.meta.zones[[50,500, "alarm", "Dragging anchor!"]],`
 
-The alarm is : `vessels.mmsi.alarms.navigation.anchor.currentRadius`
+The alarm is : `vessels.mmsi.alarms.navigation.anchor.currentRadius.[UUID]`
+The UUID is used to make the alarm object unique, and to ensure that other Signal K keys are not over-ridden.
 
-The alarm object is `{"alarmMethod": SOUND, "alarmState":ALARM, "message":" "Dragging anchor!"}`
+The alarm object is 
+```{ "method": "sound", 
+     "state": "alarm", 
+     "message": "Dragging anchor!",
+     "timestamp":..,
+     "source":{..}
+}```
 
 The server alarm manager will see this new entry and turn on the alarm. Using a manager process allows flexibility in situations where multiple alarms are triggered and your vessel is a mass of flashing and beeping. eg A single 'Pause' button can give you 5-10 minutes to take action, stopping annoying noise, and removing popup messages from screens.
 
@@ -28,7 +35,7 @@ The `vessels.mmsi.alarms' tree is the same as any other Signal k branch. Keys ca
 In the case of an emergency, create a unique key by generating a uuid:
 The alarm is : `vessels.mmsi.alarms.[UUID]`
 
-The alarm object is `{"alarmMethod": SOUND, "alarmState":EMERGENCY, "message":" "Man Overboard!"}`
+The alarm object is `{"method": "sound", "state":"emergency", "message": "Man Overboard!", ...}`
 
 Alarm objects that have been raised this way must be cleared manually, or by the process that created them.
 
@@ -36,5 +43,5 @@ Alarm objects that have been raised this way must be cleared manually, or by the
 In the case of an alert, create a unique key by generating a uuid:
 The alarm is : `vessels.mmsi.alarms.navigation.[UUID]`
 
-The alarm object is `{"alarmMethod": VISUAL, "alarmState":ALERT, "message":" "Gps signal lost!"}`
+The alarm object is `{"alarmMethod": "visual, "alarmState":"alert", "message":"Gps signal lost!",...}`
 
