@@ -16,7 +16,7 @@ The alarm is : `vessels.mmsi.alarms.navigation.anchor.currentRadius.[UUID]`
 The UUID is used to make the alarm object unique, and to ensure that other Signal K keys are not over-ridden.
 
 The alarm object is 
-```{ "method": "sound", 
+```{ "method": ["sound"], 
      "state": "alarm", 
      "message": "Dragging anchor!",
      "timestamp":..,
@@ -30,12 +30,12 @@ Since the `vessels.self.alarms` tree mirrors the other data in the signal k mode
 ## Other Alarms
 Above we have discussed monitoring values and raising alarms. There are other alarms that must be considered, eg MOB, fire, sinking etc, and misc alerts "GPS signal lost".etc.
 
-The `vessels.mmsi.alarms' tree is the same as any other Signal k branch. Keys can be added and removed as required in the usual way. Since the branch is being monitored we only need to add a key of any sort to create a suitable alarm.
+The `vessels.[uuid].alarms' tree is the same as any other Signal k branch. Keys can be added and removed as required in the usual way. Since the branch is being monitored we only need to add a key of any sort to create a suitable alarm.
 
 In the case of an emergency, create a unique key by generating a uuid:
 The alarm is : `vessels.mmsi.alarms.[UUID]`
 
-The alarm object is `{"method": "sound", "state":"emergency", "message": "Man Overboard!", ...}`
+The alarm object is `{"method": ["visual","sound"], "state":"emergency", "message": "Man Overboard!", ...}`
 
 Alarm objects that have been raised this way must be cleared manually, or by the process that created them.
 
@@ -43,5 +43,12 @@ Alarm objects that have been raised this way must be cleared manually, or by the
 In the case of an alert, create a unique key by generating a uuid:
 The alarm is : `vessels.mmsi.alarms.navigation.[UUID]`
 
-The alarm object is `{"alarmMethod": "visual, "alarmState":"alert", "message":"Gps signal lost!",...}`
+The alarm object is `{"alarmMethod": ["visual"], "alarmState":"alert", "message":"Gps signal lost!",...}`
 
+### Well Known Names 
+
+Some alarms are especially important, eg MOB. This is a current list of recommended keys for special alarms.
+ * `..alarms.mob.*`
+ * `..alarms.fire.*`
+ * `..alarms.sinking.*`
+ * `..alarms.aground.*`
