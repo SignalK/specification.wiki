@@ -51,4 +51,10 @@ Some alarms are especially important, eg MOB. This is a current list of recommen
  * `..alarms.mob.*`
  * `..alarms.fire.*`
  * `..alarms.sinking.*`
- * `..alarms.aground.*`
+ * `..alarms.flooding.*`
+ * `..alarms.collision.*`
+ * `..alarms.grounding.*`
+ * `..alarms.listing.*`
+ * `..alarms.adrift.*`
+ * `..alarms.piracy.*`
+ * `..alarms.abandon.*`
