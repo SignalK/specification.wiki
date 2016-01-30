@@ -12,7 +12,7 @@ Handling alarms in Signal k is a multi-stage process. We need a flexible model t
 eg If we exceed our anchor alarm radius: 
 `vessels.self.navigation.anchor.currentRadius` enters `vessels.self.navigation.anchor.currentRadius.meta.zones[[50,500, "alarm", "Dragging anchor!"]],`
 
-The alarm is : `vessels.mmsi.alarms.navigation.anchor.currentRadius.[UUID]`
+The alarm is : `vessels.mmsi.alarms.navigation.anchor.currentRadius`
 The UUID is used to make the alarm object unique, and to ensure that other Signal K keys are not over-ridden.
 
 The alarm object is 
@@ -32,16 +32,15 @@ Above we have discussed monitoring existing values and raising alarms. There are
 
 The `vessels.[uuid].alarms' tree is the same as any other Signal k branch. Keys can be added and removed as required in the usual way. Since the branch is being monitored we only need to add a key of any sort to create a suitable alarm.
 
-In the case of an emergency, create a unique key by generating a uuid:
-The alarm is : `vessels.mmsi.alarms...[UUID]`
+In the case of an emergency, create a unique key:
+The alarm is : `vessels.mmsi.alarms.[alarm.key]`
 
 The alarm object is `{"method": ["visual","sound"], "state":"emergency", "message": "Man Overboard!", ...}`
 
-Alarm objects that have been raised this way must be cleared manually, or by the process that created them.
+Alarm objects that have been raised this way must be cleared manually, or by the process that created them. You can use any suitable path, keeping in mind the context of the alarm.
 
-
-In the case of an alert, create a unique key by generating a uuid:
-The alarm is : `vessels.mmsi.alarms.navigation.[UUID]`
+eg In the case of an alert, create a unique key by generating a path:
+The alarm is : `vessels.mmsi.alarms.navigation.gnss`
 
 The alarm object is `{"alarmMethod": ["visual"], "alarmState":"alert", "message":"Gps signal lost!",...}`
 
@@ -71,7 +70,7 @@ An example to send an MOB alarm from an N2K source, the gateway would convert an
       },
       "values": [
         {
-          "path": "alarms.mob.c0d79334-4e25-4245-8892-54e8ccc80223",
+          "path": "alarms.mob",
           "value": {
             "message": "MOB",
             "state": "emergency",
@@ -89,7 +88,6 @@ The resulting full signalk tree would be:
     "urn:mrn:signalk:uuid:c0d79334-4e25-4245-8892-54e8ccc8021d": {
       "alarms": {
         "mob":{
-          "c0d79334-4e25-4245-8892-54e8ccc80223": {
             "message": "MOB",
             "timestamp": "2014-04-10T08:33:53Z",
             "source": {
@@ -97,7 +95,6 @@ The resulting full signalk tree would be:
             },
             "state": "emergency",
             "method" : ["visual","sound"]
-          }
         }
       }
     }
