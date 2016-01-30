@@ -28,12 +28,12 @@ The server alarm manager will see this new entry and turn on the alarm. Using a 
 Since the `vessels.self.alarms` tree mirrors the other data in the signal k model, we can selectively watch or react to specific branches or keys. When displaying multiple alarms a screen can also sort and filter them.
 
 ## Other Alarms
-Above we have discussed monitoring values and raising alarms. There are other alarms that must be considered, eg MOB, fire, sinking etc, and misc alerts "GPS signal lost".etc.
+Above we have discussed monitoring existing values and raising alarms. There are other alarms that must be considered, eg MOB, fire, sinking etc, and misc alerts "GPS signal lost".etc.
 
 The `vessels.[uuid].alarms' tree is the same as any other Signal k branch. Keys can be added and removed as required in the usual way. Since the branch is being monitored we only need to add a key of any sort to create a suitable alarm.
 
 In the case of an emergency, create a unique key by generating a uuid:
-The alarm is : `vessels.mmsi.alarms.[UUID]`
+The alarm is : `vessels.mmsi.alarms...[UUID]`
 
 The alarm object is `{"method": ["visual","sound"], "state":"emergency", "message": "Man Overboard!", ...}`
 
@@ -66,8 +66,7 @@ An example to send an MOB alarm from an N2K source, the gateway would convert an
   "updates": [
     {
       "source": {
-        "pgn": "128275",
-...
+         ...
         "timestamp": "2014-08-15-16:00:05.538",
       },
       "values": [
