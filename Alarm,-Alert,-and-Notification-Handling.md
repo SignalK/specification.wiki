@@ -37,7 +37,7 @@ Above we have discussed monitoring existing values and raising alarms. There are
 The `vessels.[uuid].alarms' tree is the same as any other Signal k branch. Keys can be added and removed as required in the usual way. Since the branch is being monitored we only need to add a key of any sort to create a suitable alarm.
 
 In the case of an emergency, create a unique key:
-The alarm is : `vessels.mmsi.alarms.[alarm.key]`
+The alarm is : `vessels.[uuid].alarms.[alarm.key]`
 
 The alarm object is 
 ```
@@ -52,7 +52,7 @@ The alarm object is
 Alarm objects that have been raised this way must be cleared manually, or by the process that created them. You can use any suitable path, keeping in mind the context of the alarm.
 
 eg In the case of an alert, create a unique key by generating a path:
-The alarm is : `vessels.mmsi.alarms.navigation.gnss`
+The alarm is : `vessels.[uuid].alarms.navigation.gnss`
 
 The alarm object is 
 ```
