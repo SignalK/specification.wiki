@@ -58,3 +58,28 @@ Some alarms are especially important, eg MOB. This is a current list of recommen
  * `..alarms.adrift.*`
  * `..alarms.piracy.*`
  * `..alarms.abandon.*`
+
+An example to send an MOB alarm from an N2K source, the gateway would convert and send something like:
+```
+{
+  "context": "vessels.urn:mrn:signalk:uuid:c0d79334-4e25-4245-8892-54e8ccc8021d",
+  "updates": [
+    {
+      "source": {
+        "pgn": "128275",
+...
+        "timestamp": "2014-08-15-16:00:05.538",
+      },
+      "values": [
+        {
+          "path": "alarms.mob.c0d79334-4e25-4245-8892-54e8ccc80223",
+          "value": {
+            "message": "MOB",
+            "state": "emergency",
+            "method" : ["visual","sound"]
+          }
+        }
+      ]
+    }
+}
+```
