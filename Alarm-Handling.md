@@ -83,3 +83,25 @@ An example to send an MOB alarm from an N2K source, the gateway would convert an
     }
 }
 ```
+The resulting full signalk tree would be:
+```
+{
+  "vessels": {
+    "urn:mrn:signalk:uuid:c0d79334-4e25-4245-8892-54e8ccc8021d": {
+      "alarms": {
+        "mob":{
+          "c0d79334-4e25-4245-8892-54e8ccc80223": {
+            "message": "MOB",
+            "timestamp": "2014-04-10T08:33:53Z",
+            "source": {
+               ...
+            },
+            "state": "emergency",
+            "method" : ["visual","sound"]
+          }
+        }
+      }
+    }
+  }
+}
+```
