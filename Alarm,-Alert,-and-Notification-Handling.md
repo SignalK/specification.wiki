@@ -17,12 +17,15 @@ eg If we exceed our anchor alarm radius:
 The alarm is : `vessels.self.alarms.navigation.anchor.currentRadius`
 
 The alarm object is 
-```{ "method": ["sound"], 
+```
+{ 
+     "method": ["sound"], 
      "state": "alarm", 
      "message": "Dragging anchor!",
      "timestamp":..,
      "source":{..}
-}```
+}
+```
 
 The server alarm manager will see this new entry and turn on the alarm. Using a manager process allows flexibility in situations where multiple alarms are triggered and your vessel is a mass of flashing and beeping. eg A single 'Pause' button can give you 5-10 minutes to take action, stopping annoying noise, and removing popup messages from screens.
 
@@ -36,14 +39,30 @@ The `vessels.[uuid].alarms' tree is the same as any other Signal k branch. Keys 
 In the case of an emergency, create a unique key:
 The alarm is : `vessels.mmsi.alarms.[alarm.key]`
 
-The alarm object is `{"method": ["visual","sound"], "state":"emergency", "message": "Man Overboard!", ...}`
+The alarm object is 
+```
+{
+  "method": ["visual","sound"], 
+  "state":"emergency", 
+  "message": "Man Overboard!",  
+  ...
+}
+```
 
 Alarm objects that have been raised this way must be cleared manually, or by the process that created them. You can use any suitable path, keeping in mind the context of the alarm.
 
 eg In the case of an alert, create a unique key by generating a path:
 The alarm is : `vessels.mmsi.alarms.navigation.gnss`
 
-The alarm object is `{"alarmMethod": ["visual"], "alarmState":"alert", "message":"Gps signal lost!",...}`
+The alarm object is 
+```
+{
+  "method": ["visual"], 
+  "state":"alert", 
+  "message":"Gps signal lost!",
+  ...
+}
+```
 
 ### Well Known Names 
 
