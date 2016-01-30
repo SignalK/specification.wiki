@@ -1,4 +1,6 @@
-Handling alarms in Signal k is a multi-stage process. We need a flexible model to define alarm conditions, and a standard way to announce and record them.
+Handling alarms, alerts, and notifications in Signal k is a multi-stage process. Alarms, alerts and notifications are all handled the same way, and are all referred to as alarms below. 
+
+We need a flexible model to define alarm conditions, and a standard way to announce and record them.
 
 ## Alarm Process
 * Define alarm states as zones in the meta object attached to any Signal K value. See [[Metadata for Data Values]]
@@ -12,8 +14,7 @@ Handling alarms in Signal k is a multi-stage process. We need a flexible model t
 eg If we exceed our anchor alarm radius: 
 `vessels.self.navigation.anchor.currentRadius` enters `vessels.self.navigation.anchor.currentRadius.meta.zones[[50,500, "alarm", "Dragging anchor!"]],`
 
-The alarm is : `vessels.mmsi.alarms.navigation.anchor.currentRadius`
-The UUID is used to make the alarm object unique, and to ensure that other Signal K keys are not over-ridden.
+The alarm is : `vessels.self.alarms.navigation.anchor.currentRadius`
 
 The alarm object is 
 ```{ "method": ["sound"], 
@@ -101,3 +102,13 @@ The resulting full signalk tree would be:
   }
 }
 ```
+## Multiple cases of the same alarm
+
+Should multiple cases of the same alarm occur (eg a gps loses signal, then a second gps loses signal) the alarms are handled the same as any other multiple values in signalk. However alarms will tend to be re-issued whenever the underlying data changes. 
+
+The servers alarm monitoring processes are expected to be smart enough to know that the anchor alarm is triggered, and its not necessary to raise a second copy of the same alarm, after all there is only one boat dragging! 
+
+This may be handled differently for notifications. It may be useful to know that your gps's are all failing intermittently, or that . Hence the handling of multiple copies of alarms is an implementation issue, and may vary.
+
+## The key should be unique
+If we have an alarm `vessels.self.alarms.navigation.anchor.currentRadius` and we attempt to write another higher in the same tree at `vessels.self.alarms` it must not replace or remove the existing alarm. Since the `meta.zones` structure is only valid on signalk leaf values this occurs naturally in most circumstances. But it is possible to set an alarm value arbitrarily (eg MOB) and care should be taken in implementations that keys do not overwrite existing paths. 
