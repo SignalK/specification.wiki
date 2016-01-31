@@ -18,10 +18,10 @@ Each data key should have an optional ```.meta``` object. This holds data in a s
   "alarmMethod": "sound",
   "alarmMessage": "any text",
   "zones": [
-    [0, 500, "alarm", "Stopped or very slow Rpm"],
-    [500, 3000, "normal", ""],
-    [3000, 3500, "warn", "Approaching maximum rpm"],
-    [3500, 4000, "alarm", " Exceeding maximum rpm!]
+    {"bottom":0.0,"top":500,"state":"alarm", "message":"Stopped or very slow Rpm"},
+    {"bottom":500,"top":3000,"state":"normal", "message":""},
+    {"bottom":3000,"top":3500,"state":"warn", "message":"Approaching maximum rpm"},
+    {"bottom":3000,"top":3500,"state":"warn", "message":"Exceeding maximum rpm"}
   ]
 }
 ```
