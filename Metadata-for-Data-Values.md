@@ -21,7 +21,7 @@ Each data key should have an optional ```.meta``` object. This holds data in a s
     {"lower":0.0,"upper":500,"state":"alarm", "message":"Stopped or very slow Rpm"},
     {"lower":500,"upper":3000,"state":"normal", "message":""},
     {"lower":3000,"upper":3500,"state":"warn", "message":"Approaching maximum rpm"},
-    {"lower":3000,"upper":3500,"state":"alarm", "message":"Exceeding maximum rpm"}
+    {"lower":3500,"upper":9999,"state":"alarm", "message":"Exceeding maximum rpm"}
   ]
 }
 ```
