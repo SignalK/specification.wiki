@@ -72,7 +72,7 @@ The alarm object is
 
 ### Well Known Names 
 
-Some alarms are especially important, eg MOB. This is a current list of recommended keys for special alarms.
+Some alarms are especially important, eg MOB. This is a list of keys for special alarms.
  * `..alarms.mob.*`
  * `..alarms.fire.*`
  * `..alarms.sinking.*`
