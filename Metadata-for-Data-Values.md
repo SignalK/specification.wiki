@@ -39,13 +39,13 @@ It is probably possible to have profiles that set a range of default ```.meta```
 
 ###Alarm Management
 
-An alarm watch is set by setting the `meta.zones` array appropriately. A background process on the server checks for alarm conditions on any attribute with a `meta.zones` array. If the keys value is within a zone the server sets an alarm key similar to `vessels.self.alarms.[original_key_suffix]`, eg an alarm set on `vessels.self.navigation.courseOverGroundTrue` will become `vessels.self.alarms.navigation.courseOverGroundTrue`.
+An alarm watch is set by setting the `meta.zones` array appropriately. A background process on the server checks for alarm conditions on any attribute with a `meta.zones` array. If the keys value is within a zone the server sets an alarm key similar to `vessels.self.notifications.[original_key_suffix]`, eg an alarm set on `vessels.self.navigation.courseOverGroundTrue` will become `vessels.self.notifications.navigation.courseOverGroundTrue`.
 
 The object found at this key should contain the following:
 ```json
 {
   "message": "any text",
-  "alarmState": "[normal|alert|warn|alarm|emergency]"
+  "state": "[normal|alert|warn|alarm|emergency]"
 }
 ```
 ###Other Benefits
