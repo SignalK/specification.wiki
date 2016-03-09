@@ -8,8 +8,8 @@ So you have your RPi and are "chomping at the bit" to start using it. Well befor
 1. An HDMI monitor or TV
 1. A USB mouse
 1. A USB keyboard
-1. An 8GB or larger micro SD Card and either a card reader or SD Card adaptor
-
+1. An 8GB or larger micro SD Card
+1. A Windows PC or Mac that can read micro SD Cards via a card reader or SD slot+adaptor
 
 First you need to install a LINUX operating system on to the micro SD Card but before you do that format the card using the SD Card foundations Formatting tool, which you can download from here...
 
