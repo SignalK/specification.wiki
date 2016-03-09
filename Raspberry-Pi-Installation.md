@@ -15,7 +15,9 @@ First you need to install a LINUX operating system on to the micro SD Card but b
 
 https://www.sdcard.org/downloads/formatter_4/
 
-There is a version for Windows or Mac OSX and after downloading the tool of choice, extract and run the Setup program. Once installed, run the program with the micro SD plugged in to a card reader or SD card slot on the computer. It is good practice to give the card a volume name such as Signal_K" which will remind you what is on the card at a later date as one LINUX distribution card looks much the same as another. If you intend to use the Raspberry Pi for other things, not just Signal K, I would strongly recommend preparing one SD Card for the Signal K installation and have another SD Card with a normal Raspberry Pi installation and then you can keep things separate and clean. 
+There is a version for Windows or Mac OSX and after downloading the tool of choice, extract and run the Setup program. Once installed, run the program with the micro SD plugged in to a card reader or SD card slot on the computer. It is good practice to give the card a volume name such as Signal_K" which will remind you what is on the card at a later date as one LINUX distribution card looks much the same as another. 
+
+If you intend to use the Raspberry Pi for other things, not just Signal K, I would strongly recommend preparing one SD Card for the Signal K installation and have another SD Card with a normal Raspberry Pi installation and then you can keep things separate and clean. 
 
  
 
