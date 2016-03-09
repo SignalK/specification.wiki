@@ -34,3 +34,17 @@ After everything has been configured you should be presented with the RPi Deskto
 ![Raspberry Pi Desktop](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/RPi_Desktop.png)
 
 # Installing Signal K 
+
+The RPi installation of Signal K can be broken down in to three distinct steps; 
+
+1. Install the tools and libraries required to run the Signal K server (the dependencies)
+1. Install a Signal K Server to process the Signal K data; either Node-Server or Java-Server
+1. Install the Web Apps (consumers) that can read Signal K data 
+
+## Step 1 - Install the Dependencies
+
+Raspbian the LINUX distribution for RPi is based on Debian and which has a powerful installation tool called "apt-get", which we will use to install some of the dependencies and tools required. Before you use "apt-get" it is always recommended to update its index of repositories (websites that store LINUX software) and to do that use the following command...
+
+    $ sudo apt-get update
+
+   
