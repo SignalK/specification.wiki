@@ -2,7 +2,16 @@
 
 To coincide With the release of the Raspberry Pi 3, we thought it would be good to create a "How to" Guide for installing Signal K on a Raspberry Pi (RPi). This is being written whilst installing on a new RPi 3, but it should be applicable for earlier models.
 
-So you have your RPi, a network to connect it to (via Wi-Fi or wire), an HDMI monitor or TV, USB mouse, USB keyboard and 8GB or larger micro SD Card and you are ready to go. First you need to install a LINUX operating system on to the micro SD Card but before you do that format the card using the SD Card foundations Formatting tool, which you can download from here...
+So you have your RPi and are "chomping at the bit" to start using it. Well before we start make sure you have the following items...
+
+1. A network to connect the RPi to (via Wi-Fi or wire)
+1. An HDMI monitor or TV
+1. A USB mouse
+1. A USB keyboard
+1. An 8GB or larger micro SD Card and either a card reader or SD Card adaptor
+
+
+First you need to install a LINUX operating system on to the micro SD Card but before you do that format the card using the SD Card foundations Formatting tool, which you can download from here...
 
 https://www.sdcard.org/downloads/formatter_4/
 
