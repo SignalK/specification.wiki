@@ -43,7 +43,7 @@ The RPi installation of Signal K can be broken down in to three distinct steps;
 
 ## Step 1 - Install the Dependencies
 
-Raspbian the LINUX distribution for RPi is based on Debian and which has a powerful installation tool called "apt-get", which we will use to install some of the dependencies and tools required. Before you use "apt-get" it is always recommended to update its index of repositories (websites that store LINUX software) and to do that use the following command...
+Raspbian the LINUX distribution for RPi is based on Debian which has a powerful installation tool called "apt-get", which we will use to install some of the dependencies and tools required. Before you use "apt-get" it is always recommended to update its index of repositories (websites that store LINUX software) and to do that use the following command...
 
     $ sudo apt-get update
 
@@ -62,4 +62,11 @@ Once this has completed you can check that Node.js is installed OK, by typing...
 
 and you should see "v0.12.11" appear or whatever the latest version is.
 
-Finally we need to install a Bonjour (mDNS) service for LINUX called Avahi which allows Apps and other network devices to Discover the Signal K server.      
+Finally we need to install a Bonjour (mDNS) service for LINUX called Avahi which allows Apps and other network devices to Discover the Signal K server. To do this we will use "apt-get" again and then use the NPM package builder tool that is part of Node.js...
+
+    $ sudo apt-get install libavahi-compat-libdnssd-dev
+    $ npm install mdns
+
+
+
+      
