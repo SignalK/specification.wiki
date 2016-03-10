@@ -62,7 +62,7 @@ Once this has completed you can check that Node.js is installed OK, by typing...
 
 and you should see "v0.12.11" appear or whatever the latest version is.
 
-Finally we need to install a Bonjour (mDNS) service for LINUX called Avahi and one called mdns for Node, which allows Apps and other network devices to Discover the Signal K server. To do this we will use "apt-get" again and an the Node NPM package installer...
+Finally we need to install a Bonjour (mDNS) service for LINUX called Avahi and one called mdns for Node, which allows Apps and other network devices to Discover the Signal K server. To do this we will use "apt-get" again and also the Node Package Manager command "npm"...
 
     $ sudo apt-get install libnss-mdns avahi-utils
     $ npm install mdns
@@ -81,6 +81,25 @@ In this "How To" guide we are going to use the Signal K Node Server, but we will
 
 A Signal K Server, is the central hub of a Signal K system; reading and converting the boat's NMEA data (or Signal K data from a gateway), which is then stores and logs, before outputting the Signal K data to web apps (consumers) on the boat or sending it off the boat to other vessels or Cloud services.
 
-To install the Node Server, we must 
+To install the Node Server, we must first create a clone of all the Node Server source files that are on the GitHub repository by using the "git clone" command...
+
+    $ git clone https://github.com/SignalK/signalk-server-node.git
+
+This will create a folder called "signalk-server-node" in the Home directory of your RPi. We need to switch in to this folder with the "cd" command, and then install the Node Server using npm which must be done in the cloned folder that contains the node server source files... 
+
+    $ cd signalk-server-node
+    $ npm install
+
+The "npm install" is more than just installing files, it actually compiles the source files and at the end of the process you end up with a folder called "bin" that has the executable server files in it. Now all you need to do to start the Node Server running is to type...
+
+    $ bin/nmea-from-file
+
+Which tells the RPi to find the executable file "nmea-from-file" in the "bin" folder and run it. You should see the terminal output "signalk-server running at 0.0.0.0:3000" as shown below...
+
+![Node Server Running](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/node-server-running.png)
+
+
+ 
+  
 
       
