@@ -47,4 +47,19 @@ Raspbian the LINUX distribution for RPi is based on Debian and which has a power
 
     $ sudo apt-get update
 
-   
+Now we will download three tools; curl, git and build-essential, that we need to get more software, clone the Signal K server and allow it to run, using the following command...
+
+    $ sudo apt-get install -y curl git build-essential
+
+Then we use curl followed by "apt-get" again to install Nodesource and Node.js which are the run-time environments and libraries for web servers that are running the latest HTML5 Javascript apps, such as those Signal K uses...
+
+    $ curl -sL https://deb.nodesource.com/setup_0.12 | sudo -E bash -
+    $ sudo apt-get install -y nodejs
+
+Once this has completed you can check that Node.js is installed OK, by typing...
+
+    $ node -v
+
+and you should see "v0.12.11" appear or whatever the latest version is.
+
+Finally we need to install a Bonjour (mDNS) service for LINUX called Avahi which allows Apps and other network devices to Discover the Signal K server.      
