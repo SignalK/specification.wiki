@@ -75,10 +75,12 @@ This will search for and list all of the discoverable devices/services on your n
 
 ![Avahi-Browse](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/Avahi-Browse.png)
 
-## Step 1 - Install the Signal K Node Server
+## Step 2 - Install Signal K Node Server
 
+In this "How To" guide we are going to use the Signal K Node Server, but we will also release a guide for the Java Server which is the other popular Signal K server.
 
+A Signal K Server, is the central hub of a Signal K system; reading and converting the boat's NMEA data (or Signal K data from a gateway), which is then stores and logs, before outputting the Signal K data to web apps (consumers) on the boat or sending it off the boat to other vessels or Cloud services.
 
-
+To install the Node Server, we must 
 
       
