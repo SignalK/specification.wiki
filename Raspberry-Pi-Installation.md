@@ -47,7 +47,7 @@ Raspbian the LINUX distribution for RPi is based on Debian which has a powerful 
 
     $ sudo apt-get update
 
-Now we will download three tools; curl, git and build-essential, that we need to get more software, clone the Signal K server and allow it to run, using the following command...
+Now we will download three tools; curl, git and build-essential. These tools will allow us to download more software, clone the Signal K server and allow it to run, Install the three tools using the following command...
 
     $ sudo apt-get install -y curl git build-essential
 
