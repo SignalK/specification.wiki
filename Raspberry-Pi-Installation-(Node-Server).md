@@ -38,7 +38,7 @@ After everything has been configured you should be presented with the RPi Deskto
 The RPi installation of Signal K can be broken down in to three distinct steps; 
 
 1. Install the tools and libraries required to run the Signal K server (the dependencies)
-1. Install a Signal K Server to process the Signal K data; either Node-Server or Java-Server
+1. Install a Signal K Server to process the Signal K data; we will install the Node-Server
 1. Install the Web Apps (consumers) that can read Signal K data 
 
 ## Step 1 - Install the Dependencies
@@ -62,9 +62,10 @@ Once this has completed you can check that Node.js is installed OK, by typing...
 
 and you should see "v0.12.11" appear or whatever the latest version is.
 
-Finally we need to install a Bonjour (mDNS) service for LINUX called Avahi which allows Apps and other network devices to Discover the Signal K server. To do this we will use "apt-get" again...
+Finally we need to install a Bonjour (mDNS) service for LINUX called Avahi and one called mdns for Node, which allows Apps and other network devices to Discover the Signal K server. To do this we will use "apt-get" again and an the Node NPM package installer...
 
     $ sudo apt-get install libnss-mdns avahi-utils
+    $ npm install mdns
 
 To check if Avahi is installed and working correctly enter the following command...
 
@@ -73,6 +74,8 @@ To check if Avahi is installed and working correctly enter the following command
 This will search for and list all of the discoverable devices/services on your network. Use ctrl+c to stop the search.
 
 ![Avahi-Browse](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/Avahi-Browse.png)
+
+## Step 1 - Install the Signal K Node Server
 
 
 
