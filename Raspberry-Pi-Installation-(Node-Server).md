@@ -51,7 +51,7 @@ Now we will download three tools; curl, git and build-essential. These tools wil
 
     $ sudo apt-get install -y curl git build-essential
 
-Then we use curl followed by "apt-get" again to install Nodesource and Node.js which are the run-time environments and libraries for web servers that are running the latest HTML5 Javascript apps, such as those Signal K uses...
+Then we use curl followed by "apt-get" again to add Nodesource repository and install Node.js, which is the runtime environment for Signal K Node server.
 
     $ curl -sL https://deb.nodesource.com/setup_0.12 | sudo -E bash -
     $ sudo apt-get install -y nodejs
@@ -62,7 +62,7 @@ Once this has completed you can check that Node.js is installed OK, by typing...
 
 and you should see "v0.12.11" appear or whatever the latest version is.
 
-Finally we need to install a Bonjour (mDNS) service for LINUX called Avahi and one called mdns for Node, which allows Apps and other network devices to Discover the Signal K server. To do this we will use "apt-get" again and also the Node Package Manager command "npm"...
+Finally we need to install a Bonjour (mDNS) service for LINUX called Avahi, which allows Apps and other network devices to Discover the Signal K server. To do this we will use "apt-get" again ...
 
     $ sudo apt-get install libnss-mdns avahi-utils
     $ npm install mdns
@@ -79,18 +79,21 @@ This will search for and list all of the discoverable devices/services on your n
 
 In this "How To" guide we are going to use the Signal K Node Server, but we will also release a guide for the Java Server which is the other popular Signal K server.
 
-A Signal K Server, is the central hub of a Signal K system; reading and converting the boat's NMEA data (or Signal K data from a gateway), which is then stores and logs, before outputting the Signal K data to web apps (consumers) on the boat or sending it off the boat to other vessels or Cloud services.
+A Signal K Server is the central hub of a Signal K system; reading and converting the boat's NMEA data (or Signal K data from a gateway), which is then stores and logs, before outputting the Signal K data to web apps (consumers) on the boat or sending it off the boat to other vessels or Cloud services.
 
-To install the Node Server, we must first create a clone of all the Node Server source files that are on the GitHub repository by using the "git clone" command...
+To install the Node Server, we will first create a clone of all the Node Server source files that are on the GitHub repository by using the "git clone" command...
 
     $ git clone https://github.com/SignalK/signalk-server-node.git
 
-This will create a folder called "signalk-server-node" in the Home directory of your RPi. We need to switch in to this folder with the "cd" command, and then install the Node Server using npm which must be done in the cloned folder that contains the node server source files... 
+This will create a folder called "signalk-server-node" in the Home directory of your RPi. We need to switch in to this folder with the "cd" command, and then install the Node Server's dependencies using npm which must be done in the cloned folder that contains the node server source files... 
 
     $ cd signalk-server-node
     $ npm install
 
-The "npm install" is more than just installing files, it actually compiles the source files and at the end of the process you end up with a folder called "bin" that has the executable server files in it. Now all you need to do to start the Node Server running is to type...
+Bonjour/mDNS discover support is not included in the Node server by default, we need to install it manually...
+    $ npm install mdns
+
+Now all you need to do to start the Node Server running is to type...
 
     $ bin/nmea-from-file
 
