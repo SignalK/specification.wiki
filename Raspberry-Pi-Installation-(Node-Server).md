@@ -109,11 +109,10 @@ So that is Signal K....looks good doesn't it ? Actually this is just some JSON d
 
 ## Step 3 - Install Signal K Consumers
 
-A "Consumer" of Signal K data is any web app, mobile device app or software program that can read and use Signal K data. It is hoped that the number of consumers will grow rapidly as more developers discover this open format and dream up new applications to make boating, easier, more efficient or just more fun.
+A "Consumer" of Signal K data is any web app, mobile device app or software program that can read and use Signal K data. It is hoped that the number of consumers will grow rapidly as more developers discover this open format and dream up new applications to make boating easier, more efficient or just more fun.
 
-For the purposes of this "How to" we will install some open source web apps that have been developed by the Signal K team to show what can be done with Signal K data. To install them, we must first install Bower, which is an installer (Package Manager)  for Web Apps. Similar to NPM it is optimised for "front end" web apps, while NPM is optimised for server type tools and applications. To install Bower (in your home folder), type in the following commands...
+For the purposes of this "How to" we will install some open source web apps that have been developed by the Signal K team to show what can be done with Signal K data. To install them, we must first install Bower, which is an installer (Package Manager)  for Web Apps. Similar to NPM it is optimised for "front end" web apps, while NPM is optimised for server type tools and applications. To install Bower , type in the following commands...
 
-    $ cd
     $ sudo npm install -g bower
 
 Once Bower has installed, we can install the web apps in the server folder...
