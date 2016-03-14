@@ -111,13 +111,14 @@ So that is Signal K....looks good doesn't it ? Actually this is just some JSON d
 
 A "Consumer" of Signal K data is any web app, mobile device app or software program that can read and use Signal K data. It is hoped that the number of consumers will grow rapidly as more developers discover this open format and dream up new applications to make boating, easier, more efficient or just more fun.
 
-For the purposes of this "How to" we will install some open source web apps that have been developed by the Signal K team to show what can be done with Signal K data. To install them, we must first install Bower, which is an installer (Package Manager)  for Web Apps. Similar to NPM it is optimised for "front end" web apps, while NPM is optimised for server type tools and applications. To install Bower (in your Home folder), type in the following commands...
+For the purposes of this "How to" we will install some open source web apps that have been developed by the Signal K team to show what can be done with Signal K data. To install them, we must first install Bower, which is an installer (Package Manager)  for Web Apps. Similar to NPM it is optimised for "front end" web apps, while NPM is optimised for server type tools and applications. To install Bower (in your home folder), type in the following commands...
 
     $ cd
     $ sudo npm install -g bower
 
-Once Bower has installed, we can install the web apps...
+Once Bower has installed, we can install the web apps in the server folder...
 
+    $ cd signalk-server-node
     $ bower install https://github.com/SignalK/instrumentpanel.git
     $ bower install https://github.com/SignalK/sailgauge.git
     $ bower install https://github.com/SignalK/maptracker.git
@@ -135,7 +136,9 @@ Now open the Epiphany browser and type in one of the following URLs depending up
     http://127.0.0.1:3000/maptracker   
     http://127.0.0.1:3000/simplegauges
 
-If you have managed to get to the end of this guide, you will now have a good understanding of what Signal K is all about and in particular the Node Server. We have been using the server's demo NMEA file, but Node Server can also read NMEA0183 data via an [NMEA to USB adaptor cable](http://www.digitalyachtamerica.com/index.php/en/products/interfacing/nmeausb/product/67-usb-to-nmea-adaptor), a [3rd party NMEA2000 gateway](http://www.actisense.com/products/nmea-2000/ngt-1/ngt-1.html) or both NMEA0183 and NMEA2000 via the new [iKommunicate gateway](http://ikommunicate.com).    
+If you have managed to get to the end of this guide, you will now have a good understanding of what Signal K is all about and in particular the Node Server. We have been using the server's demo NMEA file, but Node Server can also read NMEA0183 data via an [NMEA to USB adaptor cable](http://www.digitalyachtamerica.com/index.php/en/products/interfacing/nmeausb/product/67-usb-to-nmea-adaptor), a [3rd party NMEA2000 gateway](http://www.actisense.com/products/nmea-2000/ngt-1/ngt-1.html) or both NMEA0183 and NMEA2000 via the new [iKommunicate gateway](http://ikommunicate.com). 
+
+In the "/bin" folder of the Node Server are a series of scripts for different configurations "nmea-from-serial", "n2k-from-actisense", etc. and you just run the one that matches your installation.   
 
 ### Step 4 - Configure Signal K Server to Start at Boot
 
