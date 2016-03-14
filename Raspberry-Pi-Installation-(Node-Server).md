@@ -137,4 +137,33 @@ Now open the Epiphany browser and type in one of the following URLs depending up
 
 If you have managed to get to the end of this guide, you will now have a good understanding of what Signal K is all about and in particular the Node Server. We have been using the server's demo NMEA file, but Node Server can also read NMEA0183 data via an [NMEA to USB adaptor cable](http://www.digitalyachtamerica.com/index.php/en/products/interfacing/nmeausb/product/67-usb-to-nmea-adaptor), a [3rd party NMEA2000 gateway](http://www.actisense.com/products/nmea-2000/ngt-1/ngt-1.html) or both NMEA0183 and NMEA2000 via the new [iKommunicate gateway](http://ikommunicate.com).    
 
-      
+### Step 4 - Configure Signal K Server to Start at Boot
+
+Right now, whenever you want to use the Signal K server, you need to log in to your Raspberry Pi, open a terminal and start the server from the commandline. This isn't terribly convenient. It would be much better if it started up automatically. To do that, we need to install another NPM package called [pm2](http://pm2.keymetrics.io/).
+
+    $ sudo npm install pm2 -g
+
+Once that's done, you'll need to add the Signal K server as a service to pm2. Assuming, you are still in the signalk-server-node directory, kill the nmea-from-file process with `Ctrl-C` and then
+
+    $ pm2 start bin/signalk-server
+
+After a few seconds, you should see something like this:
+```
+┌────────────────┬────┬──────┬─────┬────────┬─────────┬────────┬─────────────┬──────────┐
+│ App name       │ id │ mode │ pid │ status │ restart │ uptime │ memory      │ watching │
+├────────────────┼────┼──────┼─────┼────────┼─────────┼────────┼─────────────┼──────────┤
+│ signalk-server │ 0  │ fork │ 580 │ online │ 0       │ 12s    │ 37.883 MB   │ disabled │
+└────────────────┴────┴──────┴─────┴────────┴─────────┴────────┴─────────────┴──────────┘
+ Use `pm2 show <id|name>` to get more details about an app
+```
+That is pm2 telling you it has configured signalk-server as a service. In order for the pm2 service to start at boot time, run `pm2 startup`.
+
+    $ pm2 startup
+    [PM2] You have to run this command as root. Execute the following command:
+      sudo su -c "env PATH=$PATH:/usr/bin pm2 startup linux -u pi --hp /home/pi"
+
+pm2 will probe the OS and figure out exactly the command you need to run to configure the startup script and display it for you. Copy the command it generated and run it. In the case above that would be
+
+    sudo su -c "env PATH=$PATH:/usr/bin pm2 startup linux -u pi --hp /home/pi"
+
+pm2 will print some more status to the console, and now you have a Signal K server which will start up whenever you power on your Raspberry Pi.
