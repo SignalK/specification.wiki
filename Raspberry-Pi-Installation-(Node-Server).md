@@ -123,12 +123,12 @@ Once Bower has installed, we can install the web apps in the server folder...
     $ bower install https://github.com/SignalK/maptracker.git
     $ bower install https://github.com/SignalK/simplegauges.git
 
-To the run the web apps, we will need to open them in the Epiphany web browser, but before we do that we must start the Signal K server again as we mentioned above.
+To use the web apps, we will need to open them in a web browser, but before we do that we must start the Signal K server again as we mentioned above.
  
     $ cd ~/signalk-server-node
     $ bin/nmea-from-file
 
-Now open the Epiphany browser and type in one of the following URLs depending upon which app you want to run...
+Now open the Epiphany browser on your Pi and type in one of the following URLs depending upon which app you want to run...
 
     http://127.0.0.1:3000/instrumentpanel   
     http://127.0.0.1:3000/sailgauge   
