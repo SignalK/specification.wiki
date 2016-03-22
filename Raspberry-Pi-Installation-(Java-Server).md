@@ -54,7 +54,7 @@ Now we will download three tools; curl, git and build-essential. These tools wil
 Then we use curl to add the AdaFruit repository, followed by "apt-get" again to install Maven, a build installation tool for Java. At the same time we also install Node, which is not actually needed for the Signal K Java server, but which includes NPM which makes installing the consumer web apps easy.
 
     $ curl -sLS https://apt.adafruit.com/add | sudo bash
-    $ sudo apt-get install git maven node
+    $ sudo apt-get install maven node
 
 Once this has completed you can check that Node.js is installed OK, by typing...
 
@@ -80,22 +80,14 @@ In this "How To" guide we are going to use the Signal K Java Server, but we also
 
 A Signal K Server is the central hub of a Signal K system; reading and converting the boat's NMEA data (or Signal K data from a gateway), which it then stores and logs, before outputting the Signal K data to web apps (consumers) on the boat or sending it off the boat to other vessels or Cloud services.
 
-To install the Node Server, we will first create a clone of all the Node Server source files that are on the GitHub repository by using the "git clone" command...
+To install the Java Server, we will first create a clone of all the Java Server source files that are on the GitHub repository by using the "git clone" command...
 
-    $ git clone https://github.com/SignalK/signalk-server-node.git
+    $ git clone https://github.com/SignalK/signalk-java.git
 
-This will create a folder called "signalk-server-node" in the Home directory of your RPi. We need to switch in to this folder with the "cd" command, and then install the Node Server's dependencies using npm which must be done in the cloned folder that contains the node server source files... 
+This will create a folder called "signalk-java" in the Home directory of your RPi. We need to switch in to this folder with the "cd" command, and then install and run the Java Server using Maven... 
 
-    $ cd signalk-server-node
-    $ npm install
-
-Bonjour/mDNS discover support is not included in the Node server by default, so we need to install it manually...
-
-    $ npm install mdns
-
-Now all you need to do to start the Node Server running is to type...
-
-    $ bin/nmea-from-file
+    $ cd signalk-java
+    $ mvn exec:java
 
 Which tells the RPi to find the executable file "nmea-from-file" in the "bin" folder and run it. You should see the terminal output "signalk-server running at 0.0.0.0:3000" as shown below...
 
