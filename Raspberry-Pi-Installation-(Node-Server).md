@@ -64,7 +64,7 @@ and you should see "v0.12.11" appear or whatever the latest version is.
 
 Finally we need to install a Bonjour (mDNS) service for LINUX called Avahi, which allows Apps and other network devices to Discover the Signal K server. To do this we will use "apt-get" again ...
 
-    $ sudo apt-get install libnss-mdns avahi-utils
+    $ sudo apt-get install libnss-mdns avahi-utils libavahi-compat-libdnssd-dev
 
 To check if Avahi is installed and working correctly enter the following command...
 
