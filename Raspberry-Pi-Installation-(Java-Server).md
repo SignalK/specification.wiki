@@ -89,44 +89,29 @@ This will create a folder called "signalk-java" in the Home directory of your RP
     $ cd signalk-java
     $ mvn exec:java
 
-Which tells the RPi to find the executable file "nmea-from-file" in the "bin" folder and run it. You should see the terminal output "signalk-server running at 0.0.0.0:3000" as shown below...
+Maven will now complete the installation and run the Java Server. You should see a similar terminal output to that shown below, note the port number for the Java Server web interface is 8080...
 
-![Node Server Running](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/node_server_running.png)
+![Java Server Installer and Running](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/java_server_maven_execute.png)
 
-As the file name suggests, the Signal K Node Server is now reading NMEA Data from a Demo File and is ready to pass that data to any device that wants it. To get your first taste of what Signal K data looks like, open the Epiphany Web browser on your RPi and type this URL in to the address bar "http://127.0.0.1:3000/signalk". This directs the browser to the Signal K server on the RPi (127.0.0.1 is your local Loopback address) and you should see the following screen...
+Open the Epiphany Web browser on your RPi and type this URL in to the address bar "http://127.0.0.1:8080/". This directs the browser to the Java Server on the RPi (127.0.0.1 is your local Loopback address) and you should see the following screen...
 
-![Your first view of Signal K data](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/SignalK_LocalAddr.png)
-
-So that is Signal K....looks good doesn't it ? Actually this is just some JSON data that tells an App what the URL "endpoints" are so that it knows what Version of Signal K the server supports and where it can get HTTP or Websocket data from. You will not see any of the interesting stuff until you have a consumer or two installed, so lets move swiftly to step 3.
+![Java Server Web Interface](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/java_server_running.png)
 
 ## Step 3 - Install Signal K Consumers
 
 A "Consumer" of Signal K data is any web app, mobile device app or software program that can read and use Signal K data. It is hoped that the number of consumers will grow rapidly as more developers discover this open format and dream up new applications to make boating easier, more efficient or just more fun.
 
-For the purposes of this "How to" we will install some open source web apps that have been developed by the Signal K team to show what can be done with Signal K data. To install them, we must first install Bower, which is an installer (Package Manager)  for Web Apps. Similar to NPM it is optimised for "front end" web apps, while NPM is optimised for server type tools and applications. To install Bower , type in the following commands...
+The Java Server has a very simple "one click" web installer for installing Freeboard its native as well as two other Apps; Instrument Panel and Sailgauge. For the purposes of this "How to" we will install Freeboard, which is easily done by clicking on the "Install" button below the blue "Freeboard SK" button...
 
-    $ sudo npm install -g bower
+!["One Click" App Installation](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/java_server_install_consumers.png)
 
-Once Bower has installed, we can install the web apps in the server folder...
+Installation will take a minute or so depending upon the speed of your internet connection and once complete you will either see some errors or an "Installation Complete" message...
 
-    $ cd signalk-server-node
-    $ bower install https://github.com/SignalK/instrumentpanel.git
-    $ bower install https://github.com/SignalK/sailgauge.git
-    $ bower install https://github.com/SignalK/maptracker.git
-    $ bower install https://github.com/SignalK/simplegauges.git
+![Java Server Web Interface](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/java_server_install_complete.png)
 
-To use the web apps, we will need to open them in a web browser, but before we do that we must start the Signal K server again as we mentioned above.
- 
-    $ cd ~/signalk-server-node
-    $ bin/nmea-from-file
+Now you can go back to the main index page and click on the blue "Freeboard SK" button to run the Freeboard App...
 
-Now open the Epiphany browser on your Pi and type in one of the following URLs depending upon which app you want to run...
+![Java Server Web Interface](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/java_server_freeboard_app.png)
 
-    http://127.0.0.1:3000/instrumentpanel   
-    http://127.0.0.1:3000/sailgauge   
-    http://127.0.0.1:3000/maptracker   
-    http://127.0.0.1:3000/simplegauges
-
-If you have managed to get to the end of this guide, you will now have a good understanding of what Signal K is all about and in particular the Node Server. We have been using the server's demo NMEA file, but Node Server can also read NMEA0183 data via an [NMEA to USB adaptor cable](http://www.digitalyachtamerica.com/index.php/en/products/interfacing/nmeausb/product/67-usb-to-nmea-adaptor), a [3rd party NMEA2000 gateway](http://www.actisense.com/products/nmea-2000/ngt-1/ngt-1.html) or both NMEA0183 and NMEA2000 via the new [iKommunicate gateway](http://ikommunicate.com). 
-
-In the "/bin" folder of the Node Server are a series of scripts for different configurations "nmea-from-serial", "n2k-from-actisense", etc. and you just run the one that matches your installation.   
+If you have managed to get to the end of this guide, you will now have a good understanding of what Signal K is all about and in particular the Java Server. We have been using the server's demo NMEA file, but Node Server can also read NMEA0183 data via an [NMEA to USB adaptor cable](http://www.digitalyachtamerica.com/index.php/en/products/interfacing/nmeausb/product/67-usb-to-nmea-adaptor), a [3rd party NMEA2000 gateway](http://www.actisense.com/products/nmea-2000/ngt-1/ngt-1.html) or both NMEA0183 and NMEA2000 via the new [iKommunicate gateway](http://ikommunicate.com). 
+   
