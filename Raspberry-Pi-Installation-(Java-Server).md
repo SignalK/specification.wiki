@@ -93,7 +93,12 @@ Maven will now complete the installation and run the Java Server. You should see
 
 ![Java Server Installer and Running](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/java_server_maven_execute.png)
 
-Open the Epiphany Web browser on your RPi and type this URL in to the address bar "http://127.0.0.1:8080/". This directs the browser to the Java Server on the RPi (127.0.0.1 is your local Loopback address) and you should see the following screen...
+If you intend to use a web browser running on the Raspberry Pi to view the Java Servers popular Freeboard app, then the Epiphany browser that comes with Raspbian is not suitable as it does not display the chart data correctly and it is recommended to install IceWeasel (Firefox for RPi). To do this use apt-get to install the new browser...
+
+    $ sudo apt-get update
+    $ sudo apt-get install iceweasel
+
+Once installed, open the IceWeasel web browser on your RPi and type this URL in to the address bar "http://127.0.0.1:8080/". This directs the browser to the Java Server on the RPi (127.0.0.1 is your local Loopback address) and you should see the following screen...
 
 ![Java Server Web Interface](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/java_server_running.png)
 
