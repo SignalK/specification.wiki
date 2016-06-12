@@ -106,7 +106,7 @@ Once installed, open the IceWeasel web browser on your RPi and type this URL in 
 
 A "Consumer" of Signal K data is any web app, mobile device app or software program that can read and use Signal K data. It is hoped that the number of consumers will grow rapidly as more developers discover this open format and dream up new applications to make boating easier, more efficient or just more fun.
 
-The Java Server has a very simple "one click" web installer for installing Freeboard its native as well as two other Apps; Instrument Panel and Sailgauge. For the purposes of this "How to" we will install Freeboard, which is easily done by clicking on the "Install" button below the blue "Freeboard SK" button...
+The Java Server has a very simple "one click" web installer for installing Freeboard its native application, as well as two other Apps; Instrument Panel and Sailgauge. For the purposes of this "How to" we will install Freeboard, which is easily done by clicking on the "Install" button below the blue "Freeboard SK" button...
 
 !["One Click" App Installation](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/java_server_install_consumers.png)
 
