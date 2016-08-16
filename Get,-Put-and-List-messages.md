@@ -15,12 +15,7 @@ The REST api uses a GET call to obtain a specific subset of the signalk full tre
 {
   "altitude": 0,
   "latitude": 37.81309475,
-  "source": {
-    "value": "$ECRMC,194310,A,3748.788,N,12226.836,W,8.3,316.0,140708,015.0,E,A*10",
-    "$source": "unknown",
-    "timestamp": "2016-08-05T01:59:33.890Z"
-  },
-  "$source": "demo.NMEA0183.RMC",
+  "$source": "0183.serial0.GP.RMC",
   "longitude": -122.44721844,
   "timestamp": "2016-08-05T01:59:33.890Z"
 }
