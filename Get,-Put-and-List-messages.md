@@ -60,10 +60,36 @@ The `updates` are a periodic response to a `subscribe` message, the intent being
 
 The `put` message is an explicit request by the caller to change the value of a key on the target to the provided value. Of course this may fail for security or other reasons, but the expectation is that the caller is setting the value on the target, not just notifying the target of the event.
 
-A REST put is made by the HTTP PUT method. The body contains the message.
+A REST put is made by the HTTP PUT method. The context is from the url, the same as the `get` call: 
+`https://motu:8080/signalk/v1/api/vessels/self/navigation/position`
+
+The body contains the message.
 ```
-TBA
+{
+  "values": [
+	{
+	  "path": "longitude",
+	  "value": 173.1693
+	}
+   ]
+}
 ```
+The response will be an HTTP code ( 200, 404, etc)
+
+For a json `put` message we use a format like `updates`:
+```
+{
+	"context": "vessels.self",
+	"put": [{
+		"values": [{
+			"path": "position.longitude",
+			"value": 173.1693
+		}]
+	}]
+}
+```
+There will be no response.
+
 REST LIST vs json list
 ======================
 The `list` message is a way to fing which keys a server knows about. Its optional, but may be helpful in some cases if you are trying to obtain a wide variety of data, eg for configuring an interface.
