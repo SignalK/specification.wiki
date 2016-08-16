@@ -6,6 +6,8 @@ These messages are variations on the `updates`, `subscribe` and `unsubscribe` me
 
 REST GET vs json get
 ====================
+The `get` is functionally equivalent to a `subscribe`, receive first `updates` message, then `unsubscribe`. It is a request for just one current copy of the requested data. 
+
 The REST api uses a GET call to obtain a specific subset of the signalk full tree, eg
 
 `https://motu:8080/signalk/v1/api/vessels/self/navigation/position` returns the object at that location, since the request was synchronous it can be used to provide the context `vessels.self.navigation.position`
@@ -55,3 +57,44 @@ which returns the same data, but in normal delta format. This is because the req
 	}]
 }
 ```
+REST PUT vs json put
+====================
+The `put` message concept is similar to the `updates` message. They differ primarily in their use. 
+
+The `updates` are a periodic response to a `subscribe` message, the intent being that the subscriber has asked the target that it be notified of changes in various keys, and a change has occurred eg it can be viewed as a data event notification.
+
+The `put` message is an explicit request by the caller to change the value of a key on the target to the provided value. Of course this may fail for security or other reasons, but the expectation is that the caller is setting the value on the target, not just notifying the target of the event.
+
+A REST put is made by the HTTP PUT method. The body contains the message.
+```
+TBA
+```
+REST LIST vs json list
+======================
+The `list` message is a way to fing which keys a server knows about. Its optional, but may be helpful in some cases if you are trying to obtain a wide variety of data, eg for configuring an interface.
+
+The REST list is done via a HTTP GET call to the REST API:
+`http://localhost:8080/signalk/v1/api/list/vessels.self.navigation.position` and returns:
+```
+{
+  "context": "vessels.self",
+  "pathlist": [
+    "vessels.self.navigation.position",
+    "vessels.self.navigation.position.altitude",
+    "vessels.self.navigation.position.latitude",
+    "vessels.self.navigation.position.longitude"
+  ]
+}
+```
+The json list call is:
+```
+{
+  "context": "vessels.self",
+  "list": [
+     {
+	"path": "navigation.position"
+     }
+   ]
+}
+```
+and returns the same result.
