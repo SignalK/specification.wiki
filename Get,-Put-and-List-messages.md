@@ -34,21 +34,24 @@ The equivalent json message is:
    ]
 }
 ```
-which returns the same data, but with the full path, as the request was sent asynchronously, so it cannot be used to give the response a context:
+which returns the same data, but in normal delta format. This is because the request was made asynchronously, hence it cannot give context to the response as in the REST interface:
 ```
 {
-	"vessels": {
-		"self": {
-			"navigation": {
-				"position": {
-					"altitude": 0,
-					"latitude": 37.81309475,
-					"longitude": -122.44721844,
-					"$source": "demo.NMEA0183.RMC",
-					"timestamp": "2016-08-05T01:59:33.890Z"
-				}
-			}
-		}
-	}
+	"context": "vessels.self.navigation",
+	"updates": [{
+		"values": [{
+			"path": "position.longitude",
+			"value": 173.1693
+		}, {
+			"path": "position.latitude",
+			"value": -41.156426
+		}, {
+			"path": "position.altitude",
+			"value": 0
+		}],
+		"source": "0183.serial0.GP.RMC",
+		"timestamp": "2015-03-07T12:37:10.523+13:00"
+
+	}]
 }
 ```
