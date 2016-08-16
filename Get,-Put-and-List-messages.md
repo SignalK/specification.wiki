@@ -2,7 +2,7 @@ The `get`, `put` and `list` messages are json messages that provide stream conne
 
 In these cases the clients cannot use the REST interface as it assumes http(s) and a current connection. In many cases the connection will be intermittent, and the client will not have http(s) ability.
 
-These messages are variations on the `updates`, `subscribe` and `unsubscribe` messages, using a similar delta format. The reply message will be the same as the REST interface equivalent.
+These messages are variations on the `updates`, `subscribe` and `unsubscribe` messages, using a similar delta format. The reply message will be different due to the async nature of the communication.
 
 REST GET vs json get
 ====================
