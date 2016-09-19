@@ -1,1 +1,1 @@
-See http://signalk.org/specification/master/.
+Moved to http://signalk.org/specification/master/

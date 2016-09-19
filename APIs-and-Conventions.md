@@ -1,1 +1,1 @@
-Replaced by http://signalk.org/developers/apis_and_conventions.html
+Moved to http://signalk.org/specification/master/urls_etc.html

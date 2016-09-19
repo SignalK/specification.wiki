@@ -1,4 +1,3 @@
-
 # Introduction
 By default a Signal K server will provide a new websocket client with an empty delta stream , once per second. eg
 `/signalk/stream`

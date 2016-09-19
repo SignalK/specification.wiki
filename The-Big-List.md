@@ -1,1 +1,1 @@
-Replaced by http://signalk.org/specification/master/keys/
+Moved to http://signalk.org/specification/master/keys/
