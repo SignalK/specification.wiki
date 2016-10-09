@@ -49,7 +49,28 @@ Raspbian the LINUX distribution for RPi is based on Debian which has a powerful 
 
 Now we will download three tools; curl, git and build-essential. These tools will allow us to download more software, clone the Signal K server and allow it to run, Install the three tools using the following command...
 
-    $ sudo apt-get install -y curl git build-essential
+    $ sudo apt-get install -y curl git build-essential oracle-java8-jdk
+
+Verify that Oracle Java(TM) is the default on your system:
+
+    $ sudo update-alternatives --display java
+    java - manual mode
+      link currently points to /usr/lib/jvm/jdk-8-oracle-arm32-vfp-hflt/jre/bin/java
+    ...
+
+The `Raspbian Jessie - Lite` image ships with openjdk 7 instead of the Oracle Java. The maintainer recommends the Oracle Java; Update the package alternatives database:
+
+    $ sudo update-alternatives --config java
+    There are 2 choices for the alternative java (providing /usr/bin/java).
+    
+      Selection    Path                                                   Priority   Status
+    ------------------------------------------------------------
+      0            /usr/lib/jvm/java-7-openjdk-armhf/jre/bin/java          1063      auto mode
+      1            /usr/lib/jvm/java-7-openjdk-armhf/jre/bin/java          1063      manual mode
+    * 2            /usr/lib/jvm/jdk-8-oracle-arm32-vfp-hflt/jre/bin/java   318       manual mode
+    
+    Press enter to keep the current choice[*], or type selection number: 
+
 
 Then we use curl to add the AdaFruit repository, followed by "apt-get" again to install Maven, a build installation tool for Java. At the same time we also install Node, which is not actually needed for the Signal K Java server, but which includes NPM which makes installing the consumer web apps easy.
 
