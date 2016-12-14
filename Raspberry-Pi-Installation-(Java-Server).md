@@ -77,6 +77,9 @@ Then we use curl to add the AdaFruit repository, followed by "apt-get" again to 
     $ curl -sLS https://apt.adafruit.com/add | sudo bash
     $ sudo apt-get install maven node
 
+
+(Note: you may have to check that jdk8 is the default after installing Maven - use: $ sudo update-alternatives --config java)
+
 Once this has completed you can check that Node.js is installed OK, by typing...
 
     $ node -v
