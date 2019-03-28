@@ -92,6 +92,7 @@ If it fails,
 	and try 'mvn exec:exec' again
 
 To make it auto-start at boot time
+
     $ sudo cp systemd.signalk-java.environment /etc/default/signalk-java
     $ sudo cp systemd.signalk-java.service /etc/systemd/system/signalk-java.service
     $ sudo systemctl daemon-reload
