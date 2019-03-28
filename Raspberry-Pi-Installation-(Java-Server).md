@@ -43,7 +43,7 @@ The RPi installation of Signal K can be broken down in to three distinct steps;
 
 ## Step 1 - Install the Dependencies
 
-Raspbian the LINUX distribution for RPi is based on Debian which has a powerful installation tool called "apt-get", which we will use to install some of the dependencies and tools required. Before you use "apt-get" it is always recommended to update its index of repositories (websites that store LINUX software) and to do that use the following command...
+Raspbian the LINUX distribution for RPi is based on Debian which has a powerful installation tool called "apt-get", which we will use to install some of the dependencies and tools required. Before you use "apt-get" it is always recommended to update its index of repositories (websites that store LINUX software) and to do that open a command-line (konsole) and use the following commands ...
 
     $ sudo apt-get update
     $ sudo apt-get upgrade
@@ -100,11 +100,18 @@ Maven will now complete the installation and run the Java Server. You should see
 
 ![Java Server Installer and Running](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/java_server_maven_execute.png)
 
+(You can type [Ctrl-C] to stop the server)
+
 If it fails,
 
     $ rm -rf ~/.m2/repository/com/github/SignalK/artemis-server/
 	and try 'mvn exec:exec' again
 
+To make it auto-start at boot time
+    $ sudo cp systemd.signalk-java.environment /etc/default/signalk-java
+    $ sudo cp systemd.signalk-java.service /etc/systemd/system/signalk-java.service
+    $ sudo systemctl daemon-reload
+    $ sudo systemctl enable signalk-java
 
 If you intend to use a web browser running on the Raspberry Pi to view the Java Servers popular Freeboard app, then the Epiphany browser that comes with Raspbian is not suitable as it does not display the chart data correctly and it is recommended to install IceWeasel (Firefox for RPi). To do this use apt-get to install the new browser...
 
