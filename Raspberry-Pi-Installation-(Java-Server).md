@@ -71,21 +71,6 @@ The `Raspbian Jessie - Lite` image ships with openjdk 7 instead of the Oracle Ja
     
     Press enter to keep the current choice[*], or type selection number: 
 
-
-Then we use curl to add the AdaFruit repository, followed by "apt-get" again to install Maven, a build installation tool for Java. At the same time we also install Node, which is not actually needed for the Signal K Java server, but which includes NPM which makes installing the consumer web apps easy.
-
-    $ curl -sLS https://apt.adafruit.com/add | sudo bash
-    $ sudo apt-get install maven node
-
-
-(Note: you may have to check that jdk8 is the default after installing Maven - use: $ sudo update-alternatives --config java)
-
-Once this has completed you can check that Node.js is installed OK, by typing...
-
-    $ node -v
-
-and you should see "v0.12.11" appear or whatever the latest version is.
-
 Finally we need to install a Bonjour (mDNS) service for LINUX called Avahi, which allows Apps and other network devices to Discover the Signal K server. To do this we will use "apt-get" again ...
 
     $ sudo apt-get install libnss-mdns avahi-utils
@@ -130,7 +115,7 @@ Once installed, open the IceWeasel web browser on your RPi and type this URL in 
 
 A "Consumer" of Signal K data is any web app, mobile device app or software program that can read and use Signal K data. It is hoped that the number of consumers will grow rapidly as more developers discover this open format and dream up new applications to make boating easier, more efficient or just more fun.
 
-The Java Server has a very simple "one click" web installer for installing Freeboard its native application, as well as two other Apps; Instrument Panel and Sailgauge. For the purposes of this "How to" we will install Freeboard, which is easily done by clicking on the "Install" button below the blue "Freeboard SK" button...
+The Java Server has a very simple "one click" web installer for installing apps. Go to the 'Manage Apps' tab and install the major apps (Freeboard-sk, Instrument Panel, SKWiz, and Kip). For the purposes of this "How to" we will install Freeboard, which is easily done by clicking on the "@signalk/freeboard-sk vx.x.x" button.
 
 !["One Click" App Installation](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/java_server_install_consumers.png)
 
@@ -138,7 +123,7 @@ Installation will take a minute or so depending upon the speed of your internet 
 
 ![Java Server Web Interface](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/java_server_install_complete.png)
 
-Now you can go back to the main index page and click on the blue "Freeboard SK" button to run the Freeboard App...
+Now you can go back to the main index page and click on the blue "Freeboard-sk vx.x.x" button to run the Freeboard Chartplotter App...
 
 ![Java Server Web Interface](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/java_server_freeboard_app.png)
 
