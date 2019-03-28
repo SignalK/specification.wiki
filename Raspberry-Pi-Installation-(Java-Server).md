@@ -60,26 +60,9 @@ Now we will install additional tools which will allow us to download more softwa
     $ sudo sed -i 's/store-enabled = true/store-enabled = false/' /etc/influxdb/influxdb.conf
     $ sudo service influxdb start
     $ sudo apt-get install maven
-
-Verify that Oracle Java(TM) is the default on your system:
-
-    $ sudo update-alternatives --display java
-    java - manual mode
-      link currently points to /usr/lib/jvm/jdk-8-oracle-arm32-vfp-hflt/jre/bin/java
-    ...
-
-The `Raspbian Stretch - Lite` image ships with openjdk 8 instead of the Oracle Java. The maintainer recommends the Oracle Java; Update the package alternatives database:
-
-    $ sudo update-alternatives --config java
-    There are 2 choices for the alternative java (providing /usr/bin/java).
-    
-      Selection    Path                                                   Priority   Status
-    ------------------------------------------------------------
-      0            /usr/lib/jvm/java-8-openjdk-armhf/jre/bin/java          1063      auto mode
-      1            /usr/lib/jvm/java-8-openjdk-armhf/jre/bin/java          1063      manual mode
-    * 2            /usr/lib/jvm/jdk-8-oracle-arm32-vfp-hflt/jre/bin/java   318       manual mode
-    
-    Press enter to keep the current choice[*], or type selection number: 
+    $ wget -O /tmp/bellsoft-jdk11.0.2-linux-arm32-vfp-hflt-lite.deb https://github.com/bell-sw/Liberica/releases/download/11.0.2/bellsoft-jdk11.0.2-linux-arm32-vfp-hflt-lite.deb
+    $ sudo apt-get install  /tmp/bellsoft-jdk11.0.2-linux-arm32-vfp-hflt-lite.deb
+    $ sudo rm /tmp/bellsoft-jdk11.0.2-linux-arm32-vfp-hflt-lite.deb
 
 ## Step 2 - Install Signal K Java Server
 
@@ -94,6 +77,7 @@ To install the Java Server, we will first create a clone of all the Java Server 
 This will create a folder called "signalk-java" in the Home directory of your RPi. We need to switch in to this folder with the "cd" command, and then install and run the Java Server using Maven... 
 
     $ cd signalk-java
+    $ export JAVA_HOME=/usr/lib/jvm/jdk-11-bellsoft-arm32-vfp-hflt
     $ mvn exec:exec
 
 Maven will now complete the installation and run the Java Server. You should see a similar terminal output to that shown below, note the port number for the Java Server web interface is 8080 in the image, yours will be 8443...
