@@ -46,10 +46,18 @@ The RPi installation of Signal K can be broken down in to three distinct steps;
 Raspbian the LINUX distribution for RPi is based on Debian which has a powerful installation tool called "apt-get", which we will use to install some of the dependencies and tools required. Before you use "apt-get" it is always recommended to update its index of repositories (websites that store LINUX software) and to do that use the following command...
 
     $ sudo apt-get update
+    $ sudo apt-get upgrade
 
-Now we will download three tools; curl, git and build-essential. These tools will allow us to download more software, clone the Signal K server and allow it to run, Install the three tools using the following command...
+Now we will install additional tools which will allow us to download more software, clone the Signal K server and allow it to run, Install the tools using the following command...
 
-    $ sudo apt-get install -y curl git build-essential oracle-java8-jdk
+    $ sudo apt-get install -y curl git build-essential dialog wget
+    $ sudo apt-get install libnss-mdns avahi-utils libavahi-compat-libdnssd-dev
+    $ curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
+    $ curl -sL https://repos.influxdata.com/influxdb.key | sudo apt-key add -
+    $ echo "deb https://repos.influxdata.com/debian stretch stable" | sudo tee /etc/apt/sources.list.d/influxdb.list
+    $ sudo apt update
+    $ sudo apt-get install influxdb
+    $ sudo apt-get install maven
 
 Verify that Oracle Java(TM) is the default on your system:
 
@@ -71,18 +79,6 @@ The `Raspbian Jessie - Lite` image ships with openjdk 7 instead of the Oracle Ja
     
     Press enter to keep the current choice[*], or type selection number: 
 
-Finally we need to install a Bonjour (mDNS) service for LINUX called Avahi, which allows Apps and other network devices to Discover the Signal K server. To do this we will use "apt-get" again ...
-
-    $ sudo apt-get install libnss-mdns avahi-utils
-
-To check if Avahi is installed and working correctly enter the following command...
-
-    $ avahi-browse -a
-
-This will search for and list all of the discoverable devices/services on your network. Use ctrl+c to stop the search.
-
-![Avahi-Browse](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/Avahi-Browse.png)
-
 ## Step 2 - Install Signal K Java Server
 
 In this "How To" guide we are going to use the Signal K Java Server, but we also have a [guide for the Node Server](https://github.com/SignalK/specification/wiki/Raspberry-Pi-Installation-(Node-Server)) which is the other popular Signal K server.
@@ -96,11 +92,15 @@ To install the Java Server, we will first create a clone of all the Java Server 
 This will create a folder called "signalk-java" in the Home directory of your RPi. We need to switch in to this folder with the "cd" command, and then install and run the Java Server using Maven... 
 
     $ cd signalk-java
-    $ mvn exec:java
+    $ mvn exec:exec
 
 Maven will now complete the installation and run the Java Server. You should see a similar terminal output to that shown below, note the port number for the Java Server web interface is 8080...
 
 ![Java Server Installer and Running](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/java_server_maven_execute.png)
+
+If it fails,
+  $ rm -rf ~/.m2/repository/com/github/SignalK/artemis-server/
+	and try 'mvn exec:exec' again
 
 If you intend to use a web browser running on the Raspberry Pi to view the Java Servers popular Freeboard app, then the Epiphany browser that comes with Raspbian is not suitable as it does not display the chart data correctly and it is recommended to install IceWeasel (Firefox for RPi). To do this use apt-get to install the new browser...
 
