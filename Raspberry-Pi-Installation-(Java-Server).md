@@ -96,7 +96,7 @@ This will create a folder called "signalk-java" in the Home directory of your RP
     $ cd signalk-java
     $ mvn exec:exec
 
-Maven will now complete the installation and run the Java Server. You should see a similar terminal output to that shown below, note the port number for the Java Server web interface is 8080...
+Maven will now complete the installation and run the Java Server. You should see a similar terminal output to that shown below, note the port number for the Java Server web interface is 8080 in the image, yours will be 8443...
 
 ![Java Server Installer and Running](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/java_server_maven_execute.png)
 
@@ -118,7 +118,7 @@ If you intend to use a web browser running on the Raspberry Pi to view the Java 
     $ sudo apt-get update
     $ sudo apt-get install iceweasel
 
-Once installed, open the IceWeasel web browser on your RPi and type this URL in to the address bar "http://127.0.0.1:8080/". This directs the browser to the Java Server on the RPi (127.0.0.1 is your local Loopback address) and you should see the following screen...
+Once installed, open the IceWeasel web browser on your RPi and type this URL in to the address bar "https://127.0.0.1:8443/". This directs the browser to the Java Server on the RPi (127.0.0.1 is your local Loopback address) and you should see the following screen...login using user: admin, password: admin', and _remember to change it later!_. If you dont login a lot of data and functionality below will not be available. 
 
 ![Java Server Web Interface](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/java_server_running.png)
 
