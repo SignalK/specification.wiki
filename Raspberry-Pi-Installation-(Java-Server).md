@@ -27,7 +27,7 @@ Once your SD Card is properly formatted, we need to copy a LINUX Operating Syste
 
 Select the NOOBs option on the left hand side (not the NOOBs Lite) and click on the "Download Zip" button. It is quite a large file approximately 1GB, so make sure you have a fast internet connection i.e. don't leave it till you get down on the boat ! 
 
-Once downloaded open the ZIP file and extract all files/folders to your blank and freshly formatted micro SD Card. Once the copy operation is complete, insert the micro SD Card in to the RPi with the unit powered down. With all of the cables and peripherals plugged in, power up your Raspberry Pi and follow the instructions that appear on the screen. With the latest "Jessie" release the amount of options you need to select are significantly reduced and the whole operation should only take 10-15mins.
+Once downloaded open the ZIP file and extract all files/folders to your blank and freshly formatted micro SD Card. Once the copy operation is complete, insert the micro SD Card in to the RPi with the unit powered down. With all of the cables and peripherals plugged in, power up your Raspberry Pi and follow the instructions that appear on the screen. With the latest "Stretch" release the amount of options you need to select are significantly reduced and the whole operation should only take 10-15mins.
 
 After everything has been configured you should be presented with the RPi Desktop and your LINUX operating system is installed and running, just waiting for you to install Signal K.
 
@@ -68,15 +68,15 @@ Verify that Oracle Java(TM) is the default on your system:
       link currently points to /usr/lib/jvm/jdk-8-oracle-arm32-vfp-hflt/jre/bin/java
     ...
 
-The `Raspbian Jessie - Lite` image ships with openjdk 7 instead of the Oracle Java. The maintainer recommends the Oracle Java; Update the package alternatives database:
+The `Raspbian Stretch - Lite` image ships with openjdk 8 instead of the Oracle Java. The maintainer recommends the Oracle Java; Update the package alternatives database:
 
     $ sudo update-alternatives --config java
     There are 2 choices for the alternative java (providing /usr/bin/java).
     
       Selection    Path                                                   Priority   Status
     ------------------------------------------------------------
-      0            /usr/lib/jvm/java-7-openjdk-armhf/jre/bin/java          1063      auto mode
-      1            /usr/lib/jvm/java-7-openjdk-armhf/jre/bin/java          1063      manual mode
+      0            /usr/lib/jvm/java-8-openjdk-armhf/jre/bin/java          1063      auto mode
+      1            /usr/lib/jvm/java-8-openjdk-armhf/jre/bin/java          1063      manual mode
     * 2            /usr/lib/jvm/jdk-8-oracle-arm32-vfp-hflt/jre/bin/java   318       manual mode
     
     Press enter to keep the current choice[*], or type selection number: 
