@@ -57,6 +57,8 @@ Now we will install additional tools which will allow us to download more softwa
     $ echo "deb https://repos.influxdata.com/debian stretch stable" | sudo tee /etc/apt/sources.list.d/influxdb.list
     $ sudo apt update
     $ sudo apt-get install influxdb
+    $ sudo sed -i 's/store-enabled = true/store-enabled = false/' /etc/influxdb/influxdb.conf
+    $ sudo service influxdb start
     $ sudo apt-get install maven
 
 Verify that Oracle Java(TM) is the default on your system:
@@ -99,8 +101,10 @@ Maven will now complete the installation and run the Java Server. You should see
 ![Java Server Installer and Running](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/java_server_maven_execute.png)
 
 If it fails,
-  $ rm -rf ~/.m2/repository/com/github/SignalK/artemis-server/
+
+    $ rm -rf ~/.m2/repository/com/github/SignalK/artemis-server/
 	and try 'mvn exec:exec' again
+
 
 If you intend to use a web browser running on the Raspberry Pi to view the Java Servers popular Freeboard app, then the Epiphany browser that comes with Raspbian is not suitable as it does not display the chart data correctly and it is recommended to install IceWeasel (Firefox for RPi). To do this use apt-get to install the new browser...
 
