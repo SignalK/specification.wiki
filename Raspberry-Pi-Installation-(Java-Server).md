@@ -103,14 +103,14 @@ You should get a response within 24hrs, often faster.
 
 # Using the server
 
-Once installed, open the a decent web browser (not IE or Edge) on your PC and type this URL in to the address bar "https://127.0.0.1:8443/". 
+Once installed, open the a decent web browser (not IE or Edge) on your PC and type this URL in to the address bar "https://[rpi_ip_address]:8443". 
 
 _This default install uses https with self-signed certificates._ 
 
 Browsers will complain the connection is untrusted, 
-you can safely continue for non-critical installations. You can also disable https in the configuration later.
+you can safely continue by adding an exception/accept the certificate for non-critical installations. You can also disable https in the configuration later.
 
-This directs the browser to the Java Server on the RPi (127.0.0.1 is your local Loopback address) and you should see the following screen...login using user: admin, password: admin', and _remember to change it later!_. If you dont login a lot of data and functionality below will not be available. 
+This directs the browser to the Java Server on the RPi  and you should see the following screen...login using user: admin, password: admin', and _remember to change it later!_. If you dont login a lot of data and functionality below will not be available. 
 
 ![Java Server Web Interface](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/java_server_running.png)
 
