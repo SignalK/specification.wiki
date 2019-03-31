@@ -72,13 +72,27 @@ Downloading: .. the first few can be slow
 Warning: Nashorn engine is planned to be removed from a future JDK release... can be several minutes
 
 ```
-The install will complete with:
+The install pause with:
+```
+URLS:
+https://[rpi_ip_address]:8443
+https://127.0.0.1:8443
+
+### The artemis server is ready! ###
+
+```
+Enter the https://[rpi_ip_address]:8443 into the browser on your PC, and you should get the login page. It may seem sluggish, this will improve with use.
+
+Now type [Cntrl-C] (Hold [Ctrl] down, click [C]), and the install will continue.
 
 ```
 The script has completed successfully.
 Press ENTER to reboot or CTRL-c to cancel
 ```
-Press [Enter], and the Rpi will reboot. The reboot will cause the Rpi to restart and download quite a bit more, it may take 15 minutes or more to become fully available.
+Press [Enter], and the Rpi will reboot. The reboot will cause the Rpi to restart , it may take 5 minutes or more to become fully available.
+
+Adding apps can be done via the ui at one of the URLs above https://[rpi_ip_address]:8443. 
+The https://127.0.0.1:8443 address is only available if you are running the browser on the Rpi itself.
 
 ## Trouble
 
