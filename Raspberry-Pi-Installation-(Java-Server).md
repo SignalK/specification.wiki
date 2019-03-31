@@ -65,14 +65,28 @@ Click [Enter].
 
 It will ask a few questions, read, type your choices and press [Enter]
 
-Otherwise just follow the instructions. It will take quite a while depending on internet speed, and there will be quite a lot of messages scrolling past. There will also be a few long pauses, a couple of the longest are:
+It will take quite a while depending on internet speed, and there will be quite a lot of messages scrolling past.
+It will end with:
+```
+The script has completed successfully.
+
+Press ENTER to reboot or CTRL-c to cancel
+
+```
+Press [Enter], and the Rpi will reboot. The reboot will cause the Rpi to restart , it may take several minutes or more to become fully available.
+
+Login again, at the prompt type:
+```
+pi@raspberrypi:~ $ tail -f signalk-java/signalk-static/logs/start.log
+```
+And press [Enter].  It will take quite a while depending on internet speed, and there will be quite a lot of messages scrolling past. There will also be a few long pauses, a couple of the longest are:
 
 ```
 Downloading: .. the first few can be slow
 Warning: Nashorn engine is planned to be removed from a future JDK release... can be several minutes
 
 ```
-The install pause with:
+The install will finish with:
 ```
 URLS:
 https://[rpi_ip_address]:8443
@@ -83,13 +97,7 @@ https://127.0.0.1:8443
 ```
 Enter the https://[rpi_ip_address]:8443 into the browser on your PC, and you should get the login page. It may seem sluggish, this will improve with use.
 
-Now type [Cntrl-C] (Hold [Ctrl] down, click [C]), and the install will continue.
-
-```
-The script has completed successfully.
-Press ENTER to reboot or CTRL-c to cancel
-```
-Press [Enter], and the Rpi will reboot. The reboot will cause the Rpi to restart , it may take 5 minutes or more to become fully available.
+Now type [Cntrl-c] to exit the logs, and log out of the Rpi. Its ready!.
 
 Adding apps can be done via the ui at one of the URLs above https://[rpi_ip_address]:8443. 
 The https://127.0.0.1:8443 address is only available if you are running the browser on the Rpi itself.
