@@ -1,109 +1,95 @@
 # Getting Started
 
-To coincide With the release of the Raspberry Pi 3, we thought it would be good to create a "How to" Guide for installing Signal K on a Raspberry Pi (RPi). This is being written whilst installing on a new RPi 3, but it should be applicable for earlier models.
+This a "How to" Guide for installing Signal K on a Raspberry Pi (RPi). This is being written whilst installing on a new RPi 3+, but it should be applicable for earlier models.
 
-So you have your RPi and are "chomping at the bit" to start using it. Well before we start make sure you have the following items...
+So you have your RPi and are "chomping at the bit" to start using it. Make sure you have the following items...
 
-1. A network to connect the RPi to (via Wi-Fi or wire)
+1. A network to connect the RPi to the internet (via Wi-Fi or ethernet)
 1. An HDMI monitor or TV
-1. A USB mouse
 1. A USB keyboard
 1. An 8GB or larger micro SD Card
 1. A Windows PC or Mac that can read micro SD Cards via a card reader or SD slot+adaptor
 
-First you need to install a LINUX operating system on to the micro SD Card but before you do that format the card using the SD Card foundations Formatting tool, which you can download from here...
+First get you need an SD card, 8GB or larger. Use one of the following methods to prepare it, depending on your skills:
 
-https://www.sdcard.org/downloads/formatter_4/
+1. Buy a preloaded NOOBS SD card with your RPi
+1. Download NOOBS and create a fresh install of Rasbian Lite on your SD card. See https://www.raspberrypi.org/documentation/installation/noobs.md
+1. If you are more skilled you may prefer to download the Raspbian Lite image and flash it yourself, see https://www.raspberrypi.org/documentation/installation/installing-images/README.md
 
-There is a version for Windows or Mac OSX and after downloading the tool of choice, extract and run the Setup program. Once installed, run the program with the micro SD plugged in to a card reader or SD card slot on the computer. It is good practice to give the card a volume name such as "Signal_K" which will remind you what is on the card at a later date as one LINUX distribution card looks much the same as another. 
+Get the SD card ready as above, insert into the RPi, connect HDMI screen or TV, USB keyboard, and a USB charger (minimum 2Amps, ideally 2.5+). 
 
-If you intend to use the Raspberry Pi for other things, not just Signal K, I would strongly recommend preparing one SD Card for the Signal K installation and have another SD Card with a normal Raspberry Pi installation and then you can keep things separate and clean. 
+The RPi will boot with a lot of messages and you will see the `login:` prompt on the screen
 
-![SD Card Formatter](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/SD.Formatter.png) 
+You will need a connection to the internet to proceed. If you have ethernet, plug in a cable. If you have WiFi, then configure it in raspi-config below
 
-Once your SD Card is properly formatted, we need to copy a LINUX Operating System on to it. To make things easy the nice people at RaspberryPi.org have created a "NOOBs" distribution which can be downloaded from here....
+# Login
 
-[https://www.raspberrypi.org/downloads/noobs/](https://www.raspberrypi.org/downloads/noobs/) 
+Login using the default user 'pi' and password 'raspberry'
 
-Select the NOOBs option on the left hand side (not the NOOBs Lite) and click on the "Download Zip" button. It is quite a large file approximately 1GB, so make sure you have a fast internet connection i.e. don't leave it till you get down on the boat ! 
+At the command prompt (looks like this `pi@raspberrypi:~ $`) type the following and hit [Enter]
+```
+pi@raspberrypi:~ $ raspi-config
 
-Once downloaded open the ZIP file and extract all files/folders to your blank and freshly formatted micro SD Card. Once the copy operation is complete, insert the micro SD Card in to the RPi with the unit powered down. With all of the cables and peripherals plugged in, power up your Raspberry Pi and follow the instructions that appear on the screen. With the latest "Stretch" release the amount of options you need to select are significantly reduced and the whole operation should only take 10-15mins.
+```
+In the menu that appears use the arrow keys to select, and the [TAB] key to jump to the <ok> <cancel> options
+Set the following:
+```
+      Localization>
+	       Timezone: select your timezone
+      Interfacing options>
+	       Enable SSH: yes, you want ssh to start at boot time
+      Advanced Options>	
+	       Expand filesystem: yes
+	       Memory split: 16
+      Network>
+		N2 WiFi>
+			Country: Select your country (NZ for me, this must be set to something even if you dont have WiFi access)
+			SSID: the name of your home wifi network, or blank
+ 	                Passphrase: the password for your wifi network, or blank
+```
 
-After everything has been configured you should be presented with the RPi Desktop and your LINUX operating system is installed and running, just waiting for you to install Signal K.
+Reboot the pi and login again
 
-![Raspberry Pi Desktop](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/RPi_Desktop.png)
+```
+pi@raspberrypi:~ $ sudo reboot
+```
 
 # Installing Signal K 
 
-The RPi installation of Signal K can be broken down in to three distinct steps; 
+Installing signalk is a one line command. Type it just as you see here:
+```
+pi@raspberrypi:~ $ source <(curl -s https://raw.githubusercontent.com/SignalK/signalk-java/jdk11/setup_raspbian.sh)
 
-1. Install the tools and libraries required to run the Signal K server (the dependencies)
-1. Install a Signal K Server to process the Signal K data; we will install the Java-Server
-1. Install the Web Apps (consumers) that can read Signal K data 
+```
+Hit [Enter]. 
 
-## Step 1 - Install the Dependencies
+It will ask a few questions, read, type your choices and press [Enter]
 
-Raspbian the LINUX distribution for RPi is based on Debian which has a powerful installation tool called "apt-get", which we will use to install some of the dependencies and tools required. Before you use "apt-get" it is always recommended to update its index of repositories (websites that store LINUX software) and to do that open a command-line (konsole) and use the following commands ...
+Otherwise just follow the instructions. It will take quite a while depending on internet speed, and there will be quite a lot of messages scrolling past. There will also be a few long pauses, a couple of the longest are:
 
-    $ sudo apt-get update
-    $ sudo apt-get upgrade
+```
+Downloading: .. the first few can be slow
+Warning: Nashorn engine is planned to be removed from a future JDK release... can be several minutes
 
-Now we will install additional tools which will allow us to download more software, clone the Signal K server and allow it to run, Install the tools using the following command...
+```
+The install will complete with:
 
-    $ sudo apt-get install -y curl git build-essential dialog wget
-    $ sudo apt-get install libnss-mdns avahi-utils libavahi-compat-libdnssd-dev
-    $ curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
-    $ curl -sL https://repos.influxdata.com/influxdb.key | sudo apt-key add -
-    $ echo "deb https://repos.influxdata.com/debian stretch stable" | sudo tee /etc/apt/sources.list.d/influxdb.list
-    $ sudo apt update
-    $ sudo apt-get install influxdb
-    $ sudo sed -i 's/store-enabled = true/store-enabled = false/' /etc/influxdb/influxdb.conf
-    $ sudo service influxdb start
-    $ sudo apt-get install maven
-    $ wget -O /tmp/bellsoft-jdk11.0.2-linux-arm32-vfp-hflt-lite.deb https://github.com/bell-sw/Liberica/releases/download/11.0.2/bellsoft-jdk11.0.2-linux-arm32-vfp-hflt-lite.deb
-    $ sudo apt-get install  /tmp/bellsoft-jdk11.0.2-linux-arm32-vfp-hflt-lite.deb
-    $ sudo rm /tmp/bellsoft-jdk11.0.2-linux-arm32-vfp-hflt-lite.deb
+```
+The script has completed successfully.
+Press ENTER to reboot or CTRL-c to cancel
+```
+Press [Enter], and the Rpi will reboot. The reboot will cause the Rpi to restart and download quite a bit more, it may take 15 minutes or more to become fully available.
 
-## Step 2 - Install Signal K Java Server
+## Trouble
 
-In this "How To" guide we are going to use the Signal K Java Server, but we also have a [guide for the Node Server](https://github.com/SignalK/specification/wiki/Raspberry-Pi-Installation-(Node-Server)) which is the other popular Signal K server.
+If the script fails there will generally be log and error messages on the screen. After googling for easy answers, you need to copy those screen messages (phone camera shot maybe?) 
+and log an issue at https://github.com/SignalK/signalk-java/issues with full details of your RPi, what you did, what happened, etc.
 
-A Signal K Server is the central hub of a Signal K system; reading and converting the boat's NMEA data (or Signal K data from a gateway), which it then stores and logs, before outputting the Signal K data to web apps (consumers) on the boat or sending it off the boat to other vessels or Cloud services.
+You should get a response within 24hrs, often faster. 
 
-To install the Java Server, we will first create a clone of all the Java Server source files that are on the GitHub repository by using the "git clone" command...
+# Using the server
 
-    $ git clone https://github.com/SignalK/signalk-java.git
-
-This will create a folder called "signalk-java" in the Home directory of your RPi. We need to switch in to this folder with the "cd" command, and then install and run the Java Server using Maven... 
-
-    $ cd signalk-java
-    $ export JAVA_HOME=/usr/lib/jvm/jdk-11-bellsoft-arm32-vfp-hflt
-    $ mvn exec:exec
-
-Maven will now complete the installation and run the Java Server. You should see a similar terminal output to that shown below, note the port number for the Java Server web interface is 8080 in the image, yours will be 8443...
-
-![Java Server Installer and Running](https://github.com/digitalyacht/ikommunicate/blob/master/RPi_How_To_Images/java_server_maven_execute.png)
-
-(You can type [Ctrl-C] to stop the server)
-
-If it fails,
-
-    $ rm -rf ~/.m2/repository/com/github/SignalK/artemis-server/
-	and try 'mvn exec:exec' again
-
-To make it auto-start at boot time
-
-    $ sudo cp systemd.signalk-java.environment /etc/default/signalk-java
-    $ sudo cp systemd.signalk-java.service /etc/systemd/system/signalk-java.service
-    $ sudo systemctl daemon-reload
-    $ sudo systemctl enable signalk-java
-
-If you intend to use a web browser running on the Raspberry Pi to view the Java Servers popular Freeboard app, then the Epiphany browser that comes with Raspbian is not suitable as it does not display the chart data correctly and it is recommended to install IceWeasel (Firefox for RPi). To do this use apt-get to install the new browser...
-
-    $ sudo apt-get update
-    $ sudo apt-get install iceweasel
-
-Once installed, open the IceWeasel web browser on your RPi and type this URL in to the address bar "https://127.0.0.1:8443/". 
+Once installed, open the a decent web browser (not IE or Edge) on your PC and type this URL in to the address bar "https://127.0.0.1:8443/". 
 
 _This default install uses https with self-signed certificates._ 
 
