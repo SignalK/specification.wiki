@@ -26,7 +26,7 @@ You will need a connection to the internet to proceed. If you have ethernet, plu
 
 Login using the default user 'pi' and password 'raspberry'
 
-At the command prompt (looks like this `pi@raspberrypi:~ $`) type the following and hit [Enter]
+At the command prompt (looks like this `pi@raspberrypi:~ $`) type the following and click [Enter]
 ```
 pi@raspberrypi:~ $ raspi-config
 
@@ -61,7 +61,7 @@ Installing signalk is a one line command. Type it just as you see here:
 pi@raspberrypi:~ $ source <(curl -s https://raw.githubusercontent.com/SignalK/signalk-java/jdk11/setup_raspbian.sh)
 
 ```
-Hit [Enter]. 
+Click [Enter]. 
 
 It will ask a few questions, read, type your choices and press [Enter]
 
