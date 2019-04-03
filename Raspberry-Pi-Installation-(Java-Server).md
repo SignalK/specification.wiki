@@ -109,7 +109,9 @@ and log an issue at https://github.com/SignalK/signalk-java/issues with full det
 
 You should get a response within 24hrs, often faster. 
 
-# Using the server
+# Using the server 
+
+(some updating still to be done here )
 
 Once installed, open the a decent web browser (not IE or Edge) on your PC and type this URL in to the address bar "https://[rpi_ip_address]:8443". 
 
