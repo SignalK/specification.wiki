@@ -58,7 +58,7 @@ pi@raspberrypi:~ $ sudo reboot
 
 Installing signalk is a one line command. Type it just as you see here:
 ```
-pi@raspberrypi:~ $ source <(curl -s https://raw.githubusercontent.com/SignalK/signalk-java/jdk11/setup_raspbian.sh)
+pi@raspberrypi:~ $ source <(curl -s https://raw.githubusercontent.com/SignalK/signalk-java/master/setup_raspbian.sh)
 
 ```
 Click [Enter]. 
