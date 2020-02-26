@@ -1,3 +1,7 @@
+This is earlier material and largely superceded by the specification
+
+***
+
 ## Startup and Operation
 
 All signal k devices are peer-to peer, but not all devices have the same capabilities. Here we show an N2K gateway starting and in operation. 
