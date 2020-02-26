@@ -1,3 +1,7 @@
+This is earlier material and partly superceded by the specification
+
+***
+
 This page outlines basic mapping from Signal K JSON formats to common messaging protocols, and a describes a provisional
 implementation of Signal K over STOMP and MQTT. This is a pretty rough mapping to explore the similarities. An example
 implementation can be found in the (Signal K Java Server)[https://github.com/signalk/signalk-java-server].
