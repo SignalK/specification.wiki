@@ -1,3 +1,7 @@
+This is earlier material and largely superceded by the specification
+
+***
+
 The `get`, `put` and `list` messages are json messages that provide stream connected clients (eg tcp, serial, or pub/sub
 protocols like MQTT/STOMP/WAMP or XMPP) with the same capabilities as REST GET, PUT and LIST requests.
 
