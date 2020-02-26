@@ -1,3 +1,7 @@
+This is earlier material and largely superceded by the specification
+
+***
+
 This page summarises the major technical aspects of the Signal K model for developers.
 
 The architectural model for the Signal K model is based loosely on the UNIX model. In UNIX/Linux every resource is a
