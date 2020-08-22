@@ -24,6 +24,20 @@ List of relevant paths, proposed extensions in _italic_
 - _ slew speeds ??_
 
 
+"Navigation computer" related paths:
+- navigation/courseGreatCircle/crossTrackError
+- navigation/courseGreatCircle/bearingTrackTrue
+- navigation/courseGreatCircle/bearingTrackMagnetic
+- navigation/courseGreatCircle/activeRoute
+- navigation/courseGreatCircle/activeRoute/estimatedTimeOfArrival
+- navigation/courseGreatCircle/activeRoute/startTime
+- navigation/courseGreatCircle/nextPoint {type + href}
+- _navigation/courseGreatCircle/nextPoint/distance_ (tkurki: no idea why these are missing)
+- _navigation/courseGreatCircle/nextPoint/position_
+- navigation/courseGreatCircle/previousPoint {type + href}
+- navigation/courseGreatCircle/previousPoint/distance
+- navigation/courseGreatCircle/previousPoint/position
+
 # Todo 
 - Dodging - what does it mean in real life?
 - +/- adjustments
