@@ -40,6 +40,7 @@ List of relevant paths, proposed extensions in _italic_
 
 # Todo 
 - Dodging - what does it mean in real life?
+- Tacking
 - +/- adjustments
 - - what well defined `notification/*` paths should there be?
 
