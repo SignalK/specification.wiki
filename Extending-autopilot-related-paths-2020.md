@@ -55,3 +55,5 @@ How about describing some real world setups to get context and depth.
 
 A start point would be current NMEA0183 and N2K systems and OpenCpn & pypilot, then we could construct a "pure" Signal K system.
 
+Related resources:
+- https://github.com/SignalK/signalk-autopilot
