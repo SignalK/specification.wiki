@@ -48,6 +48,71 @@ List of relevant paths, proposed extensions in _italic_
 
 In Signal K control/command is usually separate from "sensor data", eg. data about the current value of something. Control messages are HTTP PUTs or (ws) messages with put syntax: https://github.com/SignalK/specification/blob/master/gitbook-docs/put.md
 
+## Usage Scenarios 
+
+### Signal K App User Actions:
+
+#### 1: Set Active Route
+
+|   |   |
+| ---: | --- |
+| . | User selects available route |
+| .                   | User marks Route as `Active` |
+| . | SKApp PUTs path to route data value to `navigation.courseGreatCircle.activeRoute.href` Example: ```"/resources/routes/urn:mrn:signalk:uuid:455459b1-df7e-4806-a16c-1336554bb9fc"``` |
+| . | SKApp PUTs current time to `navigation.courseGreatCircle.activeRoute.startTime` |
+| . |  Get location data for first point in `route` |
+| . |  [goto Set Destination](#4:-Set-Destination) |
+
+---
+
+#### 2: Set Next Point
+
+|   |   |
+| ---: | --- |
+| . |  SKApp gets location data for next point in `route` |
+| . |  [goto Set Destination](#4:-Set-Destination) |
+
+---
+
+#### 3: Steer to Destination (Autopilot)
+
+|   |   |
+| ---: | --- |
+| . | _pre-requisite:_ [Set Destination](#4:-Set-Destination) |
+| . | SKApp PUTs desired Autopilot operation mode value -> `steering.autopilot.mode` |
+| . | SKApp PUTs enabled value to Autopilot operational state path -> `steering.autopilot.state` |
+| . | _triggers:_ [Send data to AutoPilot](#Send-data-to-AutoPilot)
+
+---
+
+#### 4: Set Destination
+
+|   |   |
+| ---: | --- |
+| . | SKApp PUTs destination location to `navigation.courseGreatCircle.nextPoint.position` |
+
+---
+
+## SK Server / Nav Computer Actions:
+
+
+#### Calculate Nav Data
+
+|   |   |
+| ---: | --- |
+| . | Detect valid value in `navigation.courseGreatCircle.nextPoint.position` |
+| . | Calculate and place values in appropriate paths under `navigation.courseGreatCircle.nextPoint` : `velocityMadeGood, bearingTrue, etc.` |
+
+---
+
+#### Send data to AutoPilot
+
+|   |   |
+| ---: | --- |
+| . | Detect value in `steering.autopilot.state` |
+| . | Emit deltas for appropriate paths `steering.autopilot`
+| . | _optionally:_ emit `nmea2000`, `nmea0183`
+
 
 # Real World setups
 
