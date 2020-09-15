@@ -34,6 +34,7 @@ List of relevant paths, proposed extensions in _italic_
 - navigation/courseGreatCircle/nextPoint {type + href}
 - _navigation/courseGreatCircle/nextPoint/distance_ (tkurki: no idea why these are missing)
 - _navigation/courseGreatCircle/nextPoint/position_
+- _navigation/courseGreatCircle/nextPoint/arrivalCircle_ (size in m)
 - navigation/courseGreatCircle/previousPoint {type + href}
 - navigation/courseGreatCircle/previousPoint/distance
 - navigation/courseGreatCircle/previousPoint/position
