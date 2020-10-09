@@ -72,7 +72,7 @@ In Signal K control/command is usually separate from "sensor data", eg. data abo
 |   |   |
 | ---: | --- |
 | . |  SKApp gets location data for next point in `route` |
-| . |  SSKApp PUTs starting position in `navigation.courseGreatCircle.previousPoint.position`|
+| . |  SKApp PUTs starting position in `navigation.courseGreatCircle.previousPoint.position`|
 | . |  [goto Set Destination](#4:-Set-Destination) |
 
 ---
