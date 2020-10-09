@@ -62,15 +62,17 @@ In Signal K control/command is usually separate from "sensor data", eg. data abo
 | . | SKApp PUTs path to route data value to `navigation.courseGreatCircle.activeRoute.href` Example: ```"/resources/routes/urn:mrn:signalk:uuid:455459b1-df7e-4806-a16c-1336554bb9fc"``` |
 | . | SKApp PUTs current time to `navigation.courseGreatCircle.activeRoute.startTime` |
 | . |  Get location data for first point in `route` |
+| . |  SKApp PUTs starting position in `navigation.courseGreatCircle.previousPoint.position`|
 | . |  [goto Set Destination](#4:-Set-Destination) |
 
 ---
 
-#### 2: Set Next Point
+#### 2: Set Next / Previous Point
 
 |   |   |
 | ---: | --- |
 | . |  SKApp gets location data for next point in `route` |
+| . |  SSKApp PUTs starting position in `navigation.courseGreatCircle.previousPoint.position`|
 | . |  [goto Set Destination](#4:-Set-Destination) |
 
 ---
