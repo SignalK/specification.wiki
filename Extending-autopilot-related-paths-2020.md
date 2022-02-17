@@ -5,7 +5,9 @@ List of relevant paths, proposed extensions in _italic_
 - autopilot/state
   - _enum: `enabled` `disabled` `error`_
 - autopilot/mode
-  - _enum: `heading` (compass), `course` (gps/courseOverGround), `windApparent`, `windTrue`_
+  - current mode: e.g. `compass`
+- _autopilot/availableModes_
+  - array of modes supported by the Auto-pilot e.g. [`compass`, `gps`, `windApparent`, `windTrue`]
 - autopilot/target/windAngleApparent
 - _autopilot/target/windAngleTrue_
 - autopilot/target/headingTrue
@@ -51,48 +53,41 @@ In Signal K control/command is usually separate from "sensor data", eg. data abo
 
 ## Usage Scenarios 
 
+_**Note: signalk-server [PR #1381](https://github.com/SignalK/signalk-server/pull/1381) adds a `course API` that handles the setting of ALL the appropriate `navigation.course` path attribute values when setting an active route or destination point.**_
+
 ### Signal K App User Actions:
 
 #### 1: Set Active Route
 
-|   |   |
-| ---: | --- |
-| . | User selects available route |
-| .                   | User marks Route as `Active` |
-| . | SKApp PUTs path to route data value to `navigation.courseGreatCircle.activeRoute.href` Example: ```"/resources/routes/urn:mrn:signalk:uuid:455459b1-df7e-4806-a16c-1336554bb9fc"``` |
-| . | SKApp PUTs current time to `navigation.courseGreatCircle.activeRoute.startTime` |
-| . |  Get location data for first point in `route` |
-| . |  SKApp PUTs starting position in `navigation.courseGreatCircle.previousPoint.position`|
-| . |  [goto Set Destination](#4:-Set-Destination) |
+- User selects a route
+- User marks Route as `Active`
+- SKApp submits a request to `navigation/course/activeRoute`
+- SK server processes request and sets `navigation.course` attribute values.
 
 ---
 
-#### 2: Set Next / Previous Point
+#### 2: Set Next Point in route
 
-|   |   |
-| ---: | --- |
-| . |  SKApp gets location data for next point in `route` |
-| . |  SKApp PUTs starting position in `navigation.courseGreatCircle.previousPoint.position`|
-| . |  [goto Set Destination](#4:-Set-Destination) |
+- SKApp submits a request to `navigation/course/activeRoute/nextPoint` 
+- SK server processes request and sets `navigation.course` attribute values.
 
 ---
 
-#### 3: Steer to Destination (Autopilot)
+#### 3: Set Destination
 
-|   |   |
-| ---: | --- |
-| . | _pre-requisite:_ [Set Destination](#4:-Set-Destination) |
-| . | SKApp PUTs desired Autopilot operation mode value -> `steering.autopilot.mode` |
-| . | SKApp PUTs enabled value to Autopilot operational state path -> `steering.autopilot.state` |
-| . | _triggers:_ [Send data to AutoPilot](#Send-data-to-AutoPilot)
+- SKApp submits a request to `navigation/course/destination`
+- SK server processes request and sets `navigation.course` attribute values.
 
 ---
 
-#### 4: Set Destination
+#### 4: Steer to Destination (Autopilot)
 
-|   |   |
-| ---: | --- |
-| . | SKApp PUTs destination location to `navigation.courseGreatCircle.nextPoint.position` |
+- _pre-requisite:_ [1: Set Active Route](#1:-Set-Active-Route) or [3: Set Destination](#3:-Set-Destination) operation has been performed
+- _pre-requisite:_ [Calculate Nav Data](#Calculate-Nav-Data)
+- SKApp reads list of available autopilot modes from steering.autopilot.availableModes`
+- SKApp selects desired mode by PUT of one of the `availableModes` entries to `steering.autopilot.mode`
+- SKApp enables Autopilot operation by PUTting `enabled` to `steering.autopilot.state`
+- _triggers:_ [Send data to AutoPilot](#Send-data-to-AutoPilot)
 
 ---
 
@@ -101,21 +96,12 @@ In Signal K control/command is usually separate from "sensor data", eg. data abo
 
 #### Calculate Nav Data
 
-|   |   |
-| ---: | --- |
-| . | Detect valid value in `navigation.courseGreatCircle.nextPoint.position` |
-| . | Calculate and place values in appropriate paths under `navigation.courseGreatCircle.nextPoint` : `velocityMadeGood, bearingTrue, etc.` |
+_Note: signalk-server plugin required._
+
+- Calculate and place values in appropriate paths under `navigation.courseGreatCircle` and/or `navigation.courseRhumline`
+- _optionally:_ emit `nmea2000`, `nmea0183`
 
 ---
-
-#### Send data to AutoPilot
-
-|   |   |
-| ---: | --- |
-| . | Detect value in `steering.autopilot.state` |
-| . | Emit deltas for appropriate paths `steering.autopilot`
-| . | _optionally:_ emit `nmea2000`, `nmea0183`
-
 
 # Real World setups
 
