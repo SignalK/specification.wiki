@@ -1,4 +1,6 @@
-This doc is a draft for extending Signal K autopilot related paths to improve integration with different autopilots/
+This doc is a draft for extending Signal K autopilot related paths to improve integration with different autopilots.
+
+## Autopilot paths:
 
 List of relevant paths, proposed extensions in _italic_
 
@@ -26,7 +28,7 @@ List of relevant paths, proposed extensions in _italic_
 - _ slew speeds ??_
 
 
-## "Navigation computer" related paths:
+## Course paths:
 
 ### V1 specification:
 - navigation/courseGreatCircle/crossTrackError
@@ -56,61 +58,9 @@ List of relevant paths, proposed extensions in _italic_
 - navigation/course/calculations/timeToGo
 
 
-# Todo 
-- Dodging - what does it mean in real life?
-- Tacking
-- +/- adjustments
-- - what well defined `notification/*` paths should there be?
+## Autopilot API:
 
-# Control vs informing about a state
-
-In Signal K control/command is usually separate from "sensor data", eg. data about the current value of something. Control messages are HTTP PUTs or (ws) messages with put syntax: https://github.com/SignalK/specification/blob/master/gitbook-docs/put.md
-
-## Usage Scenarios 
-
-
-### Signal K Client App (via Course API):
-
-_**Note: signalk-server [PR #1381](https://github.com/SignalK/signalk-server/pull/1381) adds a `course API` that handles the setting of ALL the appropriate `navigation.course` path attribute values when setting an active route or destination point.**_
-
-#### 1: Set Active Route
-
-- User selects a route
-- User marks Route as `Active`
-- SKApp submits a request to course api (`navigation/course/activeRoute`)
-- SK server processes request and sets `navigation.course` path values
-- Course computer plugin populates `navigation.course.calculations`.
-
----
-
-#### 2: Set Next Point in route
-
-- SKApp submits a request to course api (`navigation/course/activeRoute/nextPoint`)
-- SK server processes request and sets `navigation.course` path values
-- Course computer plugin populates `navigation.course.calculations`.
-
----
-
-#### 3: Set Destination
-
-- SKApp submits a request to `navigation/course/destination`
-- SK server processes request and sets `navigation.course` path values
-- Course computer plugin populates `navigation.course.calculations`.
-
----
-
-#### 4: Steer to Destination (Autopilot)
-
-- _pre-requisite:_ [1: Set Active Route](#1:-Set-Active-Route) or [3: Set Destination](#3:-Set-Destination) operation has been performed
-- _pre-requisite:_ [Calculate Nav Data](#Calculate-Nav-Data)
-- SKApp reads list of available autopilot modes from steering.autopilot.availableModes`
-- SKApp selects desired mode by PUT of one of the `availableModes` entries to `steering.autopilot.mode`
-- SKApp enables Autopilot operation by PUTting `enabled` to `steering.autopilot.state`
-- _triggers:_ [Send data to AutoPilot](#Send-data-to-AutoPilot)
-
-### Autopilot API:
-
-_**Note: Consideration should be given to implementation of an Autopilot API to provide a consistent way to perform common operations in a similar manner to the Course and Resources APIs.**_
+Implementation of an Autopilot API to perform common operations and provide a consistent way to populate the relevant `steering/autopilot` paths (similar to Course and Resources APIs).
 
 Examples:
 
@@ -122,20 +72,49 @@ Examples:
 - `PUT /steering/autopilot/disable` (stop autopilot from steering a course)
 - `PUT /steering/autopilot/tack/port` (perform a port tack)
 - `PUT /steering/autopilot/tack/starboard` (perform a starboard tack)
-- `PUT /steering/autopilot/tack/port` (perform a port tack)
-- `PUT /steering/autopilot/tack/starboard` (perform a starboard tack)
 - `PUT /steering/autopilot/adjust { value: 10 }`  (increment heading / wind angle) value by 10)
 
+# Todo 
+- Dodging - what does it mean in real life?
+- More than one autopilot? Marking as active / standby? _Example: Path for each autopilot device with reference to path of active device.
+```
+/steering/autopilot/
+                   href: "pypilot"
+                   ...
+                   pypilot/
+                          ...
+                   raymarine/
+                            ...
+```
+- Tacking
+- +/- adjustments
+- Internal autopilot operation values (gain, deadZone, backLash, etc.) in designated path? e.g. `autopilot/internal/deadZone`, `autopilot/internal/backlash`, `autopilot/gain`
+- What well defined `notification/*` paths should there be?
 
----
 
-## SK Server / Nav Computer Actions:
+# Control vs informing about a state
 
+In Signal K control/command is usually separate from "sensor data", eg. data about the current value of something. Control messages are HTTP PUTs or (ws) messages with put syntax: https://github.com/SignalK/specification/blob/master/gitbook-docs/put.md
 
-#### Calculate Nav Data (signalk-server plugin required)
+## Operation / Usage:
 
-- Calculate and place values in appropriate paths under: `navigation.courseGreatCircle` and/or `navigation.courseRhumbline` _(v1 specification)_, `navigation.course.calculations` _(v2 specification)_
-- _Optionally:_ emit `nmea2000`, `nmea0183`
+**Assumption:** Autopilot is a standalone device operating autonomously. It can accept commands and course settings via:
+- Direct input on the device / built-in UI
+- NMEA0183, NMEA200, SeaTalk messages
+- Signal K delta messages
+
+**Signal K Course API:** signalk-server [PR #1381](https://github.com/SignalK/signalk-server/pull/1381) implements a `course API` that provides operations for setting an active route or destination point and facilitates the setting of `navigation.course` path values.
+
+**Assumption:** `navigation.courseGreatCircle` and/or `navigation.courseRhumbline` _(v1 specification)_, `navigation.course.calculations` _(v2 specification)_ path values are populated through the use of a course data provider plugin. 
+
+| Action| Signal K aware Autopilot| Plugin/Provider |
+|:------|:------------------|:----------------|
+| **1. SK Server startup** | Send status in `steering/autopilot` path(s) to server. | Connect to autopilot and retrieve status. Send `steering/autopilot`deltas with retrieved values. |
+| **2. Autopilot engaged (autopilot UI)** | Send deltas containing updated autopilot path values. | Detect change in autopilot status, retrieve status from autopilot, send deltas containing updated autopilot path values. |
+| **3. Changes to Autopilot status (autopilot UI)** | Send deltas containing updated autopilot path values. | Detect change in autopilot status, retrieve status from autopilot, send deltas containing updated autopilot path values. |
+| **4. Destination set via Signal K Course API** | Receives `course/nextPoint`, `course/calculations` deltas and uses values to set course to steer. | Receives `course/nextPoint`, `course/calculations` deltas and sends values to autopilot to set course to steer. |
+| **5. Send command to autopilot via Signal K Autopilot API** | Receives `steering/autopilot` deltas and adjusts operation based on received values. | Receives `steering/autopilot` deltas and sends values to autopilot to adjust operation based on values supplied. |
+|   |   |   |
 
 ---
 
@@ -150,14 +129,5 @@ Related resources:
 
 ---
 
-# Device Operation:
 
-| Action| Signal K aware Autopilot| Plugin/Provider |
-|:------|:------------------|:----------------|
-| **1. SK Server startup** | Send status in `steering/autopilot` path(s) to server. | Connect to autopilot and retrieve status. Send `steering/autopilot`deltas with retrieved values. |
-| **2. Autopilot engaged (autopilot UI)** | Send deltas containing updated autopilot path values. | Detect change in autopilot status, retrieve status from autopilot, send deltas containing updated autopilot path values. |
-| **3. Changes to Autopilot status (autopilot UI)** | Send deltas containing updated autopilot path values. | Detect change in autopilot status, retrieve status from autopilot, send deltas containing updated autopilot path values. |
-| **4. Destination set via Signal K Course API** | Receives `course/nextPoint`, `course/calculations` deltas and uses values to set course to steer. | Receives `course/nextPoint`, `course/calculations` deltas and sends values to autopilot to set course to steer. |
-| **5. Send command to autopilot via Signal K Autopilot API** | Receives `steering/autopilot` deltas and adjusts operation based on received values. | Receives `steering/autopilot` deltas and sends values to autopilot to adjust operation based on values supplied. |
-|   |   |   |
 
