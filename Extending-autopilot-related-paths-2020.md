@@ -134,7 +134,7 @@ Examples:
 
 #### Calculate Nav Data (signalk-server plugin required)
 
-- Calculate and place values in appropriate paths under: `navigation.courseGreatCircle` and/or `navigation.courseRhumbline` _(v1 specification)_, `navigation.course/calculations` _(v2 specification)_
+- Calculate and place values in appropriate paths under: `navigation.courseGreatCircle` and/or `navigation.courseRhumbline` _(v1 specification)_, `navigation.course.calculations` _(v2 specification)_
 - _Optionally:_ emit `nmea2000`, `nmea0183`
 
 ---
