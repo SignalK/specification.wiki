@@ -96,14 +96,15 @@ Examples:
 
 In Signal K control/command is usually separate from "sensor data", eg. data about the current value of something. Control messages are HTTP PUTs or (ws) messages with put syntax: https://github.com/SignalK/specification/blob/master/gitbook-docs/put.md
 
-| Server |    | SK aware Autopilot / plugin|
-|:-------|:---|:-----------------|
-| sets | --------------- course data ------------><br>`navigation.course.nextPoint`<br>`navigation.course.calcValues`  | subscribes |
-| gets | <---------------- status -------------------<br>`steering.autopilot.state`<br>`steering.autopilot.mode`<br>`steering.autopilot.availableModes` | sets  |
-| gets | <------------ target details ------------<br>`autopilot.target.courseTrue`<br>`autopilot.target.headingMagnetic`<br>`autopilot.target.windAngleTrue`<br>`etc.`  | sets  |
-| command | --------------- set state ------------><br>PUT `steering.autopilot.state`<br><---------------- status -------------------<br>`steering.autopilot.state`   | PUT handler<br><br>updates |
-| command | --------------- set mode ------------><br>PUT `steering.autopilot.mode`<br><---------------- status -------------------<br>`steering.autopilot.mode`   | PUT handler<br><br>updates |
-| command | --------------- adjust target ------------><br>PUT `steering.autopilot.adjust {value: +/- number}`<br><---------------- status -------------------<br>`steering.autopilot.target.*`   | PUT handler<br><br>updates |
+| SK Server | Network  | | canbus / serial | Autopilot |
+|:-------|:---|:-----------------|:---|------|
+| /stream | <------------ status ----------------------<br>`steering.autopilot.state`<br>`steering.autopilot.mode` | N2K to SK  |  <------<br> |   |
+| /stream| <------------ target details ------------<br>`autopilot.target.courseTrue`<br>`autopilot.target.headingMagnetic`<br>`autopilot.target.windAngleTrue`<br>`etc.`  | N2K to SK |  <------<br> |   |
+| /stream | --------------- course data ------------><br>`navigation.course.nextPoint`<br>`navigation.course.calcValues`  | SK to N2K | ------><br> |   |
+| HTTP GET | <---------------- options -------------------<br>`steering.autopilot.availableModes` | SK Plugin  | <------<br> |   |
+| HTTP PUT  |  --------------- set state ------------><br>PUT `steering.autopilot.state` {value: string} | SK Plugin<br> | ------><br> |   |
+| HTTP PUT | --------------- set mode ------------><br>PUT `steering.autopilot.mode` {value: string} | SK Plugin<br> | ------><br> |   |
+| HTTP PUT | --------------- adjust target ------------><br>PUT `steering.autopilot.adjust` {value: +/- number}  | SK Plugin<br> | ------><br> |   |
 |  |  |  |
 
 ## Operation / Usage:
