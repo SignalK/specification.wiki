@@ -96,16 +96,16 @@ Examples:
 
 In Signal K control/command is usually separate from "sensor data", eg. data about the current value of something. Control messages are HTTP PUTs or (ws) messages with put syntax: https://github.com/SignalK/specification/blob/master/gitbook-docs/put.md
 
-| SK Server | Network  | | canbus / serial | Autopilot |
+| SK Server | Network  | Plugin | CAN / serial | Autopilot |
 |:-------|:---|:-----------------|:---|------|
-| /stream | <------------ status ----------------------<br>`steering.autopilot.state`<br>`steering.autopilot.mode` | N2K to SK  |  <------<br> |   |
-| /stream| <------------ target details ------------<br>`autopilot.target.courseTrue`<br>`autopilot.target.headingMagnetic`<br>`autopilot.target.windAngleTrue`<br>`etc.`  | N2K to SK |  <------<br> |   |
-| /stream | --------------- course data ------------><br>`navigation.course.nextPoint`<br>`navigation.course.calcValues`  | SK to N2K | ------><br> |   |
-| HTTP GET | <---------------- options -------------------<br>`steering.autopilot.availableModes` | SK Plugin  | <------<br> |   |
-| HTTP PUT  |  --------------- set state ------------><br>PUT `steering.autopilot.state` {value: string} | SK Plugin<br> | ------><br> |   |
-| HTTP PUT | --------------- set mode ------------><br>PUT `steering.autopilot.mode` {value: string} | SK Plugin<br> | ------><br> |   |
-| HTTP PUT | --------------- adjust target ------------><br>PUT `steering.autopilot.adjust` {value: +/- number}  | SK Plugin<br> | ------><br> |   |
-|  |  |  |
+| /stream | <------------ status ----------------------<br>`steering.autopilot.state`<br>`steering.autopilot.mode` | **N2K to SK**  |  <------<br> |   |
+| /stream| <------------ target details ------------<br>`autopilot.target.courseTrue`<br>`autopilot.target.headingMagnetic`<br>`autopilot.target.windAngleTrue`<br>`etc.`  | **N2K to SK** |  <------<br> |   |
+| /stream | --------------- course data ------------><br>`navigation.course.nextPoint`<br>`navigation.course.calcValues`  | **SK to 0183**<br>_(TCP 10110)_ | ----------><br>RMB, APB, XTE |   |
+| /stream | --------------- course data ------------><br>`navigation.course.nextPoint`<br>`navigation.course.calcValues`  | **SK to N2K** | ----------><br>PGN 129283 <br>PGN 129284 |   |
+| HTTP GET | <---------------- options -------------------<br>`steering.autopilot.availableModes` | **AP Plugin**  | <------<br> |   |
+| HTTP PUT  |  --------------- set state ------------><br>PUT `steering.autopilot.state` {value: string} | **AP Plugin** | ------><br> |   |
+| HTTP PUT | --------------- set mode ------------><br>PUT `steering.autopilot.mode` {value: string} | **AP Plugin** | ------><br> |   |
+| HTTP PUT | --------------- set target ------------><br>PUT `steering.autopilot.target` {value: number}  | **AP Plugin** | ------><br> |   |
 
 ## Operation / Usage:
 
