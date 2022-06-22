@@ -62,7 +62,9 @@ List of relevant paths, proposed extensions in _italic_
 
 Implementation of an Autopilot API to perform common operations and provide a consistent way to populate the relevant `steering/autopilot` paths (similar to Course and Resources APIs).
 
-Examples:
+It is worth considering the concept of an `AutoPilotProvider` plugin, similar to [ResourceProvider plugins](https://github.com/SignalK/signalk-server/blob/resources_course_api/RESOURCE_PROVIDER_PLUGINS.md) which provides an interface between the server and the plugin to respond to API operations.
+
+_Example: The following requests are handled by the server's AutoPilot API and processed and passed to a registered plugin via it's exposed interface. The plugin is then responsible for managing communication with the autopilot device via the relevant means:_
 
 - `GET /steering/autopilot` (retrieve autopilot status)
 - `GET /steering/autopilot/modes` (retrieve available autopilot modes)
@@ -76,15 +78,17 @@ Examples:
 
 # Todo 
 - Dodging - what does it mean in real life?
-- More than one autopilot? Marking as active / standby? _Example: Path for each autopilot device with reference to path of active device.
+- More than one autopilot? Marking as active / standby? 
+
+_Example: Path for each autopilot device with reference to path of active device._
 ```
 /steering/autopilot/
-                   href: "pypilot"
-                   ...
-                   pypilot/
-                          ...
-                   raymarine/
-                            ...
+    href: "pypilot"
+    ...
+    pypilot/
+            ...
+    raymarine/
+              ...
 ```
 - Tacking
 - +/- adjustments
