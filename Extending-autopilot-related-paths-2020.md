@@ -62,19 +62,24 @@ List of relevant paths, proposed extensions in _italic_
 
 Implementation of an Autopilot API to perform common operations and provide a consistent way to populate the relevant `steering/autopilot` paths (similar to Course and Resources APIs).
 
-It is worth considering the concept of an `AutoPilotProvider` plugin, similar to [ResourceProvider plugins](https://github.com/SignalK/signalk-server/blob/resources_course_api/RESOURCE_PROVIDER_PLUGINS.md) which provides an interface between the server and the plugin to respond to API operations.
+It is worth considering the concept of an `AutoPilotProvider` plugin, similar to [ResourceProvider plugins](https://github.com/SignalK/signalk-server/blob/resources_course_api/RESOURCE_PROVIDER_PLUGINS.md) which provides an interface between the server (handles API requests, manage signal k paths) sand the plugin (persists and retrieves data to/from storage).
 
-_Example: The following requests are handled by the server's AutoPilot API and processed and passed to a registered plugin via it's exposed interface. The plugin is then responsible for managing communication with the autopilot device via the relevant means:_
+Is this case the server handles AutoPilot API requests and calls a registered AutopiltoProvider plugin which manages communication with the autopilot device.
 
-- `GET /steering/autopilot` (retrieve autopilot status)
-- `GET /steering/autopilot/modes` (retrieve available autopilot modes)
+_Example API endpoints:_
 
-- `PUT /steering/autopilot/mode` { "value": "compass"}` (set autopilot mode to compass)
-- `PUT /steering/autopilot/enable` (set autopilot to active i.e. steer a course)
-- `PUT /steering/autopilot/disable` (stop autopilot from steering a course)
+- `GET /steering/autopilot/states` (retrieve list of valid autopilot state values)
+- `PUT /steering/autopilot/state` (set autopilot state to supplied value)
+
+- `GET /steering/autopilot/modes` (retrieve list of valid autopilot mode values)
+- `PUT /steering/autopilot/mode` (set autopilot mode to supplied value)
+
+- `PUT /steering/autopilot/target` (set heading / wind angle by supplied value [0-359])
+- `PUT /steering/autopilot/target/adjust` (increment heading / wind angle by supplied value [+/-])
+
 - `PUT /steering/autopilot/tack/port` (perform a port tack)
 - `PUT /steering/autopilot/tack/starboard` (perform a starboard tack)
-- `PUT /steering/autopilot/adjust { value: 10 }`  (increment heading / wind angle) value by 10)
+
 
 # Todo 
 - Dodging - what does it mean in real life?
