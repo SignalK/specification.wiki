@@ -10,7 +10,7 @@ List of relevant paths, proposed extensions in _italic_
   - current mode: e.g. `compass`
 - _autopilot/availableModes_
   - array of modes supported by the Auto-pilot e.g. [`compass`, `gps`, `windApparent`, `windTrue`]
-- autopilot/target/windAngleApparent _(Q: should the path just be _autopilot/target_ which is a numeric value (-179 -> 359) as the mode will dtermine what the value represents?)_
+- autopilot/target/windAngleApparent `(Q: should the path just be _autopilot/target_ which is a numeric value (-179 -> 359) as the mode will dtermine what the value represents?)`
 - _autopilot/target/windAngleTrue_
 - autopilot/target/headingTrue
 - autopilot/target/headingMagnetic
