@@ -10,7 +10,7 @@ List of relevant paths, proposed extensions in _italic_
   - current mode: e.g. `compass`
 - _autopilot/availableModes_
   - array of modes supported by the Auto-pilot e.g. [`compass`, `gps`, `windApparent`, `windTrue`]
-- autopilot/target/windAngleApparent
+- autopilot/target/windAngleApparent _(Q: should the path just be _autopilot/target_ which is a numeric value (-179 -> 359) as the mode will dtermine what the value represents?)_
 - _autopilot/target/windAngleTrue_
 - autopilot/target/headingTrue
 - autopilot/target/headingMagnetic
@@ -68,10 +68,10 @@ Is this case the server handles AutoPilot API requests and calls a registered Au
 
 _Example API endpoints:_
 
-- `GET /steering/autopilot/states` (retrieve list of valid autopilot state values)
+- `GET /steering/autopilot/availableStates` (retrieve list of valid autopilot state values)
 - `PUT /steering/autopilot/state` (set autopilot state to supplied value)
 
-- `GET /steering/autopilot/modes` (retrieve list of valid autopilot mode values)
+- `GET /steering/autopilot/availableModes` (retrieve list of valid autopilot mode values)
 - `PUT /steering/autopilot/mode` (set autopilot mode to supplied value)
 
 - `PUT /steering/autopilot/target` (set heading / wind angle by supplied value [0-359])
@@ -105,13 +105,12 @@ _Example: Path for each autopilot device with reference to path of active device
 
 In Signal K control/command is usually separate from "sensor data", eg. data about the current value of something. Control messages are HTTP PUTs or (ws) messages with put syntax: https://github.com/SignalK/specification/blob/master/gitbook-docs/put.md
 
-| SK Server | Network  | Plugin | CAN / serial | Autopilot |
+| SK Server | Network  | Plugin | CAN / serial / IP | Autopilot |
 |:-------|:---|:-----------------|:---|------|
-| /stream | <------------ status ----------------------<br>`steering.autopilot.state`<br>`steering.autopilot.mode` | **N2K to SK**  |  <------<br> |   |
-| /stream| <------------ target details ------------<br>`autopilot.target.courseTrue`<br>`autopilot.target.headingMagnetic`<br>`autopilot.target.windAngleTrue`<br>`etc.`  | **N2K to SK** |  <------<br> |   |
-| /stream | --------------- course data ------------><br>`navigation.course.nextPoint`<br>`navigation.course.calcValues`  | **SK to 0183**<br>_(TCP 10110)_ | ----------><br>RMB, APB, XTE |   |
-| /stream | --------------- course data ------------><br>`navigation.course.nextPoint`<br>`navigation.course.calcValues`  | **SK to N2K** | ----------><br>PGN 129283 <br>PGN 129284 |   |
-| HTTP GET | <---------------- options -------------------<br>`steering.autopilot.availableModes` | **AP Plugin**  | <------<br> |   |
+| /stream | <------------ status ----------------------<br>`steering.autopilot.state`<br>`steering.autopilot.mode` | **N2K to SK**<br><hr>**websocket**  |  <------<br><hr><------<br> |  NMEA Pilot<br><hr>SK aware pilot |
+| /stream| <------------ target details ------------<br>`autopilot.target.xxx`  | **N2K to SK**<br><hr>**websocket** |  <------<br><hr><------<br> |  NMEA Pilot<br><hr>SK aware pilot |
+| /stream | --------------- course data ------------><br>`navigation.course.nextPoint`<br>`navigation.course.calcValues`  | **SK to 0183**<br><hr>**SK to N2K**<br><hr>**websocket** | ----------><br>RMB, APB, XTE<hr>----------><br>PGN 12928x<hr>----------> |  NMEA0183 Pilot<br><hr>NMEA2000 Pilot<br><hr>SK aware pilot |
+| /stream | <---------------- options -------------------<br>`steering.autopilot.availableModes` | **AP Plugin**<br><hr>**websocket**  | <------<br><hr><------<br> |  NMEA Pilot<br><hr>SK aware pilot |
 | HTTP PUT  |  --------------- set state ------------><br>PUT `steering.autopilot.state` {value: string} | **AP Plugin** | ------><br> |   |
 | HTTP PUT | --------------- set mode ------------><br>PUT `steering.autopilot.mode` {value: string} | **AP Plugin** | ------><br> |   |
 | HTTP PUT | --------------- set target ------------><br>PUT `steering.autopilot.target` {value: number}  | **AP Plugin** | ------><br> |   |
