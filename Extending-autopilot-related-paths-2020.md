@@ -107,10 +107,10 @@ In Signal K control/command is usually separate from "sensor data", eg. data abo
 
 | SK Server | Network  | Plugin | CAN / serial / IP | Autopilot |
 |:-------|:---|:-----------------|:---|------|
-| /stream | <------------ status ----------------------<br>`steering.autopilot.state`<br>`steering.autopilot.mode` | **N2K to SK**<br><hr>**websocket**  |  <------<br><hr><------<br> |  NMEA Pilot<br><hr>SK aware pilot |
-| /stream| <------------ target details ------------<br>`autopilot.target.xxx`  | **N2K to SK**<br><hr>**websocket** |  <------<br><hr><------<br> |  NMEA Pilot<br><hr>SK aware pilot |
+| /stream<br>HTTP GET| <------------ status ----------------------<br>`steering.autopilot.state`<br>`steering.autopilot.mode` | **N2K to SK**<br><hr>**websocket**  |  <------<br><hr><------<br> |  NMEA Pilot<br><hr>SK aware pilot |
+| /stream<br>HTTP GET | <------------ target details ------------<br>`autopilot.target.xxx`  | **N2K to SK**<br><hr>**websocket** |  <------<br><hr><------<br> |  NMEA Pilot<br><hr>SK aware pilot |
 | /stream | --------------- course data ------------><br>`navigation.course.nextPoint`<br>`navigation.course.calcValues`  | **SK to 0183**<br><hr>**SK to N2K**<br><hr>**websocket** | ----------><br>RMB, APB, XTE<hr>----------><br>PGN 12928x<hr>----------> |  NMEA0183 Pilot<br><hr>NMEA2000 Pilot<br><hr>SK aware pilot |
-| /stream | <---------------- options -------------------<br>`steering.autopilot.availableModes` | **AP Plugin**<br><hr>**websocket**  | <------<br><hr><------<br> |  NMEA Pilot<br><hr>SK aware pilot |
+| /stream<br>HTTP GET | <---------------- options -------------------<br>`steering.autopilot.availableModes` | **AP Plugin**<br><hr>**websocket**  | <------<br><hr><------<br> |  NMEA Pilot<br><hr>SK aware pilot |
 | HTTP PUT  |  --------------- set state ------------><br>PUT `steering.autopilot.state` {value: string} | **AP Plugin** | ------><br> |   |
 | HTTP PUT | --------------- set mode ------------><br>PUT `steering.autopilot.mode` {value: string} | **AP Plugin** | ------><br> |   |
 | HTTP PUT | --------------- set target ------------><br>PUT `steering.autopilot.target` {value: number}  | **AP Plugin** | ------><br> |   |
