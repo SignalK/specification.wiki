@@ -60,22 +60,44 @@ List of relevant paths, proposed extensions in _italic_
 
 ## Autopilot API:
 
-Implementation of an Autopilot API to perform common operations and provide a consistent way to populate the relevant `steering/autopilot` paths (similar to Course and Resources APIs).
+Implement an Autopilot API to handle requests for performing common operations and provide a common interface for AutopilotProvider plugins using a similar approach to [ResourceProvider plugins](https://github.com/SignalK/signalk-server/blob/resources_course_api/RESOURCE_PROVIDER_PLUGINS.md).
 
-It is worth considering the concept of an `AutoPilotProvider` plugin, similar to [ResourceProvider plugins](https://github.com/SignalK/signalk-server/blob/resources_course_api/RESOURCE_PROVIDER_PLUGINS.md) which provides an interface between the server (handles API requests, manage signal k paths) sand the plugin (persists and retrieves data to/from storage).
+The server handles AutoPilot API requests, validates the supplied data and then calls the registered AutopilotProvider plugin which manages communication with the autopilot device.
 
-Is this case the server handles AutoPilot API requests and calls a registered AutopiltoProvider plugin which manages communication with the autopilot device.
+_Proposed API endpoints:_
 
-_Example API endpoints:_
+- `GET /steering/autopilot/config` (retrieve autopilot settings and configuration option values)
 
-- `GET /steering/autopilot/availableStates` (retrieve list of valid autopilot state values)
-- `PUT /steering/autopilot/state` (set autopilot state to supplied value)
+_example:_
+```
+{
+    options: {
+      state: ['enabled', 'disabled'],    // valid values for state
+      mode: ['gps', 'compass', 'wind']   // valid values for mode
+    },
+    state: 'disabled',
+    mode: 'gps',
+    target: 0
+}
+```
 
-- `GET /steering/autopilot/availableModes` (retrieve list of valid autopilot mode values)
-- `PUT /steering/autopilot/mode` (set autopilot mode to supplied value)
+- `PUT /steering/autopilot/engage` (engage / activate the autopilot by setting the appropriate state)
 
-- `PUT /steering/autopilot/target` (set heading / wind angle by supplied value [0-359])
-- `PUT /steering/autopilot/target/adjust` (increment heading / wind angle by supplied value [+/-])
+Using the example above: `state would be set to 'enabled'`.
+
+- `PUT /steering/autopilot/disengage` (disengage / deactivate the autopilot by setting the appropriate state)
+
+Using the example above: `state would be set to 'disabled'`.
+
+- `GET /steering/autopilot/state` (get autopilot state)
+- `PUT /steering/autopilot/state` (set autopilot state to one of the valid values)
+
+- `GET /steering/autopilot/mode` (get autopilot mode)
+- `PUT /steering/autopilot/mode` (set autopilot mode to one of the valid values)
+
+- `GET /steering/autopilot/target` (get currrent target value [-179 - 359])
+- `PUT /steering/autopilot/target` (set heading / wind angle by supplied value [-179 - 359])
+- `PUT /steering/autopilot/target/adjust` (increment heading / wind angle by supplied +/- value )
 
 - `PUT /steering/autopilot/tack/port` (perform a port tack)
 - `PUT /steering/autopilot/tack/starboard` (perform a starboard tack)
