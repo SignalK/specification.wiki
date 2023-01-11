@@ -130,12 +130,17 @@ In Signal K control/command is usually separate from "sensor data", eg. data abo
 | SK Server | Network  | Plugin | CAN / serial / IP | Autopilot |
 |:-------|:---|:-----------------|:---|------|
 | /stream<br>HTTP GET| <------------ status ----------------------<br>`steering.autopilot.state`<br>`steering.autopilot.mode` | **N2K to SK**<br><hr>**websocket**  |  <------<br><hr><------<br> |  NMEA Pilot<br><hr>SK aware pilot |
-| /stream<br>HTTP GET | <------------ target details ------------<br>`autopilot.target.xxx`  | **N2K to SK**<br><hr>**websocket** |  <------<br><hr><------<br> |  NMEA Pilot<br><hr>SK aware pilot |
+| /stream<br>HTTP GET | <------------ target details ------------<br>`autopilot.target`  | **N2K to SK**<br><hr>**websocket** |  <------<br><hr><------<br> |  NMEA Pilot<br><hr>SK aware pilot |
 | /stream | --------------- course data ------------><br>`navigation.course.nextPoint`<br>`navigation.course.calcValues`  | **SK to 0183**<br><hr>**SK to N2K**<br><hr>**websocket** | ----------><br>RMB, APB, XTE<hr>----------><br>PGN 12928x<hr>----------> |  NMEA0183 Pilot<br><hr>NMEA2000 Pilot<br><hr>SK aware pilot |
-| /stream<br>HTTP GET | <---------------- options -------------------<br>`steering.autopilot.availableModes` | **AP Plugin**<br><hr>**websocket**  | <------<br><hr><------<br> |  NMEA Pilot<br><hr>SK aware pilot |
-| HTTP PUT  |  --------------- set state ------------><br>PUT `steering.autopilot.state` {value: string} | **AP Plugin** | ------><br> |   |
-| HTTP PUT | --------------- set mode ------------><br>PUT `steering.autopilot.mode` {value: string} | **AP Plugin** | ------><br> |   |
-| HTTP PUT | --------------- set target ------------><br>PUT `steering.autopilot.target` {value: number}  | **AP Plugin** | ------><br> |   |
+| HTTP GET | <---------------- config / options -------------------<br>`steering/autopilot/config` | **AP Plugin** | <------<br> |  |
+| HTTP PUT | --------------- engage / activate ------------><br>PUT `steering/autopilot/engage`  | **AP Plugin** | ------><br> |   |
+| HTTP PUT | --------------- disengage / deactivate ------------><br>PUT `steering/autopilot/disengage`  | **AP Plugin** | ------><br> |   |
+| HTTP PUT  |  --------------- set state ------------><br>PUT `steering/autopilot/state` {value: string} | **AP Plugin** | ------><br> |   |
+| HTTP PUT | --------------- set mode ------------><br>PUT `steering/autopilot/mode` {value: string} | **AP Plugin** | ------><br> |   |
+| HTTP PUT | --------------- set target ------------><br>PUT `steering/autopilot/target` {value: number}  | **AP Plugin** | ------><br> |   |
+| HTTP PUT | --------------- adjust target ------------><br>PUT `steering/autopilot/target/adjust` {value: number}  | **AP Plugin** | ------><br> |   |
+| HTTP PUT | --------------- tack port ------------><br>PUT `steering/autopilot/tack/port`  | **AP Plugin** | ------><br> |   |
+| HTTP PUT | --------------- tack starboard ------------><br>PUT `steering/autopilot/tack/starboard`  | **AP Plugin** | ------><br> |   |
 
 ## Operation / Usage:
 
