@@ -125,7 +125,9 @@ _Example: Path for each autopilot device with reference to path of active device
 
 # Control vs informing about a state
 
-In Signal K control/command is usually separate from "sensor data", eg. data about the current value of something. Control messages are HTTP PUTs or (ws) messages with put syntax: https://github.com/SignalK/specification/blob/master/gitbook-docs/put.md
+Data pertaining to the current value of the autopilot should be sent as a delta update message where it can be retrieved via the server published endpoints.
+
+Control / command is performed via the proposed Autopilot API using HTTP PUT requests. 
 
 | SK Server | Network  | Plugin | CAN / serial / IP | Autopilot |
 |:-------|:---|:-----------------|:---|------|
