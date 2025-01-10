@@ -1,5 +1,13 @@
 This doc is a draft for extending Signal K autopilot related paths to improve integration with different autopilots.
 
+**Contents:** 
+- [Course API / Paths](#course-paths)
+- [Autopilot API](#autopilot-api)
+- [Notifications](#notifications)
+- [Control vs State](#control-vs-informing-about-a-state)
+- [Operation / Usage](#operation--usage)
+- [Real World Setups](#real-world-setups)
+
 ## Autopilot paths:
 
 List of relevant paths, proposed extensions in _italic_
@@ -29,6 +37,10 @@ List of relevant paths, proposed extensions in _italic_
 
 
 ## Course paths:
+
+Autopilot operation is interlinked with course information so outlined below are the relevant course paths.
+
+**Ref:** [Signal K Server Course API](https://demo.signalk.org/documentation/develop/rest-api/course_api.html)
 
 ### V1 specification:
 - navigation/courseGreatCircle/crossTrackError
@@ -60,70 +72,49 @@ List of relevant paths, proposed extensions in _italic_
 
 ## Autopilot API:
 
-Implement an Autopilot API to handle requests for performing common operations and provide a common interface for AutopilotProvider plugins using a similar approach to [ResourceProvider plugins](https://github.com/SignalK/signalk-server/blob/resources_course_api/RESOURCE_PROVIDER_PLUGINS.md).
+**Ref:** [Signal K Server Autopilot API](https://demo.signalk.org/documentation/develop/rest-api/autopilot_api.html)
 
-The server handles AutoPilot API requests, validates the supplied data and then calls the registered AutopilotProvider plugin which manages communication with the autopilot device.
+Signal K Server 2.13.0 implements an Autopilot API that:
+1. Accepts requests via HTTP for performing common autopilot operations
+2. Defines an interface for AutopilotProvider plugins to process requests and provide updates from autopilot devices
 
-_Proposed API endpoints:_
+The Signal K Server handles AutoPilot API requests, validates the supplied data and then passes the request to an AutopilotProvider plugin which manages communication with the autopilot device.
 
-- `GET /steering/autopilot/config` (retrieve autopilot settings and configuration option values)
+Autopilot API endpoints are available at the path `/signalk/v2/api/vessels/self/autopilots`
 
-_example:_
-```
+_Example: Retrieve autopilot configuration options from the default provider:_
+```javascript
+// Request:
+HTTP GET /signalk/v2/api/vessels/self/autopilots/_default
+
+// Response:
 {
-    options: {
-      state: ['enabled', 'disabled'],    // valid values for state
-      mode: ['gps', 'compass', 'wind']   // valid values for mode
-    },
-    state: 'disabled',
-    mode: 'gps',
-    target: 0
+   states: [  // valid values for state
+      {
+         "name": "auto",
+         "engaged": true
+      },
+      {
+         "name": "standby",
+         "engaged": false
+      },
+   ],    
+      modes: ['gps', 'compass', 'wind']   // valid values for mode
 }
 ```
 
-- `PUT /steering/autopilot/engage` (engage / activate the autopilot by setting the appropriate state)
+### Common Autopilot Operations
+- Engage / Disengage`
+- Set State
+- Set Mode
+- Set / Adjust Target
+- Tack / Gybe
 
-Using the example above: `state would be set to 'enabled'`.
-
-- `PUT /steering/autopilot/disengage` (disengage / deactivate the autopilot by setting the appropriate state)
-
-Using the example above: `state would be set to 'disabled'`.
-
-- `GET /steering/autopilot/state` (get autopilot state)
-- `PUT /steering/autopilot/state` (set autopilot state to one of the valid values)
-
-- `GET /steering/autopilot/mode` (get autopilot mode)
-- `PUT /steering/autopilot/mode` (set autopilot mode to one of the valid values)
-
-- `GET /steering/autopilot/target` (get currrent target value [-179 - 359])
-- `PUT /steering/autopilot/target` (set heading / wind angle by supplied value [-179 - 359])
-- `PUT /steering/autopilot/target/adjust` (increment heading / wind angle by supplied +/- value )
-
-- `PUT /steering/autopilot/tack/port` (perform a port tack)
-- `PUT /steering/autopilot/tack/starboard` (perform a starboard tack)
-
-
-# Todo 
-- Dodging - what does it mean in real life?
-- More than one autopilot? Marking as active / standby? 
-
-_Example: Path for each autopilot device with reference to path of active device._
-```
-/steering/autopilot/
-    href: "pypilot"
-    ...
-    pypilot/
-            ...
-    raymarine/
-              ...
-```
-- Tacking
-- +/- adjustments
-- Internal autopilot operation values (gain, deadZone, backLash, etc.) in designated path? e.g. `autopilot/internal/deadZone`, `autopilot/internal/backlash`, `autopilot/gain`
+## Notifications
 - What well defined `notification/*` paths should there be?
 
 
-# Control vs informing about a state
+## Control vs informing about a state
 
 Data pertaining to the current value of the autopilot should be sent as a delta update message where it can be retrieved via the server published endpoints.
 
@@ -131,18 +122,18 @@ Control / command is performed via the proposed Autopilot API using HTTP PUT req
 
 | SK Server | Network  | Plugin | CAN / serial / IP | Autopilot |
 |:-------|:---|:-----------------|:---|------|
-| /stream<br>HTTP GET| <------------ status ----------------------<br>`steering.autopilot.state`<br>`steering.autopilot.mode` | **N2K to SK**<br><hr>**websocket**  |  <------<br><hr><------<br> |  NMEA Pilot<br><hr>SK aware pilot |
-| /stream<br>HTTP GET | <------------ target details ------------<br>`autopilot.target`  | **N2K to SK**<br><hr>**websocket** |  <------<br><hr><------<br> |  NMEA Pilot<br><hr>SK aware pilot |
-| /stream | --------------- course data ------------><br>`navigation.course.nextPoint`<br>`navigation.course.calcValues`  | **SK to 0183**<br><hr>**SK to N2K**<br><hr>**websocket** | ----------><br>RMB, APB, XTE<hr>----------><br>PGN 12928x<hr>----------> |  NMEA0183 Pilot<br><hr>NMEA2000 Pilot<br><hr>SK aware pilot |
-| HTTP GET | <---------------- config / options -------------------<br>`steering/autopilot/config` | **AP Plugin** | <------<br> |  |
-| HTTP PUT | --------------- engage / activate ------------><br>PUT `steering/autopilot/engage`  | **AP Plugin** | ------><br> |   |
-| HTTP PUT | --------------- disengage / deactivate ------------><br>PUT `steering/autopilot/disengage`  | **AP Plugin** | ------><br> |   |
-| HTTP PUT  |  --------------- set state ------------><br>PUT `steering/autopilot/state` {value: string} | **AP Plugin** | ------><br> |   |
-| HTTP PUT | --------------- set mode ------------><br>PUT `steering/autopilot/mode` {value: string} | **AP Plugin** | ------><br> |   |
-| HTTP PUT | --------------- set target ------------><br>PUT `steering/autopilot/target` {value: number}  | **AP Plugin** | ------><br> |   |
-| HTTP PUT | --------------- adjust target ------------><br>PUT `steering/autopilot/target/adjust` {value: number}  | **AP Plugin** | ------><br> |   |
-| HTTP PUT | --------------- tack port ------------><br>PUT `steering/autopilot/tack/port`  | **AP Plugin** | ------><br> |   |
-| HTTP PUT | --------------- tack starboard ------------><br>PUT `steering/autopilot/tack/starboard`  | **AP Plugin** | ------><br> |   |
+| /stream<br>context: self| <------------ status ----------------------<br>`steering.autopilot.state`<br>`steering.autopilot.mode` | **N2K to SK**<br><hr>**websocket**  |  <------<br><hr><------<br> |  NMEA Pilot<br><hr>SK aware pilot |
+| /stream<br>context: self | <------------ target details ------------<br>`steering.autopilot.target`  | **N2K to SK**<br><hr>**websocket** |  <------<br><hr><------<br> |  NMEA Pilot<br><hr>SK aware pilot |
+| /stream<br>context: self | --------------- course data ------------><br>`navigation.course.nextPoint`<br>`navigation.course.calcValues`  | **SK to 0183**<br><hr>**SK to N2K**<br><hr>**websocket** | ----------><br>RMB, APB, XTE<hr>----------><br>PGN 12928x<hr>----------> |  NMEA0183 Pilot<br><hr>NMEA2000 Pilot<br><hr>SK aware pilot |
+| HTTP GET | <---------------- config / options -------------------<br>`./autopilots/{id}/options` | **AP Plugin** | <------<br> |  |
+| HTTP PUT | --------------- engage / activate ------------><br>POST `./autopilots/{id}/engage`  | **AP Plugin** | ------><br> |   |
+| HTTP PUT | --------------- disengage / deactivate ------------><br>POST `./autopilots/{id}/disengage`  | **AP Plugin** | ------><br> |   |
+| HTTP PUT  |  --------------- set state ------------><br>PUT `./autopilots/{id}/state` {value: string} | **AP Plugin** | ------><br> |   |
+| HTTP PUT | --------------- set mode ------------><br>PUT `./autopilots/{id}/mode` {value: string} | **AP Plugin** | ------><br> |   |
+| HTTP PUT | --------------- set target ------------><br>PUT `./autopilots/{id}/target` {value: number, units: 'deg' or 'rad'}  | **AP Plugin** | ------><br> |   |
+| HTTP PUT | --------------- adjust target ------------><br>PUT `./autopilots/{id}/target/adjust` {value: number, units: 'deg' or 'rad'}  | **AP Plugin** | ------><br> |   |
+| HTTP PUT | --------------- tack port ------------><br>POST `./autopilots/{id}/tack/port`  | **AP Plugin** | ------><br> |   |
+| HTTP PUT | --------------- tack starboard ------------><br>POST `./autopilots/{id}/tack/starboard`  | **AP Plugin** | ------><br> |   |
 
 ## Operation / Usage:
 
@@ -151,7 +142,7 @@ Control / command is performed via the proposed Autopilot API using HTTP PUT req
 - NMEA0183, NMEA200, SeaTalk messages
 - Signal K delta messages
 
-**Signal K Course API:** signalk-server [PR #1381](https://github.com/SignalK/signalk-server/pull/1381) implements a `course API` that provides operations for setting an active route or destination point and facilitates the setting of `navigation.course` path values.
+**Signal K Course API:** Signal K Server implements a `course API` that provides operations for setting an active route or destination point and facilitates the maintenance of `navigation.course` path values.
 
 **Assumption:** `navigation.courseGreatCircle` and/or `navigation.courseRhumbline` _(v1 specification)_, `navigation.course.calculations` _(v2 specification)_ path values are populated through the use of a course data provider plugin. 
 
